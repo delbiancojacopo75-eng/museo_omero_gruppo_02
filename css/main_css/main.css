@@ -1,0 +1,2808 @@
+/* ==========================================================================
+   MUSEO TATTILE STATALE OMERO — main.css
+   Fondamenta del sito: colori, caratteri, scala tipografica, spazi,
+   griglia e modalità di accessibilità.
+   Si carica DOPO bootstrap-grid.css:
+     <link rel="stylesheet" href="css/bootstrap-grid.css">
+     <link rel="stylesheet" href="css/main_css/main.css">
+   Valori presi dalle variabili del file Figma "Gruppo_02_Museo_Omero".
+
+   REGOLE DEL CONTROLLO TECNICO (tool del prof. Loschi) rispettate qui:
+   - Contrasto testo ≥ 4,5:1 (testo normale) e ≥ 3:1 (testo grande,
+     24px o 18,66px in grassetto). Coppie verificate:
+       nero #0b0b0b su bianco ............ 19,8:1
+       nero #0b0b0b su carta #f4f1ec ..... 17,5:1
+       rosso #d6001c su bianco ............ 5,4:1
+       rosso #d6001c su carta ............. 4,8:1
+       bianco su rosso #d6001c ............ 5,4:1
+       grigio #5e5e5e su bianco ........... 6,5:1
+       grigio #5e5e5e su carta ............ 5,8:1
+       coral #f07a6e su nero .............. 7,2:1
+       grigio chiaro #b5b5b5 su nero ...... 9,6:1
+       alto contrasto #767676 su bianco ... 4,5:1
+     Da NON usare: grigio #5e5e5e su nero (3,0:1), nero su rosso (3,6:1),
+     bianco su coral (2,9:1).
+   - Il tool legge al massimo 5 file CSS: tenere solo bootstrap-grid.css
+     e main.css. Accanto alle variabili ci sono i colori scritti in esadecimale,
+     così il controllo riesce a leggerli.
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   0. FONT
+   Funnel Display → titoli · Inter → testi
+   Atkinson Hyperlegible Next → modalità "Alta leggibilità"
+   -------------------------------------------------------------------------- */
+@import url("https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500;600&family=Inter:wght@400;500;600&family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap");
+
+
+/* --------------------------------------------------------------------------
+   1. VARIABILI (design token)
+   Mobile first: i valori di base sono per lo smartphone,
+   dal breakpoint lg (992px) in su passano a quelli desktop.
+   -------------------------------------------------------------------------- */
+:root {
+  /* — Colori — */
+  --colore-nero: #0b0b0b;
+  --colore-bianco: #ffffff;
+  --colore-carta: #f4f1ec;          /* fondi chiari, pannelli, barra di ricerca */
+  --colore-rosso: #d6001c;          /* accento, link, bottoni */
+  --colore-rosso-su-scuro: #f07a6e; /* rosso più morbido per il fondo nero (coral) */
+  --colore-grigio: #5e5e5e;         /* testi secondari su fondo chiaro */
+  --colore-grigio-su-scuro: #b5b5b5; /* testi secondari su fondo nero */
+  --colore-linea: #d9d4cc;          /* separatori, bordi sottili */
+  --colore-foto: #d9d9d9;           /* segnaposto immagini */
+  --colore-bordo-bottone: #d6001c;
+
+  /* Ruoli (usare questi nei componenti) */
+  --sfondo: var(--colore-bianco);
+  --testo: var(--colore-nero);
+  --testo-secondario: var(--colore-grigio);
+  --accento: var(--colore-rosso);
+  --filtro-immagini: none;
+
+  /* — Famiglie — */
+  --font-titoli: "Funnel Display", "Inter", system-ui, Arial, sans-serif;
+  --font-testo: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  /* — Pesi — */
+  --peso-regular: 400;
+  --peso-medium: 500;
+  --peso-semibold: 600;
+  --peso-bold: 700;
+  /* Funnel Display: titoli in SemiBold (600), sottotitoli in Medium (500) */
+  --peso-titoli: 600;
+  --peso-titoli-medio: 500;
+
+  /* — Scala tipografica (mobile) · dimensione / interlinea — */
+  --fs-display: 40px;      --lh-display: 44px;      /* titolo pagina */
+  --fs-h1: 30px;           --lh-h1: 34px;
+  --fs-h2: 26px;           --lh-h2: 29px;
+  --fs-h3: 22px;           --lh-h3: 25px;
+  --fs-sottotitolo: 19px;  --lh-sottotitolo: 25px;
+  --fs-testo: 17px;        --lh-testo: 24px;        /* testo corrente */
+  --fs-link-grande: 18px;  --lh-link-grande: 25px;
+  --fs-piccolo: 16px;      --lh-piccolo: 22px;      /* testo piccolo, link, menu indice */
+  --fs-menu-header: 18px;  --lh-menu-header: 24px;
+  --fs-bottone: 16px;      --lh-bottone: 20px;
+  --fs-pretitolo: 14px;    --lh-pretitolo: 17px;
+  --ls-pretitolo: 0.08em;  /* pretitoli in maiuscolo spaziato */
+
+  /* — Spazi (multipli usati nel layout) — */
+  --spazio-1: 4px;
+  --spazio-2: 8px;
+  --spazio-3: 12px;
+  --spazio-4: 16px;
+  --spazio-5: 20px;
+  --spazio-6: 24px;
+  --spazio-7: 32px;
+  --spazio-8: 40px;
+  --spazio-9: 48px;
+  --spazio-10: 64px;
+  --spazio-11: 80px;
+  --spazio-12: 120px;
+
+  --sezione-padding: var(--spazio-10);  /* aria verticale tra sezioni */
+
+  /* — Griglia: 12 colonne, gutter 20, margine 40 (desktop) / 20 (mobile) — */
+  --griglia-max: 1440px;
+  --griglia-margine: 20px;
+  --griglia-gutter: 20px;
+
+  /* — Componenti — */
+  --header-altezza: 64px;
+  --bottone-padding: 18px 28px;
+  --raggio-pillola: 999px;
+  --raggio-campo: 999px;      /* barra di ricerca arrotondata */
+  --spessore-linea: 1px;
+  --area-tocco: 48px;         /* altezza minima per voci cliccabili */
+
+  /* — Movimento — */
+  --durata: 200ms;
+  --easing: cubic-bezier(0.2, 0, 0, 1);
+  --easing-entrata: cubic-bezier(0.22, 0.61, 0.36, 1);  /* più dolce, per le comparse */
+
+  --focus: 3px solid var(--accento);
+}
+
+@media (min-width: 992px) {
+  :root {
+    /* — Scala tipografica (desktop) — */
+    --fs-display: 72px;      --lh-display: 80px;
+    --fs-h1: 42px;           --lh-h1: 48px;
+    --fs-h2: 32px;           --lh-h2: 36px;
+    --fs-h3: 26px;           --lh-h3: 30px;
+    --fs-sottotitolo: 24px;  --lh-sottotitolo: 32px;
+    --fs-testo: 20px;        --lh-testo: 28px;
+    --fs-link-grande: 20px;  --lh-link-grande: 28px;
+
+    --sezione-padding: var(--spazio-12);
+    --griglia-margine: 40px;
+    --header-altezza: 91px;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   2. MODALITÀ DI ACCESSIBILITÀ
+   Si attivano con un attributo su <html>, dal pannello Accessibilità:
+     <html data-contrasto="alto">
+     <html data-testo="grande">
+     <html data-carattere="leggibile">
+   Si possono combinare tra loro.
+   -------------------------------------------------------------------------- */
+
+/* Alto contrasto: bianco/nero puro, rosso → grigio scuro, foto in scala di grigi */
+[data-contrasto="alto"] {
+  --colore-nero: #000000;
+  --colore-carta: #ffffff;
+  --colore-rosso: #767676;
+  --colore-rosso-su-scuro: #767676;
+  --colore-grigio: #000000;
+  --colore-grigio-su-scuro: #ffffff;
+  --colore-linea: #000000;
+  --colore-foto: #ffffff;
+  --colore-bordo-bottone: #ffffff;
+  --filtro-immagini: grayscale(100%);
+}
+
+/* Testo grande: circa +20% su tutta la scala (valori desktop da Figma) */
+[data-testo="grande"] {
+  --fs-display: 48px;      --lh-display: 53px;
+  --fs-h1: 36px;           --lh-h1: 41px;
+  --fs-h2: 31px;           --lh-h2: 35px;
+  --fs-h3: 26px;           --lh-h3: 30px;
+  --fs-sottotitolo: 23px;  --lh-sottotitolo: 30px;
+  --fs-testo: 21px;        --lh-testo: 30px;
+  --fs-link-grande: 22px;  --lh-link-grande: 30px;
+  --fs-piccolo: 20px;      --lh-piccolo: 29px;
+  --fs-menu-header: 21px;  --lh-menu-header: 29px;
+  --fs-bottone: 20px;      --lh-bottone: 26px;
+  --fs-pretitolo: 18px;    --lh-pretitolo: 22px;
+}
+
+@media (min-width: 992px) {
+  [data-testo="grande"] {
+    --fs-display: 83px;      --lh-display: 96px;
+    --fs-h1: 48px;           --lh-h1: 57px;
+    --fs-h2: 37px;           --lh-h2: 43px;
+    --fs-h3: 30px;           --lh-h3: 36px;
+    --fs-sottotitolo: 30px;  --lh-sottotitolo: 42px;
+    --fs-testo: 25px;        --lh-testo: 36px;
+    --fs-link-grande: 25px;  --lh-link-grande: 36px;
+  }
+}
+
+/* Alta leggibilità: un solo carattere, Atkinson Hyperlegible Next */
+[data-carattere="leggibile"] {
+  --font-titoli: "Atkinson Hyperlegible Next", var(--font-testo);
+  --font-testo: "Atkinson Hyperlegible Next", system-ui, Arial, sans-serif;
+}
+
+
+/* --------------------------------------------------------------------------
+   3. BASE
+   (il reset di box-sizing, margini e img è già in bootstrap-grid.css)
+   -------------------------------------------------------------------------- */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: #ffffff;           /* valore esplicito per il controllo contrasto */
+  background-color: var(--sfondo);
+  color: #0b0b0b;
+  color: var(--testo);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-family: var(--font-testo);
+  font-weight: var(--peso-regular);
+  font-size: var(--fs-testo);
+  line-height: var(--lh-testo);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img,
+video,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+img,
+video {
+  filter: var(--filtro-immagini);
+}
+
+/* Bottoni e campi ereditano il carattere del sito */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+
+/* --------------------------------------------------------------------------
+   4. TIPOGRAFIA
+   I tag hanno lo stile di default; le classi permettono di separare
+   il livello semantico (h1, h2…) dall'aspetto visivo.
+   REGOLA: un solo <h1> per pagina, non vuoto. Il titolo grande della
+   pagina si scrive <h1 class="display">. Gli altri titoli sono h2/h3,
+   anche quando devono sembrare grandi (es. <h2 class="h1">).
+   -------------------------------------------------------------------------- */
+.display {
+  font-family: var(--font-titoli);
+  font-weight: var(--peso-titoli);
+  font-size: var(--fs-display);
+  line-height: var(--lh-display);
+}
+
+h1, .h1 {
+  font-family: var(--font-titoli);
+  font-weight: var(--peso-titoli);
+  font-size: var(--fs-h1);
+  line-height: var(--lh-h1);
+}
+
+h2, .h2 {
+  font-family: var(--font-titoli);
+  font-weight: var(--peso-titoli);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+}
+
+h3, .h3 {
+  font-family: var(--font-titoli);
+  font-weight: var(--peso-titoli-medio);
+  font-size: var(--fs-h3);
+  line-height: var(--lh-h3);
+}
+
+.sottotitolo {
+  font-size: var(--fs-sottotitolo);
+  line-height: var(--lh-sottotitolo);
+}
+
+.testo-forte,
+strong {
+  font-weight: var(--peso-semibold);
+}
+
+.testo-piccolo {
+  font-size: var(--fs-piccolo);
+  line-height: var(--lh-piccolo);
+}
+
+.didascalia {
+  font-size: var(--fs-piccolo);
+  line-height: var(--lh-piccolo);
+  color: #5e5e5e;
+  color: var(--testo-secondario);
+}
+
+/* Su fondo nero il grigio scuro non passa il contrasto (3,0:1): si schiarisce */
+.sfondo-nero .didascalia,
+.sfondo-nero .testo-secondario {
+  color: #b5b5b5;
+  color: var(--colore-grigio-su-scuro);
+}
+
+.pretitolo {
+  font-family: var(--font-testo);
+  font-weight: var(--peso-medium);
+  font-size: var(--fs-pretitolo);
+  line-height: var(--lh-pretitolo);
+  letter-spacing: var(--ls-pretitolo);
+  text-transform: uppercase;
+  color: #d6001c;
+  color: var(--accento);
+}
+
+/* Titoli che vanno a capo per frasi, senza parole sole in fondo */
+h1, h2, h3, .display {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+
+/* --------------------------------------------------------------------------
+   5. LINK
+   Sempre sottolineati: sul sito il link si riconosce dalla sottolineatura.
+   -------------------------------------------------------------------------- */
+/* Interazione dei link:
+   - a riposo sono sottolineati (si riconoscono come link);
+   - al passaggio del mouse diventano rossi e la sottolineatura svanisce;
+   - al clic (e col focus da tastiera) la sottolineatura riappare. */
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: color var(--durata) var(--easing),
+              text-decoration-color var(--durata) var(--easing);
+}
+
+a:hover {
+  color: #d6001c;
+  color: var(--accento);
+  text-decoration-color: transparent;
+}
+
+a:active,
+a:focus-visible {
+  text-decoration-color: currentColor;
+}
+
+/* Su fondo scuro il rosso è quello morbido */
+.sfondo-nero a:hover,
+.footer a:hover,
+.header a:hover,
+.promo a:not(.bottone):hover {
+  color: #f07a6e;
+  color: var(--colore-rosso-su-scuro);
+}
+
+/* Su fondo rosso il link resta bianco e perde solo la sottolineatura */
+.sfondo-rosso a:not(.bottone):hover {
+  color: #ffffff;
+}
+
+/* Link d'azione rossi in grassetto ("Scopri le opere →") */
+.link-azione {
+  font-weight: var(--peso-semibold);
+  font-size: var(--fs-piccolo);
+  line-height: var(--lh-piccolo);
+  color: #d6001c;
+  color: var(--accento);
+}
+
+.link-grande {
+  font-weight: var(--peso-semibold);
+  font-size: var(--fs-link-grande);
+  line-height: var(--lh-link-grande);
+}
+
+/* Su fondo nero il rosso diventa coral per restare leggibile */
+.sfondo-nero .link-azione,
+.sfondo-nero .pretitolo {
+  color: #f07a6e;
+  color: var(--colore-rosso-su-scuro);
+}
+
+/* Su fondo rosso link e pretitoli tornano bianchi */
+.sfondo-rosso .link-azione,
+.sfondo-rosso .pretitolo,
+.sfondo-rosso a {
+  color: #ffffff;
+}
+
+
+/* --------------------------------------------------------------------------
+   6. FONDI DI SEZIONE
+   -------------------------------------------------------------------------- */
+.sfondo-bianco {
+  background-color: #ffffff; background-color: var(--colore-bianco);
+  color: #0b0b0b;            color: var(--colore-nero);
+}
+.sfondo-carta {
+  background-color: #f4f1ec; background-color: var(--colore-carta);
+  color: #0b0b0b;            color: var(--colore-nero);
+}
+.sfondo-nero {
+  background-color: #0b0b0b; background-color: var(--colore-nero);
+  color: #ffffff;            color: var(--colore-bianco);
+}
+/* Su rosso solo testo bianco (5,4:1). Mai nero su rosso (3,6:1). */
+.sfondo-rosso {
+  background-color: #d6001c; background-color: var(--colore-rosso);
+  color: #ffffff;            color: var(--colore-bianco);
+}
+
+.sezione {
+  padding-top: var(--sezione-padding);
+  padding-bottom: var(--sezione-padding);
+}
+
+
+/* --------------------------------------------------------------------------
+   7. GRIGLIA (adattamento di bootstrap-grid)
+   12 colonne · gutter 20px · margine 40px desktop / 20px mobile
+   · larghezza massima 1440px.
+
+   COME SONO COSTRUITE LE PAGINE
+   Ogni pagina del sito è un file .html a sé. Ogni pagina è fatta
+   solo di container e row di Bootstrap, sempre con lo stesso schema:
+
+     <header> … </header>
+     <main id="contenuto">
+       <section class="sezione">
+         <div class="container">
+           <div class="row">
+             <div class="col-12 col-lg-…"> … </div>
+           </div>
+         </div>
+       </section>
+       …
+     </main>
+     <footer> … </footer>
+
+   Regole:
+   - Una <section> = un blocco orizzontale della pagina (come nel Figma).
+   - Dentro ogni section: un .container, poi una o più .row.
+   - Le colonne sono mobile first: col-12 su smartphone (tutto in
+     colonna), poi col-md-* (≥768px) e col-lg-* (≥992px) per il desktop.
+   - Lo stesso blocco si costruisce sempre con le stesse classi, in tutte
+     le pagine in cui compare: si copia la section, si cambia il contenuto.
+   - Il colore di fondo va sulla <section> (.sfondo-nero, .sfondo-carta…),
+     mai sul .container, così il fondo arriva fino ai bordi dello schermo.
+
+   SCHEMI DI COLONNE RICORRENTI (desktop · su mobile sono tutti col-12)
+   A · Titolo pagina ............ col-lg-9
+   B · Intestazione di sezione .. col-lg-3 (pretitolo) + col-lg-8 (titolo e testo)
+   C · Testo di lettura ......... col-lg-7 offset-lg-3 (allineato al titolo di B)
+   D · Due metà ................. col-lg-6 + col-lg-6 (foto + testo)
+   E · Card in griglia .......... col-md-6 col-lg-4 (tre per riga)
+                                  col-md-6 col-lg-3 (quattro per riga)
+   F · Mega menu ................ col-lg-3 (indice) + 1 vuota + col-lg-8 (promo)
+                                  → col-lg-3 + col-lg-8 offset-lg-1
+   G · Dati / numeri ............ col-6 col-lg-3 (due per riga su mobile)
+   Spazio verticale tra righe e card: classi gy-* di Bootstrap (es. gy-4).
+   -------------------------------------------------------------------------- */
+.container,
+.container-fluid {
+  --bs-gutter-x: var(--griglia-gutter);
+  max-width: var(--griglia-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--griglia-margine);
+  padding-right: var(--griglia-margine);
+}
+
+.row {
+  --bs-gutter-x: var(--griglia-gutter);
+}
+
+
+/* --------------------------------------------------------------------------
+   8. COMPONENTI DI BASE
+   -------------------------------------------------------------------------- */
+
+/* Bottone pieno rosso: maiuscolo, freccia a destra */
+.bottone {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spazio-3);
+  min-height: var(--area-tocco);
+  padding: var(--bottone-padding);
+  border: 1px solid var(--colore-bordo-bottone);
+  background-color: #d6001c;
+  background-color: var(--colore-rosso);
+  color: #ffffff;
+  color: var(--colore-bianco);
+  font-family: var(--font-testo);
+  font-weight: var(--peso-semibold);
+  font-size: var(--fs-bottone);
+  line-height: var(--lh-bottone);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--durata) var(--easing),
+              color var(--durata) var(--easing);
+}
+
+.bottone:hover {
+  background-color: var(--colore-nero);
+  color: var(--colore-bianco);
+}
+
+/* Bottone bianco su fondo rosso (fasce "Vieni a toccare l'arte") */
+.bottone--chiaro {
+  background-color: var(--colore-bianco);
+  color: var(--colore-nero);
+  border-color: var(--colore-bianco);
+}
+
+/* Pillola (anni della linea del tempo, chip) */
+.pillola {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--raggio-pillola);
+  background-color: var(--colore-rosso);
+  color: var(--colore-bianco);
+}
+
+/* Separatore sottile */
+.linea {
+  border: 0;
+  border-top: var(--spessore-linea) solid var(--colore-linea);
+  margin: 0;
+}
+
+/* Campo di ricerca */
+.campo-ricerca {
+  display: flex;
+  align-items: center;
+  gap: var(--spazio-3);
+  min-height: var(--area-tocco);
+  padding: 0 var(--spazio-5);
+  border-radius: var(--raggio-campo);
+  background-color: var(--colore-carta);
+}
+
+
+/* --------------------------------------------------------------------------
+   9. ACCESSIBILITÀ DI SERVIZIO
+   -------------------------------------------------------------------------- */
+
+/* Focus visibile da tastiera */
+:focus-visible {
+  outline: var(--focus);
+  outline-offset: 3px;
+}
+
+/* Testo solo per screen reader */
+.solo-sr {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* Link "Salta al contenuto" visibile solo col focus */
+.salta-contenuto {
+  position: absolute;
+  top: -100px;
+  left: var(--spazio-4);
+  z-index: 1000;
+  padding: var(--spazio-3) var(--spazio-4);
+  background-color: var(--colore-nero);
+  color: var(--colore-bianco);
+}
+
+.salta-contenuto:focus {
+  top: var(--spazio-4);
+}
+
+/* Riduci le animazioni se richiesto dal sistema */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* ==========================================================================
+   10. COMPONENTI DEL SITO
+   Blocchi che si ripetono nelle pagine. Ogni blocco usa sempre la stessa
+   struttura section > .container > .row > .col-*.
+   ========================================================================== */
+
+/* — Utilità — */
+.lista-pulita {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.senza-sottolineatura {
+  text-decoration: none;
+}
+
+
+
+.dato {
+  font-family: var(--font-titoli);
+  font-weight: var(--peso-titoli);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+}
+
+.pretitolo--grigio {
+  color: #5e5e5e;
+  color: var(--colore-grigio);
+}
+
+.sfondo-nero .pretitolo--bianco,
+.pretitolo--bianco {
+  color: #ffffff;
+}
+
+.icona {
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.foto-copertina {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+/* --------------------------------------------------------------------------
+   10.1 HEADER e NAVIGAZIONE
+   -------------------------------------------------------------------------- */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: #0b0b0b;
+  background-color: var(--colore-nero);
+  color: #ffffff;
+  border-bottom: 1px solid #3a3833;
+}
+
+.header__barra {
+  min-height: var(--header-altezza);
+}
+
+.header__logo {
+  display: inline-flex;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.header__logo svg {
+  width: 196px;
+  height: 46px;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--spazio-7);
+}
+
+.nav__voci {
+  display: flex;
+  align-items: center;
+  gap: var(--spazio-7);
+}
+
+.nav__voce {
+  transition: color var(--durata) var(--easing),
+              border-color var(--durata) var(--easing);
+  padding: var(--spazio-2) 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: #ffffff;
+  font-weight: var(--peso-semibold);
+  font-size: var(--fs-piccolo);
+  line-height: var(--lh-piccolo);
+  cursor: pointer;
+}
+
+/* Passaggio del mouse: la voce diventa rossa morbida.
+   Menu aperto o pagina corrente: rossa + sottolineata. */
+.nav__voce:hover {
+  color: #f07a6e;
+  color: var(--colore-rosso-su-scuro);
+}
+
+.nav__voce[aria-expanded="true"],
+.nav__voce[aria-current="page"] {
+  color: #f07a6e;
+  color: var(--colore-rosso-su-scuro);
+  border-bottom-color: #f07a6e;
+  border-bottom-color: var(--colore-rosso-su-scuro);
+}
+
+.nav__separatore {
+  width: 1px;
+  height: 24px;
+  background-color: #3a3833;
+}
+
+.nav__icone {
+  display: flex;
+  align-items: center;
+  gap: var(--spazio-4);
+}
+
+.nav__icona {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.nav__icona--cerchio {
+  border: 1px solid #ffffff;
+}
+
+/* Etichetta che compare al passaggio o al focus (come nel Figma) */
+.nav__etichetta {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 12px;
+  border-radius: var(--raggio-pillola);
+  background-color: #ffffff;
+  color: #0b0b0b;
+  font-size: 14px;
+  font-weight: var(--peso-semibold);
+  line-height: 17px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--durata) var(--easing);
+}
+
+.nav__icona:hover .nav__etichetta,
+.nav__icona:focus-visible .nav__etichetta {
+  opacity: 1;
+}
+
+/* Il menu desktop si vede da 992px in su */
+.nav__desktop {
+  display: none;
+}
+
+@media (min-width: 992px) {
+  .nav__desktop {
+    display: flex;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   10.2 MEGA MENU
+   -------------------------------------------------------------------------- */
+.mega {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 99;
+  padding: var(--spazio-9) 0;
+  background-color: #ffffff;
+  color: #0b0b0b;
+  border-bottom: 1px solid #d9d4cc;
+}
+
+.mega[hidden] {
+  display: none;
+}
+
+.mega__elenco {
+  margin-top: var(--spazio-4);
+  border-top: 1px solid #0b0b0b;
+}
+
+.mega__elenco li {
+  border-bottom: 1px solid #d9d4cc;
+  border-bottom-color: var(--colore-linea);
+}
+
+.mega__voce {
+  display: flex;
+  align-items: baseline;
+  gap: var(--spazio-4);
+  padding: var(--spazio-4) 0;
+  color: #0b0b0b;
+  font-weight: var(--peso-semibold);
+  font-size: var(--fs-piccolo);
+  line-height: var(--lh-piccolo);
+  text-decoration: none;
+}
+
+.mega__voce:hover,
+.mega__voce:hover .mega__numero {
+  color: #d6001c;
+}
+
+.mega__voce:active,
+.mega__voce:focus-visible {
+  text-decoration: underline;
+}
+
+.mega__numero {
+  min-width: 17px;
+  color: #5e5e5e;
+  font-weight: var(--peso-medium);
+  font-size: var(--fs-pretitolo);
+}
+
+.mega__indice {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  gap: var(--spazio-8);
+}
+
+.velo {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background-color: rgba(11, 11, 11, 0.6);
+}
+
+.velo[hidden] {
+  display: none;
+}
+
+
+/* --------------------------------------------------------------------------
+   10.3 PROMO con foto (mega menu, hero)
+   Testo bianco sopra la foto: la sfumatura scura garantisce il contrasto.
+   -------------------------------------------------------------------------- */
+.promo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  gap: var(--spazio-4);
+  min-height: 440px;
+  padding: var(--spazio-8);
+  overflow: hidden;
+  background-color: #0b0b0b;
+  color: #ffffff;
+}
+
+.promo > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.promo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(11, 11, 11, 0.9) 0%, rgba(11, 11, 11, 0.75) 45%, rgba(11, 11, 11, 0.1) 85%);
+}
+
+.promo::before {
+  z-index: 1;
+}
+
+.promo > *:not(img) {
+  position: relative;
+  z-index: 2;
+  max-width: 600px;
+}
+
+.promo .pretitolo {
+  color: #f07a6e;
+}
+
+
+/* --------------------------------------------------------------------------
+   10.4 HERO della home
+   -------------------------------------------------------------------------- */
+.hero {
+  position: relative;
+  min-height: 720px;
+  overflow: hidden;
+  background-color: #0b0b0b;
+  color: #ffffff;
+}
+
+.hero > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(11, 11, 11, 0.7) 0%, rgba(11, 11, 11, 0.25) 45%, rgba(11, 11, 11, 0) 70%);
+}
+
+.hero .container {
+  position: relative;
+  z-index: 2;
+  padding-top: 72px;
+  padding-bottom: 72px;
+}
+
+.hero__testo {
+  margin-top: var(--spazio-6);
+  margin-bottom: var(--spazio-7);
+}
+
+
+/* --------------------------------------------------------------------------
+   10.5 INFO RAPIDE (orari di oggi + ingresso)
+   -------------------------------------------------------------------------- */
+.info-rapide {
+  padding: var(--spazio-7) 0;
+}
+
+.info-rapide__blocco {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spazio-2);
+}
+
+.info-rapide__dato {
+  font-family: var(--font-titoli);
+  font-weight: var(--peso-titoli);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+}
+
+.info-rapide__nota {
+  font-size: var(--fs-piccolo);
+  line-height: var(--lh-piccolo);
+}
+
+@media (min-width: 992px) {
+  .info-rapide__blocco--separato {
+    padding-left: var(--spazio-8);
+    border-left: 1px solid #3a3833;
+  }
+}
+
+.link-bianco {
+  color: #ffffff;
+  font-weight: var(--peso-semibold);
+  font-size: var(--fs-link-grande);
+  line-height: var(--lh-link-grande);
+}
+
+
+
+
+/* --------------------------------------------------------------------------
+   10.6 CARD
+   -------------------------------------------------------------------------- */
+.card-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  height: 100%;
+  padding: var(--spazio-7);
+  background-color: #f4f1ec;
+  background-color: var(--colore-carta);
+}
+
+.card-info .icona {
+  width: 40px;
+  height: 40px;
+  color: #d6001c;
+  color: var(--colore-rosso);
+}
+
+.card-info p {
+  font-size: var(--fs-piccolo);
+  line-height: var(--lh-piccolo);
+  color: #5e5e5e;
+  color: var(--colore-grigio);
+}
+
+.card-info .link-azione {
+  margin-top: auto;
+}
+
+
+/* --------------------------------------------------------------------------
+   10.7 BLOCCO TESTO + FOTO (Mole, Premio, Opere)
+   -------------------------------------------------------------------------- */
+.blocco-testo {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  height: 100%;
+}
+
+.blocco-testo .link-azione {
+  margin-top: auto;
+  padding-top: var(--spazio-6);
+}
+
+.blocco-foto {
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  object-fit: cover;
+}
+
+.statistiche li {
+  padding-top: 14px;
+  margin-top: var(--spazio-6);
+  border-top: 1px solid #3a3833;
+}
+
+.statistiche__dato {
+  display: block;
+  font-family: var(--font-titoli);
+  font-weight: var(--peso-titoli);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+}
+
+.statistiche__etichetta {
+  display: block;
+  font-size: var(--fs-piccolo);
+  line-height: var(--lh-piccolo);
+}
+
+/* Scorrimento orizzontale delle opere */
+.scorrimento {
+  display: flex;
+  gap: var(--griglia-gutter);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: var(--spazio-4);
+  margin-right: calc(var(--griglia-margine) * -1);
+}
+
+.scorrimento > li {
+  flex: 0 0 auto;
+}
+
+.scorrimento__voce {
+  display: block;
+  flex: 0 0 auto;
+  width: 260px;
+  scroll-snap-align: start;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.scorrimento__voce img {
+  width: 100%;
+  aspect-ratio: 325 / 390;
+  object-fit: cover;
+}
+
+@media (min-width: 992px) {
+  .scorrimento__voce {
+    width: 325px;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   10.8 FASCIA ROSSA (invito all'azione + foto)
+   -------------------------------------------------------------------------- */
+.fascia-rossa__testo {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--spazio-6);
+  height: 100%;
+  padding: var(--spazio-11) var(--griglia-margine);
+}
+
+.fascia-rossa__foto {
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  object-fit: cover;
+}
+
+@media (min-width: 992px) {
+  .fascia-rossa {
+    min-height: 600px;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   10.9 NEWSLETTER
+   -------------------------------------------------------------------------- */
+.modulo-newsletter {
+  display: flex;
+  margin-top: var(--spazio-4);
+}
+
+.modulo-newsletter input {
+  flex: 1;
+  min-width: 0;
+  min-height: 60px;
+  padding: 0 var(--spazio-5);
+  border: 1px solid #0b0b0b;
+  background-color: #ffffff;
+}
+
+.modulo-newsletter input::placeholder {
+  color: #5e5e5e;
+}
+
+.modulo-newsletter .bottone {
+  min-height: 60px;
+  background-color: #0b0b0b;
+  border-color: #0b0b0b;
+}
+
+.modulo-newsletter .bottone:hover {
+  background-color: #d6001c;
+  border-color: #d6001c;
+}
+
+
+/* --------------------------------------------------------------------------
+   10.10 FOOTER
+   -------------------------------------------------------------------------- */
+.footer {
+  padding: 72px 0 var(--spazio-8);
+  background-color: #0b0b0b;
+  color: #ffffff;
+  font-size: var(--fs-piccolo);
+  line-height: var(--lh-piccolo);
+}
+
+.footer a {
+  color: #ffffff;
+}
+
+.footer__loghi {
+  display: flex;
+  align-items: center;
+  gap: var(--spazio-8);
+  color: #ffffff;
+}
+
+.footer__loghi .logo-museo {
+  width: 196px;
+  height: 46px;
+}
+
+.footer__loghi .logo-mic {
+  width: 169px;
+  height: 55px;
+}
+
+.footer__social,
+.footer__legale {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spazio-4) var(--spazio-7);
+  font-weight: var(--peso-medium);
+  font-size: var(--fs-pretitolo);
+  line-height: var(--lh-pretitolo);
+  letter-spacing: var(--ls-pretitolo);
+  text-transform: uppercase;
+}
+
+.footer__social a,
+.footer__legale a {
+  text-decoration: none;
+}
+
+.footer__social a:active,
+.footer__legale a:active,
+.footer__social a:focus-visible,
+.footer__legale a:focus-visible {
+  text-decoration: underline;
+}
+
+.footer__colonne {
+  margin-top: 56px;
+  padding-top: var(--spazio-8);
+  border-top: 1px solid #3a3833;
+}
+
+.footer__colonna {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spazio-4);
+}
+
+.footer__titolo {
+  font-weight: var(--peso-medium);
+  font-size: var(--fs-pretitolo);
+  line-height: var(--lh-pretitolo);
+  letter-spacing: var(--ls-pretitolo);
+  text-transform: uppercase;
+}
+
+.footer__colonna address {
+  font-style: normal;
+}
+
+.footer__legale-riga {
+  margin-top: 56px;
+}
+
+/* Correzioni */
+.sfondo-rosso .bottone--chiaro,
+.sfondo-rosso .bottone--chiaro:hover {
+  color: #0b0b0b;
+}
+
+.sfondo-rosso .bottone--chiaro:hover {
+  background-color: #f4f1ec;
+}
+
+.nav__icona svg {
+  width: 22px;
+  height: 22px;
+}
+
+.footer__colonne {
+  position: relative;
+  border-top: 0;
+}
+
+.footer__colonne::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: calc(var(--bs-gutter-x) * 0.5);
+  right: calc(var(--bs-gutter-x) * 0.5);
+  border-top: 1px solid #3a3833;
+}
+
+
+/* ==========================================================================
+   11. INTERAZIONI E ANIMAZIONI
+   Tutte disattivate se il sistema chiede meno movimento (vedi sezione 9).
+   ========================================================================== */
+
+/* — Mega menu e velo: dissolvenza in apertura — */
+@keyframes comparsa {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes dissolvenza {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes entra-sinistra {
+  from { opacity: 0; transform: translateX(-40px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.mega:not([hidden]) {
+  animation: comparsa 600ms var(--easing-entrata) both;
+}
+
+.velo:not([hidden]) {
+  animation: dissolvenza 600ms var(--easing-entrata) both;
+}
+
+/* Dentro il mega menu le parole entrano da sinistra, una dopo l'altra */
+.mega:not([hidden]) .mega__indice .pretitolo,
+.mega:not([hidden]) .mega__elenco li,
+.mega:not([hidden]) .mega__indice > .link-azione,
+.mega:not([hidden]) .promo > *:not(img) {
+  animation: entra-sinistra 800ms var(--easing-entrata) both;
+}
+
+.mega:not([hidden]) .mega__indice .pretitolo        { animation-delay: 80ms; }
+.mega:not([hidden]) .mega__elenco li:nth-child(1)   { animation-delay: 140ms; }
+.mega:not([hidden]) .mega__elenco li:nth-child(2)   { animation-delay: 200ms; }
+.mega:not([hidden]) .mega__elenco li:nth-child(3)   { animation-delay: 260ms; }
+.mega:not([hidden]) .mega__elenco li:nth-child(4)   { animation-delay: 320ms; }
+.mega:not([hidden]) .mega__elenco li:nth-child(5)   { animation-delay: 380ms; }
+.mega:not([hidden]) .mega__elenco li:nth-child(6)   { animation-delay: 440ms; }
+.mega:not([hidden]) .mega__indice > .link-azione    { animation-delay: 500ms; }
+.mega:not([hidden]) .promo > .pretitolo             { animation-delay: 200ms; }
+.mega:not([hidden]) .promo > .h1                    { animation-delay: 300ms; }
+.mega:not([hidden]) .promo > p:not(.pretitolo):not(.h1) { animation-delay: 400ms; }
+.mega:not([hidden]) .promo > .bottone               { animation-delay: 500ms; }
+
+/* X per chiudere il mega menu, in alto a sinistra */
+.mega__chiudi {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: var(--spazio-6);
+  border: 1px solid #0b0b0b;
+  border-radius: 50%;
+  background: none;
+  color: #0b0b0b;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color var(--durata) var(--easing),
+              color var(--durata) var(--easing),
+              transform var(--durata) var(--easing);
+}
+
+.mega__chiudi:hover {
+  background-color: #0b0b0b;
+  color: #ffffff;
+  transform: rotate(90deg);
+}
+
+.mega:not([hidden]) .mega__chiudi {
+  animation: entra-sinistra 800ms var(--easing-entrata) both;
+}
+
+.mega .container {
+  position: relative;
+}
+
+/* La foto della promo si accende con una dissolvenza */
+.mega:not([hidden]) .promo > img {
+  animation: dissolvenza 900ms var(--easing-entrata) both;
+}
+
+/* Hero della home: titolo, payoff e bottone entrano da sinistra all'apertura */
+.hero .display,
+.hero .hero__testo,
+.hero .bottone {
+  animation: entra-sinistra 1100ms var(--easing-entrata) both;
+}
+
+.hero .display     { animation-delay: 150ms; }
+
+/* Quando l'hero rientra nello schermo usa le comparse dello scroll */
+.hero .entra {
+  animation: none;
+}
+.hero .hero__testo { animation-delay: 350ms; }
+.hero .bottone     { animation-delay: 550ms; }
+
+/* — Bottoni — */
+.bottone {
+  transition: background-color var(--durata) var(--easing),
+              color var(--durata) var(--easing),
+              border-color var(--durata) var(--easing),
+              transform var(--durata) var(--easing);
+}
+
+.bottone span[aria-hidden="true"] {
+  display: inline-block;
+  transition: transform var(--durata) var(--easing);
+}
+
+.bottone:hover span[aria-hidden="true"] {
+  transform: translateX(4px);
+}
+
+.bottone:active {
+  transform: translateY(1px);
+}
+
+/* Bottone rosso su foto (hero, promo): al passaggio diventa bianco */
+.hero .bottone:hover,
+.promo .bottone:hover {
+  background-color: #ffffff;
+  border-color: #ffffff;
+  color: #0b0b0b;
+}
+
+/* Bottone bianco su fascia rossa: al passaggio diventa nero */
+.sfondo-rosso .bottone--chiaro:hover {
+  background-color: #0b0b0b;
+  border-color: #0b0b0b;
+  color: #ffffff;
+}
+
+/* — Icone dell'header — */
+.nav__icona {
+  transition: background-color var(--durata) var(--easing),
+              color var(--durata) var(--easing),
+              border-color var(--durata) var(--easing);
+}
+
+.nav__icona:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #f07a6e;
+  border-color: #f07a6e;
+}
+
+/* — Opere nel carosello: la foto si avvicina leggermente — */
+.scorrimento__voce {
+  overflow: hidden;
+}
+
+.scorrimento__voce img {
+  transition: transform 500ms var(--easing);
+}
+
+.scorrimento__voce:hover img {
+  transform: scale(1.04);
+}
+
+.scorrimento__voce {
+  text-decoration: none;
+}
+
+.scorrimento__titolo {
+  display: block;
+  margin-top: var(--spazio-3);
+  font-family: var(--font-titoli);
+  font-weight: var(--peso-titoli-medio);
+  font-size: var(--fs-h3);
+  line-height: var(--lh-h3);
+  transition: color var(--durata) var(--easing);
+}
+
+.scorrimento__autore {
+  display: block;
+  margin-top: var(--spazio-1);
+  font-size: var(--fs-piccolo);
+  line-height: var(--lh-piccolo);
+  color: #b5b5b5;
+  color: var(--colore-grigio-su-scuro);
+}
+
+.scorrimento__voce:hover .scorrimento__titolo {
+  color: #f07a6e;
+}
+
+/* — Carosello che scorre da solo — */
+.carosello .scorrimento {
+  scroll-snap-type: none;
+  scrollbar-width: none;
+}
+
+.carosello .scorrimento::-webkit-scrollbar {
+  display: none;
+}
+
+/* — Comparsa delle sezioni durante lo scroll —
+   La classe .rivela la mette il JavaScript solo alle sezioni che all'apertura
+   sono ancora fuori dallo schermo: quello che si vede subito non si anima. */
+.rivela {
+  opacity: 0;
+}
+
+/* La transizione parte solo quando la sezione diventa visibile,
+   così all'apertura della pagina non si vede nessuna dissolvenza al contrario */
+.rivela.visibile {
+  opacity: 1;
+  transition: opacity 1000ms var(--easing-entrata);
+}
+
+/* Testi allineati a sinistra: entrano da sinistra con dissolvenza,
+   uno dopo l'altro (il ritardo --ritardo lo calcola il JavaScript). */
+.entra {
+  opacity: 0;
+  transform: translateX(-40px);
+}
+
+/* Foto che entrano da destra (classe .da-destra nell'HTML) */
+.entra--destra {
+  transform: translateX(60px);
+}
+
+/* Testi centrati: salgono appena, senza spostarsi di lato */
+.entra--centro {
+  transform: translateY(16px);
+}
+
+.visibile .entra {
+  opacity: 1;
+  transform: none;
+  transition: opacity 1000ms var(--easing-entrata) var(--ritardo, 0ms),
+              transform 1000ms var(--easing-entrata) var(--ritardo, 0ms);
+}
+
+/* Finita l'entrata, i bottoni tornano alle loro transizioni di hover */
+.visibile .bottone.entra {
+  transition: opacity 1000ms var(--easing-entrata) var(--ritardo, 0ms),
+              transform 1000ms var(--easing-entrata) var(--ritardo, 0ms),
+              background-color var(--durata) var(--easing),
+              color var(--durata) var(--easing),
+              border-color var(--durata) var(--easing);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rivela,
+  .entra {
+    opacity: 1;
+    transform: none;
+  }
+
+  .mega:not([hidden]),
+  .velo:not([hidden]),
+  .mega:not([hidden]) *,
+  .hero .display,
+  .hero .hero__testo,
+  .hero .bottone {
+    animation: none;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   11.1 NOVITÀ della home
+   Il titolo "Novità" resta fisso; sotto, gli eventi del momento cambiano da
+   soli: testo che entra da sinistra, foto che entra da destra.
+   -------------------------------------------------------------------------- */
+@keyframes entra-destra {
+  from { opacity: 0; transform: translateX(60px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes esce {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+.novita__titolo {
+  margin-bottom: var(--spazio-8);
+}
+
+.novita__pila {
+  display: grid;
+}
+
+/* Tutte le novità stanno nella stessa cella: se ne vede una alla volta */
+.novita__voce {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  opacity: 0;
+}
+
+.novita__voce.attiva {
+  visibility: visible;
+  opacity: 1;
+}
+
+.novita__voce.uscente {
+  visibility: visible;
+  animation: esce 700ms var(--easing-entrata) both;
+}
+
+.novita__voce.attiva .blocco-testo > * {
+  animation: entra-sinistra 1400ms var(--easing-entrata) both;
+}
+
+.novita__voce.attiva .blocco-testo > :nth-child(1) { animation-delay: 100ms; }
+.novita__voce.attiva .blocco-testo > :nth-child(2) { animation-delay: 200ms; }
+.novita__voce.attiva .blocco-testo > :nth-child(3) { animation-delay: 300ms; }
+.novita__voce.attiva .blocco-testo > :nth-child(4) { animation-delay: 400ms; }
+
+.novita__voce.attiva .novita__foto {
+  animation: entra-destra 1600ms var(--easing-entrata) 100ms both;
+}
+
+.novita__foto {
+  aspect-ratio: 900 / 376;
+  height: auto;
+}
+
+/* Frecce avanti e indietro sopra la foto */
+.novita__comandi {
+  grid-area: 1 / 1;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.novita__frecce {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  aspect-ratio: 900 / 376;
+  padding: 0 var(--spazio-5);
+}
+
+.novita__freccia {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border: 0;
+  border-radius: 50%;
+  background-color: #ffffff;
+  color: #0b0b0b;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  pointer-events: auto;
+  opacity: 0;
+  transform: scale(0.85);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+  transition: opacity var(--durata) var(--easing),
+              transform var(--durata) var(--easing),
+              background-color var(--durata) var(--easing),
+              color var(--durata) var(--easing);
+}
+
+/* Compaiono passando sulla foto (o col focus da tastiera) */
+.novita__pila:hover .novita__freccia,
+.novita__freccia:focus-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.novita__freccia:hover {
+  background-color: #d6001c;
+  color: #ffffff;
+}
+
+/* Sui dispositivi touch, senza mouse, restano sempre visibili */
+@media (hover: none) {
+  .novita__freccia {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Su mobile la foto va sotto il testo: le frecce restano sul lato destro */
+@media (max-width: 991.98px) {
+  .novita__comandi {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .novita__voce.attiva .blocco-testo > *,
+  .novita__voce.attiva .novita__foto,
+  .novita__voce.uscente {
+    animation: none;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   11.2 FOTO CHE SI DISSOLVONO (Mole Vanvitelliana)
+   Le foto stanno una sopra l'altra; ogni 3 secondi la successiva
+   compare con una dissolvenza lenta. Nessuna freccia.
+   -------------------------------------------------------------------------- */
+.dissolvenza {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 900 / 501;
+  overflow: hidden;
+  background-color: #0b0b0b;
+}
+
+.dissolvenza img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 1400ms var(--easing-entrata),
+              transform 3400ms linear;
+}
+
+.dissolvenza img.attiva {
+  opacity: 1;
+  transform: none;
+}
+
+/* Credito della foto (licenza Creative Commons), in basso a destra */
+.dissolvenza__credito {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  padding: 4px 10px;
+  background-color: rgba(11, 11, 11, 0.7);
+  color: #ffffff;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.dissolvenza__credito:empty {
+  display: none;
+}
+
+/* Blocco Mole: il testo a sinistra finisce insieme alla foto */
+.blocco-testo--allineato {
+  justify-content: space-between;
+}
+
+.blocco-testo--allineato .statistiche {
+  margin-top: auto;
+}
+
+.blocco-testo--allineato .statistiche li:first-child {
+  margin-top: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dissolvenza img {
+    transition: opacity 600ms linear;
+    transform: none;
+  }
+}
+
+
+/* ==========================================================================
+   12. COMPONENTI DELLE PAGINE INTERNE
+   Stessi blocchi in tutte le pagine: briciole, titolo pagina, hero rossa,
+   righe di sottosezione, corpo con indice, tabelle, passi, card, moduli,
+   pagina successiva.
+   ========================================================================== */
+
+/* — 12.1 Briciole di pane (percorso di navigazione) — */
+.briciole {
+  padding: var(--spazio-4) 0;
+  border-bottom: 1px solid #3a3833;
+  font-size: var(--fs-piccolo);
+  line-height: var(--lh-piccolo);
+}
+
+.briciole ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spazio-3);
+}
+
+.briciole li + li::before {
+  content: "›";
+  margin-right: var(--spazio-3);
+  color: #b5b5b5;
+}
+
+.briciole [aria-current="page"] {
+  color: #f07a6e;
+  font-weight: var(--peso-semibold);
+}
+
+.briciole__indietro {
+  font-weight: var(--peso-semibold);
+}
+
+/* — 12.2 Titolo della pagina — */
+.titolo-pagina {
+  padding: var(--spazio-10) 0 var(--spazio-8);
+  border-bottom: 1px solid #d9d4cc;
+}
+
+.titolo-pagina .pretitolo {
+  margin-bottom: var(--spazio-6);
+}
+
+.titolo-pagina__lead {
+  margin-top: var(--spazio-6);
+}
+
+/* — 12.3 Hero rossa delle pagine generali (testo + foto) — */
+.hero-rossa__testo {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--spazio-6);
+  height: 100%;
+  min-height: 420px;
+  padding: var(--spazio-10) var(--griglia-margine);
+}
+
+.hero-rossa__foto {
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  object-fit: cover;
+}
+
+@media (min-width: 992px) {
+  .hero-rossa__testo,
+  .hero-rossa__foto {
+    min-height: 560px;
+  }
+}
+
+/* Entrata all'apertura: titolo e testo da sinistra, foto da destra */
+.hero-rossa .display,
+.hero-rossa .sottotitolo,
+.titolo-pagina .pretitolo,
+.titolo-pagina h1,
+.titolo-pagina__lead {
+  animation: entra-sinistra 1100ms var(--easing-entrata) both;
+}
+
+.hero-rossa .display,
+.titolo-pagina .pretitolo  { animation-delay: 100ms; }
+.titolo-pagina h1          { animation-delay: 250ms; }
+.hero-rossa .sottotitolo,
+.titolo-pagina__lead       { animation-delay: 400ms; }
+
+.hero-rossa__foto {
+  animation: entra-destra 1300ms var(--easing-entrata) 200ms both;
+}
+
+.hero-rossa .entra,
+.titolo-pagina .entra {
+  animation: none;
+}
+
+/* — 12.4 Righe di sottosezione (pagine generali) — */
+.righe {
+  border-top: 1px solid #0b0b0b;
+}
+
+.riga {
+  padding: var(--spazio-8) 0;
+  border-bottom: 1px solid #d9d4cc;
+}
+
+.riga .link-azione {
+  white-space: nowrap;
+}
+
+.riga__orari {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--spazio-2) var(--spazio-6);
+}
+
+.riga__orari dt {
+  color: #5e5e5e;
+}
+
+/* — 12.5 Blocco editoriale (foto + testo su carta) — */
+.editoriale__testo {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--spazio-6);
+  height: 100%;
+  padding: var(--spazio-10) var(--griglia-margine);
+}
+
+@media (min-width: 992px) {
+  .editoriale__testo {
+    padding: var(--spazio-11);
+  }
+}
+
+/* — 12.6 Fascia d'invito (rossa, a tutta larghezza) — */
+.fascia-invito {
+  padding: var(--spazio-11) 0;
+}
+
+.fascia-invito p {
+  margin-top: var(--spazio-3);
+}
+
+/* — 12.7 Corpo con indice laterale — */
+.corpo {
+  padding: var(--spazio-10) 0 var(--spazio-12);
+}
+
+.indice {
+  position: sticky;
+  top: calc(var(--header-altezza) + var(--spazio-6));
+}
+
+.indice a {
+  display: flex;
+  gap: var(--spazio-4);
+  padding: var(--spazio-4) 0;
+  border-bottom: 1px solid #d9d4cc;
+  font-weight: var(--peso-semibold);
+  font-size: var(--fs-piccolo);
+  line-height: var(--lh-piccolo);
+  text-decoration: none;
+  transition: color var(--durata) var(--easing),
+              padding-left var(--durata) var(--easing);
+}
+
+.indice li:first-child a {
+  border-top: 1px solid #0b0b0b;
+}
+
+.indice a:hover {
+  padding-left: var(--spazio-2);
+}
+
+.indice a[aria-current="page"] {
+  padding-left: var(--spazio-5);
+  color: #d6001c;
+}
+
+.indice__numero {
+  min-width: 18px;
+  color: #5e5e5e;
+  font-weight: var(--peso-medium);
+  font-size: var(--fs-pretitolo);
+}
+
+.indice a[aria-current="page"] .indice__numero {
+  color: #d6001c;
+}
+
+.contenuto > * + * {
+  margin-top: var(--spazio-6);
+}
+
+.contenuto > h2:not(:first-child) {
+  margin-top: var(--spazio-10);
+}
+
+.contenuto > p {
+  max-width: 785px;
+}
+
+.contenuto__foto {
+  width: 100%;
+  aspect-ratio: 900 / 460;
+  object-fit: cover;
+}
+
+/* — 12.8 Tabelle a due colonne (orari, biglietti, dati) — */
+.tabella {
+  border-top: 1px solid #0b0b0b;
+}
+
+.tabella__riga {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spazio-1) var(--spazio-5);
+  padding: var(--spazio-5) 0;
+  border-bottom: 1px solid #d9d4cc;
+}
+
+@media (min-width: 768px) {
+  .tabella__riga {
+    grid-template-columns: 325px 1fr auto;
+    align-items: baseline;
+  }
+}
+
+.tabella__etichetta {
+  font-size: var(--fs-piccolo);
+}
+
+.tabella__valore {
+  font-weight: var(--peso-semibold);
+}
+
+.tabella__nota {
+  color: #d6001c;
+  font-weight: var(--peso-medium);
+  font-size: var(--fs-pretitolo);
+  letter-spacing: var(--ls-pretitolo);
+  text-transform: uppercase;
+}
+
+/* — 12.9 Passi numerati e griglie di voci — */
+.passo__numero {
+  display: block;
+  margin-bottom: var(--spazio-3);
+  color: #d6001c;
+  font-family: var(--font-titoli);
+  font-weight: var(--peso-titoli);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+}
+
+.passo p,
+.voce p {
+  margin-top: var(--spazio-2);
+  font-size: var(--fs-piccolo);
+  line-height: var(--lh-piccolo);
+  color: #5e5e5e;
+}
+
+.voce__nomi {
+  margin-top: var(--spazio-2);
+  font-size: var(--fs-piccolo);
+  color: #5e5e5e;
+}
+
+.elenco-trattini li {
+  position: relative;
+  padding: var(--spazio-3) 0 var(--spazio-3) var(--spazio-8);
+  border-bottom: 1px solid #d9d4cc;
+}
+
+.elenco-trattini li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: #d6001c;
+}
+
+/* — 12.10 Card orizzontali (foto a sinistra, testo a destra) — */
+.card-orizzontale {
+  padding: var(--spazio-6) 0;
+  border-bottom: 1px solid #d9d4cc;
+}
+
+.card-orizzontale:first-child {
+  border-top: 1px solid #0b0b0b;
+}
+
+.card-orizzontale__foto {
+  overflow: hidden;
+}
+
+.card-orizzontale__foto img {
+  width: 100%;
+  aspect-ratio: 325 / 224;
+  object-fit: cover;
+  transition: transform 600ms var(--easing-entrata);
+}
+
+.card-orizzontale:hover .card-orizzontale__foto img {
+  transform: scale(1.05);
+}
+
+.card-orizzontale__testo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spazio-2);
+}
+
+.card-orizzontale__testo p {
+  font-size: var(--fs-piccolo);
+  line-height: var(--lh-piccolo);
+  color: #5e5e5e;
+}
+
+/* — 12.11 Card grandi con foto sopra (eventi, percorsi) — */
+.card-grande__foto {
+  overflow: hidden;
+  margin-bottom: var(--spazio-5);
+}
+
+.card-grande__foto img {
+  width: 100%;
+  aspect-ratio: 900 / 370;
+  object-fit: cover;
+  transition: transform 600ms var(--easing-entrata);
+}
+
+.card-grande:hover .card-grande__foto img {
+  transform: scale(1.04);
+}
+
+.card-grande {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spazio-2);
+}
+
+/* — 12.12 Scheda del referente / riquadri su carta — */
+.riquadro {
+  padding: var(--spazio-7);
+  background-color: #f4f1ec;
+}
+
+/* — 12.13 Pagina successiva (fascia carta in fondo) — */
+.pagina-successiva a {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--spazio-6);
+  padding: var(--spazio-10) 0;
+  text-decoration: none;
+}
+
+.pagina-successiva .pretitolo {
+  margin-right: auto;
+}
+
+.pagina-successiva__titolo {
+  font-family: var(--font-titoli);
+  font-weight: var(--peso-titoli);
+  font-size: var(--fs-h1);
+  line-height: var(--lh-h1);
+  text-align: right;
+}
+
+.pagina-successiva__freccia {
+  color: #d6001c;
+  font-size: var(--fs-h1);
+  transition: transform 400ms var(--easing-entrata);
+}
+
+.pagina-successiva a:hover .pagina-successiva__freccia {
+  transform: translateX(12px);
+}
+
+/* — 12.14 Moduli — */
+.modulo {
+  display: grid;
+  gap: var(--spazio-6);
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spazio-2);
+}
+
+.campo label,
+.campo legend {
+  font-weight: var(--peso-medium);
+  font-size: var(--fs-pretitolo);
+  line-height: var(--lh-pretitolo);
+  letter-spacing: var(--ls-pretitolo);
+  text-transform: uppercase;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  width: 100%;
+  min-height: 56px;
+  padding: var(--spazio-3) var(--spazio-4);
+  border: 1px solid #0b0b0b;
+  background-color: #ffffff;
+  transition: border-color var(--durata) var(--easing),
+              box-shadow var(--durata) var(--easing);
+}
+
+.campo textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.campo input:hover,
+.campo textarea:hover {
+  border-color: #d6001c;
+}
+
+.campo input:focus,
+.campo textarea:focus,
+.campo select:focus {
+  outline: none;
+  border-color: #d6001c;
+  box-shadow: 0 0 0 3px rgba(214, 0, 28, 0.2);
+}
+
+fieldset.campo {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.scelte {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spazio-3);
+  margin-top: var(--spazio-2);
+}
+
+/* Scelte a pillola (radio e checkbox) */
+.scelta {
+  position: relative;
+}
+
+.scelta input {
+  position: absolute;
+  opacity: 0;
+}
+
+.scelta span {
+  display: inline-block;
+  padding: var(--spazio-3) var(--spazio-5);
+  border: 1px solid #0b0b0b;
+  border-radius: var(--raggio-pillola);
+  cursor: pointer;
+  transition: background-color var(--durata) var(--easing),
+              color var(--durata) var(--easing),
+              border-color var(--durata) var(--easing);
+}
+
+.scelta span:hover {
+  border-color: #d6001c;
+  color: #d6001c;
+}
+
+.scelta input:checked + span {
+  background-color: #0b0b0b;
+  border-color: #0b0b0b;
+  color: #ffffff;
+}
+
+.scelta input:focus-visible + span {
+  outline: var(--focus);
+  outline-offset: 3px;
+}
+
+.consenso {
+  display: flex;
+  gap: var(--spazio-3);
+  align-items: flex-start;
+  font-size: var(--fs-piccolo);
+}
+
+.consenso input {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  accent-color: #d6001c;
+}
+
+.modulo__esito {
+  padding: var(--spazio-5);
+  border-left: 4px solid #d6001c;
+  background-color: #f4f1ec;
+  animation: entra-sinistra 700ms var(--easing-entrata) both;
+}
+
+/* — 12.15 Audiodescrizione — */
+.audio {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spazio-4);
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.audio__cerchio {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: #d6001c;
+  color: #ffffff;
+  font-size: 18px;
+  transition: transform var(--durata) var(--easing),
+              background-color var(--durata) var(--easing);
+}
+
+.audio:hover .audio__cerchio {
+  transform: scale(1.08);
+  background-color: #0b0b0b;
+}
+
+.audio[aria-pressed="true"] .audio__cerchio {
+  animation: pulsa 1.4s ease-in-out infinite;
+}
+
+@keyframes pulsa {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(214, 0, 28, 0.45); }
+  50%      { box-shadow: 0 0 0 12px rgba(214, 0, 28, 0); }
+}
+
+.audio__testo {
+  display: flex;
+  flex-direction: column;
+}
+
+.audio__titolo {
+  font-weight: var(--peso-semibold);
+  font-size: var(--fs-link-grande);
+}
+
+.audio__durata {
+  font-size: var(--fs-piccolo);
+  color: #5e5e5e;
+}
+
+/* — 12.16 Schede (tab) e filtri — */
+.schede {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spazio-6);
+  border-bottom: 1px solid #d9d4cc;
+}
+
+.scheda-tab {
+  padding: var(--spazio-3) 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  font-weight: var(--peso-semibold);
+  font-size: var(--fs-piccolo);
+  cursor: pointer;
+  transition: color var(--durata) var(--easing),
+              border-color var(--durata) var(--easing);
+}
+
+.scheda-tab:hover {
+  color: #d6001c;
+}
+
+.scheda-tab[aria-selected="true"] {
+  color: #d6001c;
+  border-bottom-color: #d6001c;
+}
+
+.filtrabile[hidden] {
+  display: none;
+}
+
+.filtrabile.appare {
+  animation: entra-sinistra 600ms var(--easing-entrata) both;
+}
+
+.vuoto {
+  padding: var(--spazio-8) 0;
+  color: #5e5e5e;
+}
+
+/* — 12.17 Griglia opere — */
+.opera {
+  display: block;
+  text-decoration: none;
+}
+
+.opera__foto {
+  overflow: hidden;
+  margin-bottom: var(--spazio-3);
+}
+
+.opera__foto img {
+  width: 100%;
+  aspect-ratio: 325 / 390;
+  object-fit: cover;
+  transition: transform 600ms var(--easing-entrata);
+}
+
+.opera:hover .opera__foto img {
+  transform: scale(1.05);
+}
+
+.opera__titolo {
+  display: block;
+  font-family: var(--font-titoli);
+  font-weight: var(--peso-titoli-medio);
+  font-size: var(--fs-h3);
+  line-height: var(--lh-h3);
+  transition: color var(--durata) var(--easing);
+}
+
+.opera:hover .opera__titolo {
+  color: #d6001c;
+}
+
+.opera__descrizione {
+  display: block;
+  margin-top: var(--spazio-1);
+  font-size: var(--fs-piccolo);
+  line-height: var(--lh-piccolo);
+  color: #5e5e5e;
+}
+
+.campo-ricerca input {
+  border: 0;
+  background: none;
+  min-height: 56px;
+  flex: 1;
+}
+
+.campo-ricerca {
+  border: 1px solid #0b0b0b;
+  border-radius: 0;
+  background-color: #ffffff;
+}
+
+.filtri-gruppo {
+  margin-top: var(--spazio-8);
+}
+
+.filtri-gruppo h2 {
+  margin-bottom: var(--spazio-4);
+}
+
+.filtri-gruppo .scelte {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* — 12.18 Numeri grandi — */
+.numero-grande {
+  font-family: var(--font-titoli);
+  font-weight: var(--peso-titoli);
+  font-size: var(--fs-display);
+  line-height: var(--lh-display);
+}
+
+/* — 12.19 Negozio — */
+.prodotto {
+  display: block;
+  text-decoration: none;
+}
+
+.prodotto__copertina {
+  display: flex;
+  align-items: flex-end;
+  aspect-ratio: 440 / 520;
+  margin-bottom: var(--spazio-4);
+  padding: var(--spazio-7);
+  background-color: #f4f1ec;
+  overflow: hidden;
+  transition: background-color 400ms var(--easing-entrata);
+}
+
+.prodotto__copertina span {
+  font-family: var(--font-titoli);
+  font-weight: var(--peso-titoli);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  transition: transform 600ms var(--easing-entrata);
+}
+
+.prodotto:hover .prodotto__copertina {
+  background-color: #0b0b0b;
+  color: #ffffff;
+}
+
+.prodotto:hover .prodotto__copertina span {
+  transform: translateY(-8px);
+}
+
+.prodotto__prezzo {
+  margin-top: var(--spazio-2);
+  font-weight: var(--peso-semibold);
+}
+
+.quantita {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #0b0b0b;
+}
+
+.quantita button {
+  width: 48px;
+  height: 48px;
+  border: 0;
+  background: none;
+  font-size: 20px;
+  cursor: pointer;
+  transition: background-color var(--durata) var(--easing);
+}
+
+.quantita button:hover {
+  background-color: #f4f1ec;
+}
+
+.quantita output {
+  min-width: 32px;
+  text-align: center;
+  font-weight: var(--peso-semibold);
+}
+
+.riepilogo {
+  position: sticky;
+  top: calc(var(--header-altezza) + var(--spazio-6));
+  padding: var(--spazio-7);
+  background-color: #f4f1ec;
+}
+
+.riepilogo__riga {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--spazio-3) 0;
+  border-bottom: 1px solid #d9d4cc;
+}
+
+.riepilogo__totale {
+  font-family: var(--font-titoli);
+  font-weight: var(--peso-titoli);
+  font-size: var(--fs-h3);
+  border-bottom: 0;
+}
+
+.carrello__voce {
+  padding: var(--spazio-6) 0;
+  border-bottom: 1px solid #d9d4cc;
+}
+
+.carrello__voce.via {
+  animation: esce 400ms var(--easing) both;
+}
+
+.link-pulsante {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #d6001c;
+  font-weight: var(--peso-semibold);
+  font-size: var(--fs-piccolo);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+  transition: text-decoration-color var(--durata) var(--easing);
+}
+
+.link-pulsante:hover {
+  text-decoration-color: transparent;
+}
+
+/* Avviso breve (es. "IBAN copiato", "Aggiunto al carrello") */
+.avviso {
+  position: fixed;
+  left: 50%;
+  bottom: var(--spazio-8);
+  z-index: 200;
+  padding: var(--spazio-4) var(--spazio-6);
+  background-color: #0b0b0b;
+  color: #ffffff;
+  font-weight: var(--peso-semibold);
+  transform: translateX(-50%);
+  animation: comparsa 400ms var(--easing-entrata) both;
+}
+
+/* — 12.20 Linea del tempo a serpentina (Storia e visione) — */
+.serpentina {
+  position: relative;
+}
+
+.serpentina svg.serpentina__percorso {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: #0b0b0b;
+}
+
+.serpentina__anno {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 12.9%;
+  min-width: 120px;
+  height: 9.8%;
+  min-height: 60px;
+  border: 0;
+  border-radius: var(--raggio-pillola);
+  background-color: #d6001c;
+  color: #ffffff;
+  font-family: var(--font-titoli);
+  font-weight: var(--peso-titoli);
+  font-size: clamp(24px, 2.6vw, 38px);
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  transition: background-color var(--durata) var(--easing),
+              transform 300ms var(--easing-entrata);
+}
+
+.serpentina__anno:hover {
+  background-color: #0b0b0b;
+  transform: translate(-50%, -50%) scale(1.06);
+}
+
+.finestra {
+  width: min(560px, calc(100% - 40px));
+  padding: var(--spazio-7) var(--spazio-8) var(--spazio-8);
+  border: 0;
+  background-color: #ffffff;
+  color: #0b0b0b;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.18);
+}
+
+.finestra::backdrop {
+  background-color: rgba(11, 11, 11, 0.6);
+}
+
+.finestra[open] {
+  animation: comparsa 450ms var(--easing-entrata) both;
+}
+
+.finestra__barra {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spazio-5);
+}
+
+.finestra__anno {
+  color: #d6001c;
+  font-family: var(--font-titoli);
+  font-weight: var(--peso-titoli);
+  font-size: 20px;
+}
+
+.finestra__dato {
+  display: flex;
+  align-items: baseline;
+  gap: var(--spazio-4);
+  margin: var(--spazio-5) 0;
+  padding: var(--spazio-4) 0;
+  border-top: 1px solid #d9d4cc;
+  border-bottom: 1px solid #d9d4cc;
+}
+
+.finestra__dato strong {
+  color: #d6001c;
+  font-family: var(--font-titoli);
+  font-size: 48px;
+  line-height: 52px;
+}
+
+.finestra__dato span {
+  color: #5e5e5e;
+  font-size: var(--fs-piccolo);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-rossa .display,
+  .hero-rossa .sottotitolo,
+  .hero-rossa__foto,
+  .titolo-pagina .pretitolo,
+  .titolo-pagina h1,
+  .titolo-pagina__lead,
+  .finestra[open],
+  .filtrabile.appare,
+  .modulo__esito,
+  .avviso {
+    animation: none;
+  }
+}
+
+/* Spaziature tra elementi flex/grid (non presenti in bootstrap-grid) */
+.gap-3 { gap: var(--spazio-4); }
+.gap-4 { gap: var(--spazio-6); }
+.gap-5 { gap: var(--spazio-9); }
+
+/* Linee delle righe: dentro il margine della griglia, non oltre */
+.riga,
+.card-orizzontale,
+.carrello__voce {
+  position: relative;
+  border-bottom: 0;
+}
+
+.card-orizzontale:first-child {
+  border-top: 0;
+}
+
+.riga::after,
+.card-orizzontale::after,
+.carrello__voce::after,
+.card-orizzontale:first-child::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--bs-gutter-x) * 0.5);
+  right: calc(var(--bs-gutter-x) * 0.5);
+  bottom: 0;
+  border-bottom: 1px solid #d9d4cc;
+}
+
+.card-orizzontale:first-child::before {
+  top: 0;
+  bottom: auto;
+  border-bottom: 0;
+  border-top: 1px solid #0b0b0b;
+}
+
+/* Filtri delle opere */
+fieldset.filtri-gruppo {
+  margin-top: var(--spazio-8);
+}
+
+.filtri-gruppo legend {
+  margin-bottom: var(--spazio-4);
+  font-family: var(--font-titoli);
+  font-weight: var(--peso-titoli-medio);
+  font-size: var(--fs-h3);
+  line-height: var(--lh-h3);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.campo label.scelta {
+  font-weight: var(--peso-medium);
+  font-size: var(--fs-piccolo);
+  line-height: var(--lh-piccolo);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.filtri-gruppo .scelta span {
+  padding: 6px 14px;
+}
+
+.introduzione {
+  padding-bottom: var(--spazio-10);
+}
+
+.introduzione + .sezione:not([class*="sfondo-"]) {
+  padding-top: 0;
+}
+
+.tabella__valore {
+  font-weight: var(--peso-medium);
+}
+
+/* Bottoni delle opzioni di visualizzazione: stato attivo ben visibile */
+.bottone[aria-pressed="true"] {
+  background-color: #0b0b0b;
+  border-color: #0b0b0b;
+}
+
+.bottone[aria-pressed="true"]::before {
+  content: "✓";
+}
+
+/* — 12.30 Voce diretta del menu ("Il museo") e pagina Storia aggiornata — */
+a.nav__voce,
+a.nav__voce:hover,
+a.nav__voce:active,
+a.nav__voce:focus-visible {
+  display: inline-block;
+  text-decoration: none;
+}
+
+.storia.sezione {
+  padding-top: 96px;
+  padding-bottom: 96px;
+}
+
+.storia.sezione.pt-0 { padding-top: 0; }
+.storia.sezione.pb-0 { padding-bottom: 0; }
+
+.storia.introduzione {
+  padding-bottom: 80px;
+}
+
+.storia__linea {
+  margin-top: 72px;
+}
+
+/* infografica più sottile: pillole 136 x 56, numeri a 28px */
+.serpentina__anno {
+  width: 10%;
+  min-width: 84px;
+  height: 12.2%;
+  min-height: 40px;
+  font-size: clamp(18px, 2vw, 28px);
+}
+
+@media (max-width: 991.98px) {
+  .storia.sezione { padding-top: 64px; padding-bottom: 64px; }
+  .storia.introduzione { padding-bottom: 48px; }
+  .storia__linea { margin-top: 40px; }
+}
+.storia--foto.sezione { padding-top: 80px; }
+.titolo-pagina__lead { max-width: 900px; }
+.storia .pretitolo { margin-bottom: 16px; }
