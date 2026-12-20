@@ -1,0 +1,479 @@
+/* ==========================================================================
+   MUSEO TATTILE STATALE OMERO — main.js
+   1. Mega menu  2. Orario di oggi  3. Modalità di accessibilità salvate
+   4. Comparsa delle sezioni allo scroll  5. Carosello che scorre da solo
+   6. Novità che cambiano da sole  7. Foto della Mole in dissolvenza
+   8. Pagine interne: moduli, schede, filtri, carrello, copia, audio, linea del tempo
+   ========================================================================== */
+document.addEventListener('DOMContentLoaded', function () {
+
+  /* ---------- 1. MEGA MENU ---------- */
+  var bottoni = document.querySelectorAll('.nav__voce[aria-controls]');
+  var velo = document.querySelector('.velo');
+
+  function chiudiTutto() {
+    bottoni.forEach(function (b) {
+      b.setAttribute('aria-expanded', 'false');
+      var pannello = document.getElementById(b.getAttribute('aria-controls'));
+      if (pannello) pannello.hidden = true;
+    });
+    if (velo) velo.hidden = true;
+  }
+
+  bottoni.forEach(function (bottone) {
+    bottone.addEventListener('click', function () {
+      var aperto = bottone.getAttribute('aria-expanded') === 'true';
+      chiudiTutto();
+      if (!aperto) {
+        bottone.setAttribute('aria-expanded', 'true');
+        document.getElementById(bottone.getAttribute('aria-controls')).hidden = false;
+        if (velo) velo.hidden = false;
+      }
+    });
+  });
+
+  if (velo) velo.addEventListener('click', chiudiTutto);
+
+  // X in alto a sinistra: chiude e riporta il focus sulla voce del menu
+  document.querySelectorAll('.mega .mega__chiudi').forEach(function (x) {
+    x.addEventListener('click', function () {
+      var pannello = x.closest('.mega');
+      var voce = document.querySelector('[aria-controls="' + pannello.id + '"]');
+      chiudiTutto();
+      if (voce) voce.focus();
+    });
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') chiudiTutto();
+  });
+
+
+  /* ---------- 2. ORARIO DI OGGI (home e Organizza la visita) ----------
+     Lunedì chiuso · Mar–Sab 15:00–18:00 · Domenica 10:00–18:00 */
+  var giorni = ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'];
+  var oggi = new Date();
+  var g = oggi.getDay();
+  var orario = g === 1 ? null : (g === 0 ? ['10:00', '18:00'] : ['15:00', '18:00']);
+
+  document.querySelectorAll('[data-oggi-giorno]').forEach(function (el) {
+    el.textContent = 'Oggi, ' + giorni[g];
+  });
+  document.querySelectorAll('[data-oggi-orario]').forEach(function (el) {
+    el.textContent = orario ? orario[0] + ' – ' + orario[1] : 'Chiuso';
+  });
+  document.querySelectorAll('[data-oggi-stato]').forEach(function (el) {
+    if (!orario) { el.textContent = 'Il museo riapre domani'; return; }
+    var ora = oggi.getHours() * 60 + oggi.getMinutes();
+    var apre = parseInt(orario[0], 10) * 60;
+    var chiude = parseInt(orario[1], 10) * 60;
+    var stato = ora < apre ? 'Apre alle ' + orario[0] : (ora < chiude ? 'Aperto ora' : 'Chiuso per oggi');
+    el.textContent = stato + ' · orari aggiornati ogni giorno';
+  });
+
+
+  /* ---------- 3. MODALITÀ DI ACCESSIBILITÀ ----------
+     Salvate nel browser e applicate a <html> su tutte le pagine.
+     I controlli hanno data-modalita="contrasto|testo|carattere"
+     e data-valore="alto|grande|leggibile". */
+  var radice = document.documentElement;
+  var modalita = ['contrasto', 'testo', 'carattere'];
+
+  function leggi(nome) {
+    try { return localStorage.getItem('omero-' + nome); } catch (e) { return null; }
+  }
+  function scrivi(nome, valore) {
+    try {
+      if (valore) localStorage.setItem('omero-' + nome, valore);
+      else localStorage.removeItem('omero-' + nome);
+    } catch (e) { /* archivio non disponibile */ }
+  }
+
+  modalita.forEach(function (nome) {
+    var v = leggi(nome);
+    if (v) radice.setAttribute('data-' + nome, v);
+  });
+
+  document.querySelectorAll('[data-modalita]').forEach(function (controllo) {
+    var nome = controllo.getAttribute('data-modalita');
+    var valore = controllo.getAttribute('data-valore');
+    controllo.setAttribute('aria-pressed', radice.getAttribute('data-' + nome) === valore ? 'true' : 'false');
+    controllo.addEventListener('click', function () {
+      var attivo = radice.getAttribute('data-' + nome) === valore;
+      if (attivo) radice.removeAttribute('data-' + nome);
+      else radice.setAttribute('data-' + nome, valore);
+      scrivi(nome, attivo ? null : valore);
+      controllo.setAttribute('aria-pressed', attivo ? 'false' : 'true');
+    });
+  });
+  /* ---------- 4. COMPARSA DELLE SEZIONI ALLO SCROLL ----------
+     All'apertura si animano solo le sezioni sotto lo schermo: quelle già
+     visibili restano ferme. Quando una sezione esce dallo schermo si
+     "spegne", così tornando su (o giù) l'animazione riparte. */
+  var menoMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Testi che entrano da sinistra, uno dopo l'altro
+  var TESTI = 'h1, h2, h3, p, address, .pretitolo, .link-azione, .link-bianco, .bottone, ' +
+              '.statistiche li, .card-info, .modulo-newsletter, .footer__loghi, .footer__social, .footer__legale, ' +
+              '.riga, .card-orizzontale, .card-grande, .tabella, .passo, .voce, .elenco-trattini, .riquadro, .opera, .prodotto, .indice';
+
+  function preparaSezione(sezione) {
+    if (sezione.classList.contains('rivela')) return;
+    sezione.classList.add('rivela');
+    var n = 0;
+    sezione.querySelectorAll(TESTI).forEach(function (el) {
+      if (el.closest('.entra') || el.closest('.scorrimento') || el.closest('.mega') || el.closest('[data-voce]') || el.closest('dialog') || el.closest('.modulo') || el.closest('.serpentina')) return;
+      el.classList.add('entra');
+      if (el.closest('.text-center')) el.classList.add('entra--centro');
+      el.style.setProperty('--ritardo', Math.min(n * 90, 720) + 'ms');
+      n++;
+    });
+    // Foto che entrano da destra (es. eventi)
+    sezione.querySelectorAll('.da-destra').forEach(function (el) {
+      el.classList.add('entra', 'entra--destra');
+      el.style.setProperty('--ritardo', '150ms');
+    });
+  }
+
+  if (!menoMovimento && 'IntersectionObserver' in window) {
+    var osservatore = new IntersectionObserver(function (voci) {
+      voci.forEach(function (v) {
+        var sezione = v.target;
+        if (!v.isIntersecting) {
+          // fuori dallo schermo: si prepara e si spegne (senza transizione)
+          preparaSezione(sezione);
+          sezione.classList.remove('visibile');
+        } else if (v.intersectionRatio >= 0.12 && sezione.classList.contains('rivela')) {
+          sezione.classList.add('visibile');
+        }
+      });
+    }, { threshold: [0, 0.12] });
+
+    document.querySelectorAll('main > section, .footer').forEach(function (sezione) {
+      if (sezione.getBoundingClientRect().top > window.innerHeight) preparaSezione(sezione);
+      osservatore.observe(sezione);
+    });
+  }
+
+
+  /* ---------- 5. CAROSELLO CHE SCORRE DA SOLO ----------
+     Le opere vengono duplicate per fare un giro continuo.
+     Si ferma quando ci passi sopra, quando lo usi da tastiera o col dito,
+     e quando è fuori dallo schermo. */
+  document.querySelectorAll('[data-carosello]').forEach(function (carosello) {
+    var lista = carosello.querySelector('.scorrimento');
+    var bottone = carosello.querySelector('.carosello__pausa');
+    if (!lista) return;
+
+    var originali = Array.prototype.slice.call(lista.children);
+    originali.forEach(function (voce) {
+      var copia = voce.cloneNode(true);
+      copia.setAttribute('aria-hidden', 'true');
+      copia.querySelectorAll('a, button').forEach(function (el) { el.setAttribute('tabindex', '-1'); });
+      lista.appendChild(copia);
+    });
+
+    var velocita = 0.6;           // pixel per fotogramma (circa 36 px al secondo)
+    var posizione = 0;
+    var sopra = false;            // mouse, focus o dito sul carosello
+    var inVista = false;
+    var fermato = menoMovimento;  // con "meno movimento" parte fermo
+
+    function aggiornaBottone() {
+      if (!bottone) return;
+      bottone.setAttribute('aria-pressed', fermato ? 'true' : 'false');
+      bottone.textContent = fermato ? 'Avvia lo scorrimento' : 'Ferma lo scorrimento';
+    }
+    aggiornaBottone();
+
+    function giro() {
+      if (!sopra && inVista && !fermato) {
+        var meta = lista.scrollWidth / 2;
+        if (Math.abs(lista.scrollLeft - posizione) > 2) posizione = lista.scrollLeft; // scroll a mano
+        posizione += velocita;
+        if (posizione >= meta) posizione -= meta;
+        lista.scrollLeft = posizione;
+      }
+      window.requestAnimationFrame(giro);
+    }
+
+    ['mouseenter', 'focusin', 'touchstart'].forEach(function (ev) {
+      lista.addEventListener(ev, function () { sopra = true; }, { passive: true });
+    });
+    ['mouseleave', 'focusout', 'touchend'].forEach(function (ev) {
+      lista.addEventListener(ev, function () { sopra = false; posizione = lista.scrollLeft; }, { passive: true });
+    });
+
+    if (bottone) {
+      bottone.addEventListener('click', function () {
+        fermato = !fermato;
+        aggiornaBottone();
+      });
+    }
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (voci) {
+        inVista = voci[0].isIntersecting;
+      }).observe(carosello);
+    } else {
+      inVista = true;
+    }
+
+    window.requestAnimationFrame(giro);
+  });
+
+  /* ---------- 6. NOVITÀ CHE CAMBIANO DA SOLE ----------
+     Ogni 3 secondi passa all'evento successivo, da solo. Si ferma quando
+     la sezione è fuori dallo schermo. Le frecce sulla foto portano
+     all'evento precedente o successivo. */
+  document.querySelectorAll('[data-novita]').forEach(function (sezione) {
+    var voci = Array.prototype.slice.call(sezione.querySelectorAll('[data-voce]'));
+    if (voci.length < 2) return;
+    var attuale = 0;
+    var inVista = false;
+    var INTERVALLO = 3000;
+    var ultimoCambio = Date.now();
+
+    function imposta(n) {
+      voci.forEach(function (v, k) {
+        var attiva = k === n;
+        v.setAttribute('aria-hidden', attiva ? 'false' : 'true');
+        v.querySelectorAll('a').forEach(function (a) {
+          if (attiva) a.removeAttribute('tabindex'); else a.setAttribute('tabindex', '-1');
+        });
+      });
+    }
+
+    function mostra(n) {
+      if (n === attuale) return;
+      var vecchia = voci[attuale];
+      vecchia.classList.remove('attiva');
+      vecchia.classList.add('uscente');
+      setTimeout(function () { vecchia.classList.remove('uscente'); }, 700);
+      attuale = n;
+      voci[n].classList.add('attiva');
+      imposta(n);
+      ultimoCambio = Date.now();
+    }
+
+    // Fa ripartire l'animazione dell'evento visibile (quando torni sulla sezione)
+    function riavvia() {
+      var v = voci[attuale];
+      v.classList.remove('attiva');
+      void v.offsetWidth;
+      v.classList.add('attiva');
+      ultimoCambio = Date.now();
+    }
+
+    var prima = sezione.querySelector('[data-precedente]');
+    var dopo = sezione.querySelector('[data-successiva]');
+    if (prima) prima.addEventListener('click', function () {
+      mostra((attuale - 1 + voci.length) % voci.length);
+    });
+    if (dopo) dopo.addEventListener('click', function () {
+      mostra((attuale + 1) % voci.length);
+    });
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (e) {
+        var ora = e[0].intersectionRatio >= 0.25;
+        if (ora && !inVista && !menoMovimento) riavvia();
+        inVista = ora;
+      }, { threshold: [0, 0.25] }).observe(sezione);
+    } else {
+      inVista = true;
+    }
+
+    setInterval(function () {
+      if (menoMovimento || !inVista) return;
+      if (Date.now() - ultimoCambio >= INTERVALLO) mostra((attuale + 1) % voci.length);
+    }, 250);
+
+    imposta(0);
+  });
+
+  /* ---------- 7. FOTO IN DISSOLVENZA (Mole) ----------
+     Ogni 3 secondi compare la foto successiva. Solo quando è sullo schermo. */
+  document.querySelectorAll('[data-dissolvenza]').forEach(function (box) {
+    var foto = Array.prototype.slice.call(box.querySelectorAll('img'));
+    var credito = box.querySelector('.dissolvenza__credito');
+    if (foto.length < 2) return;
+    var n = 0;
+    var inVista = false;
+    foto.forEach(function (f) { f.loading = 'eager'; });  // tutte pronte prima del cambio
+
+    function aggiornaCredito() {
+      if (credito) credito.textContent = foto[n].getAttribute('data-credito') || '';
+    }
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (e) { inVista = e[0].isIntersecting; }).observe(box);
+    } else {
+      inVista = true;
+    }
+
+    setInterval(function () {
+      if (!inVista) return;
+      foto[n].classList.remove('attiva');
+      n = (n + 1) % foto.length;
+      foto[n].classList.add('attiva');
+      aggiornaCredito();
+    }, 3000);
+
+    aggiornaCredito();
+  });
+
+  /* ---------- 8. PAGINE INTERNE ---------- */
+
+  // Avviso breve in basso (es. "IBAN copiato")
+  function avviso(testo) {
+    var a = document.createElement('div');
+    a.className = 'avviso';
+    a.setAttribute('role', 'status');
+    a.textContent = testo;
+    document.body.appendChild(a);
+    setTimeout(function () { a.remove(); }, 2600);
+  }
+
+  // 8.1 Moduli: controllo dei campi e messaggio di conferma (il sito non invia dati)
+  document.querySelectorAll('[data-modulo]').forEach(function (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      var esito = document.createElement('p');
+      esito.className = 'modulo__esito';
+      esito.setAttribute('role', 'status');
+      esito.textContent = form.getAttribute('data-esito');
+      form.replaceWith(esito);
+    });
+  });
+
+  // 8.2 Schede (In corso / In programma / Passati)
+  document.querySelectorAll('[data-schede]').forEach(function (gruppo) {
+    var tab = gruppo.querySelectorAll('[role="tab"]');
+    var voci = document.querySelectorAll(gruppo.getAttribute('data-schede'));
+    tab.forEach(function (t) {
+      t.addEventListener('click', function () {
+        tab.forEach(function (x) { x.setAttribute('aria-selected', x === t ? 'true' : 'false'); });
+        var filtro = t.getAttribute('data-filtro');
+        voci.forEach(function (v) {
+          var mostra = filtro === 'tutti' || v.getAttribute('data-stato') === filtro;
+          v.hidden = !mostra;
+          v.classList.remove('appare');
+          if (mostra) { void v.offsetWidth; v.classList.add('appare'); }
+        });
+      });
+    });
+  });
+
+  // 8.3 Filtri e ricerca delle opere
+  var griglia = document.querySelector('[data-opere]');
+  if (griglia) {
+    var opere = griglia.querySelectorAll('[data-opera]');
+    var cerca = document.querySelector('#cerca');
+    var conteggio = document.querySelector('[data-conteggio]');
+    var vuoto = document.querySelector('[data-vuoto]');
+    function filtra() {
+      var testo = cerca ? cerca.value.trim().toLowerCase() : '';
+      var percorso = (document.querySelector('input[name="percorso"]:checked') || {}).value || '';
+      var tipologia = (document.querySelector('input[name="tipologia"]:checked') || {}).value || '';
+      var n = 0;
+      opere.forEach(function (o) {
+        var ok = (!testo || o.textContent.toLowerCase().indexOf(testo) > -1) &&
+                 (!percorso || o.getAttribute('data-percorso') === percorso) &&
+                 (!tipologia || o.getAttribute('data-tipologia') === tipologia);
+        o.hidden = !ok;
+        o.classList.remove('appare');
+        if (ok) { void o.offsetWidth; o.classList.add('appare'); n++; }
+      });
+      if (conteggio) conteggio.textContent = (percorso || 'Tutte le opere') + ' · ' + n + (n === 1 ? ' opera' : ' opere');
+      if (vuoto) vuoto.hidden = n > 0;
+    }
+    if (cerca) cerca.addEventListener('input', filtra);
+    document.querySelectorAll('input[name="percorso"], input[name="tipologia"]').forEach(function (i) {
+      i.addEventListener('change', filtra);
+    });
+    filtra();
+  }
+
+  // 8.4 Quantità e carrello: i totali si aggiornano da soli
+  function euro(n) { return '€ ' + n.toFixed(2).replace('.', ','); }
+  function aggiornaTotali() {
+    var tot = 0;
+    document.querySelectorAll('[data-voce-carrello]').forEach(function (v) {
+      var q = parseInt(v.querySelector('output').value, 10);
+      var prezzo = parseFloat(v.getAttribute('data-prezzo'));
+      v.querySelector('[data-importo]').textContent = euro(q * prezzo);
+      tot += q * prezzo;
+    });
+    document.querySelectorAll('[data-subtotale], [data-totale]').forEach(function (el) { el.textContent = euro(tot); });
+  }
+  document.querySelectorAll('.quantita').forEach(function (q) {
+    var out = q.querySelector('output');
+    q.querySelectorAll('button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var v = parseInt(out.value, 10) + (b.getAttribute('data-passo') === '+' ? 1 : -1);
+        out.value = Math.max(1, Math.min(10, v));
+        aggiornaTotali();
+      });
+    });
+  });
+  document.querySelectorAll('[data-rimuovi]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var voce = b.closest('[data-voce-carrello]');
+      voce.classList.add('via');
+      setTimeout(function () { voce.remove(); aggiornaTotali(); avviso('Prodotto rimosso dal carrello'); }, 400);
+    });
+  });
+  document.querySelectorAll('[data-aggiungi]').forEach(function (b) {
+    b.addEventListener('click', function () { avviso('Aggiunto al carrello'); });
+  });
+  if (document.querySelector('[data-voce-carrello]')) aggiornaTotali();
+
+  // 8.5 Copia negli appunti (IBAN)
+  document.querySelectorAll('[data-copia]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var testo = b.getAttribute('data-copia');
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(testo).then(function () { avviso('IBAN copiato'); });
+      } else {
+        avviso(testo);
+      }
+    });
+  });
+
+  // 8.6 Audiodescrizione: il browser legge ad alta voce il testo della pagina
+  document.querySelectorAll('[data-leggi]').forEach(function (b) {
+    if (!('speechSynthesis' in window)) return;
+    b.addEventListener('click', function () {
+      if (b.getAttribute('aria-pressed') === 'true') {
+        window.speechSynthesis.cancel();
+        return;
+      }
+      var fonte = document.getElementById(b.getAttribute('data-leggi')) || document.querySelector('main');
+      var voce = new SpeechSynthesisUtterance(fonte.innerText);
+      voce.lang = 'it-IT';
+      voce.onend = voce.onerror = function () {
+        b.setAttribute('aria-pressed', 'false');
+        b.querySelector('.audio__cerchio').textContent = '▶';
+      };
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(voce);
+      b.setAttribute('aria-pressed', 'true');
+      b.querySelector('.audio__cerchio').textContent = '❚❚';
+    });
+  });
+
+  // 8.7 Linea del tempo: ogni anno apre la sua finestra
+  document.querySelectorAll('[data-apri]').forEach(function (b) {
+    var finestra = document.getElementById(b.getAttribute('data-apri'));
+    if (!finestra || !finestra.showModal) return;
+    b.addEventListener('click', function () { finestra.showModal(); });
+    finestra.addEventListener('click', function (e) { if (e.target === finestra) finestra.close(); });
+    finestra.querySelector('[data-chiudi]').addEventListener('click', function () { finestra.close(); });
+  });
+
+});
