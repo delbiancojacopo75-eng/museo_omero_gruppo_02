@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Il museo: storia e visione | Museo Tattile Omero</title>
+  <title>Il museo: storia e visione | Museo Tattile Omero</title>
   <meta name="description" content="Vietato non toccare: la storia del Museo Omero di Ancona dal 1985 a oggi, la sua mission e il futuro museo da vivere con tutti i sensi.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/bootstrap-grid.css">
-  <link rel="stylesheet" href="css/main_css/main.css?v=202612201454">
-  <script src="js/main_js/ricerca.js?v=202612201454" defer></script>
-  <script src="js/main_js/main.js?v=202612201454" defer></script>
+  <link rel="stylesheet" href="css/main_css/main.css?v=202612201501">
+  <script src="js/main_js/ricerca.js?v=202612201501" defer></script>
+  <script src="js/main_js/main.js?v=202612201501" defer></script>
 </head>
 <body>
-  <a class="salta-contenuto" href="#contenuto">Salta al contenuto</a>
+  <a class="salta-contenuto" href="#contenuto">Salta al contenuto</a>
 
   <header class="header">
     <div class="container">
@@ -44,10 +44,10 @@
         <div class="col">
           <nav class="nav nav__desktop" aria-label="Menu principale">
             <ul class="lista-pulita nav__voci">
-              <li><a class="nav__voce" href="storia_e_visione.html" aria-current="page">Il museo</a></li>
-              <li><button class="nav__voce" type="button" aria-expanded="false" aria-controls="mega-organizza">Organizza la visita</button></li>
-              <li><button class="nav__voce" type="button" aria-expanded="false" aria-controls="mega-esplora">Esplora il museo</button></li>
-              <li><button class="nav__voce" type="button" aria-expanded="false" aria-controls="mega-educazione">Educazione e ricerca</button></li>
+              <li><a class="nav__voce" href="storia_e_visione.html" aria-current="page">Il museo</a></li>
+              <li><button class="nav__voce" type="button" aria-expanded="false" aria-controls="mega-organizza">Organizza la visita</button></li>
+              <li><button class="nav__voce" type="button" aria-expanded="false" aria-controls="mega-esplora">Esplora il museo</button></li>
+              <li><button class="nav__voce" type="button" aria-expanded="false" aria-controls="mega-educazione">Educazione e ricerca</button></li>
               <li><button class="nav__voce" type="button" aria-expanded="false" aria-controls="mega-servizi">Servizi</button></li>
             </ul>
             <span class="nav__separatore" aria-hidden="true"></span>
@@ -61,7 +61,7 @@
 <path id="Vector_4" d="M7.92952 18.2381L10.5727 12.5112L13.2159 18.2381" stroke-width="1.54185" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
 </g>
 </svg>
-                <span class="nav__etichetta">Accessibilità del sito</span>
+                <span class="nav__etichetta">Accessibilità del sito</span>
               </button>
               <button class="nav__icona" type="button" aria-expanded="false" aria-controls="ricerca" data-apri-ricerca>
                 <svg class="icona" aria-hidden="true" focusable="false" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -81,11 +81,15 @@
 </svg>
                 <span class="nav__etichetta">Negozio</span>
               </a>
+              <button class="nav__panino" type="button" aria-expanded="false" aria-controls="menu-mobile" data-apri-panino>
+                <span class="nav__panino-righe" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span class="solo-sr">Menu</span>
+              </button>
             </div>
           </nav>
           <div class="ricerca" id="ricerca" hidden>
             <form class="ricerca__modulo" role="search" action="opere.html" data-ricerca>
-              <label class="solo-sr" for="ricerca-testo">Cerca nel sito</label>
+              <label class="solo-sr" for="ricerca-testo">Cerca nel sito</label>
               <span class="ricerca__lente" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g id="Icona cerca">
 <path id="Vector" d="M16.5 9.5C16.5 13.366 13.366 16.5 9.5 16.5C5.63401 16.5 2.5 13.366 2.5 9.5C2.5 5.63401 5.63401 2.5 9.5 2.5C13.366 2.5 16.5 5.63401 16.5 9.5Z" stroke-width="1.6" stroke="currentColor"/>
@@ -99,21 +103,21 @@
             </form>
             <div class="ricerca__pannello" hidden>
               <ul class="lista-pulita ricerca__elenco" id="ricerca-suggerimenti" role="listbox" aria-label="Suggerimenti"></ul>
-              <p class="ricerca__vuoto" hidden>Nessun risultato. Prova con un'altra parola, per esempio "orari", "scuole" o "Eclisse".</p>
+              <p class="ricerca__vuoto" hidden>Nessun risultato. Prova con un'altra parola, per esempio "orari", "scuole" o "Eclisse".</p>
             </div>
           </div>
           <div class="pannello-a11y" id="pannello-accessibilita" role="dialog" aria-labelledby="titolo-a11y" hidden>
             <div class="pannello-a11y__testa">
-              <h2 class="h3" id="titolo-a11y">Accessibilità del sito</h2>
+              <h2 class="h3" id="titolo-a11y">Accessibilità del sito</h2>
               <button class="pannello-a11y__chiudi" type="button" data-chiudi-accessibilita>Chiudi <span aria-hidden="true">×</span></button>
             </div>
-            <p class="pannello-a11y__intro">Scegli come vuoi vedere il sito. Le impostazioni valgono per tutte le pagine.</p>
+            <p class="pannello-a11y__intro">Scegli come vuoi vedere il sito. Le impostazioni valgono per tutte le pagine.</p>
             <p class="pannello-a11y__gruppo">Contrasto</p>
             <div class="pannello-a11y__scelte">
               <button type="button" data-modalita="contrasto" data-valore="">Standard</button>
               <button type="button" data-modalita="contrasto" data-valore="alto">Alto contrasto</button>
             </div>
-            <p class="pannello-a11y__gruppo">Dimensione del testo</p>
+            <p class="pannello-a11y__gruppo">Dimensione del testo</p>
             <div class="pannello-a11y__scelte">
               <button type="button" data-modalita="testo" data-valore="">A&nbsp; Standard</button>
               <button type="button" data-modalita="testo" data-valore="grande">A+&nbsp; Grande</button>
@@ -128,11 +132,35 @@
               <button type="button" aria-pressed="true">Italiano</button>
               <button type="button" data-lingua="en">English</button>
             </div>
-            <p class="pannello-a11y__nota">Il sito funziona anche con il lettore di schermo, la tastiera e lo zoom del browser. Cerchi come visitare il museo senza barriere? <a href="accessibilita.html">Accessibilità del museo →</a></p>
+            <p class="pannello-a11y__nota">Il sito funziona anche con il lettore di schermo, la tastiera e lo zoom del browser. Cerchi come visitare il museo senza barriere? <a href="accessibilita.html">Accessibilità del museo →</a></p>
           </div>
         </div>
       </div>
     </div>
+    <nav class="menu-mobile" id="menu-mobile" aria-label="Menu principale" hidden>
+      <div class="container">
+        <ul class="lista-pulita menu-mobile__voci">
+          <li class="menu-mobile__voce"><a class="menu-mobile__link" href="storia_e_visione.html">Il museo</a></li>
+          <li class="menu-mobile__voce">
+            <button class="menu-mobile__link" type="button" aria-expanded="false" aria-controls="mm-organizza">Organizza la visita<span class="menu-mobile__segno" aria-hidden="true"></span></button>
+            <ul class="lista-pulita menu-mobile__sotto" id="mm-organizza" hidden><li><a href="organizza_la_visita.html">Tutto su Organizza la visita</a></li><li><a href="orari.html">Orari</a></li><li><a href="come_raggiungerci.html">Come raggiungerci</a></li><li><a href="visite_guidate_e_laboratori.html">Visite guidate e laboratori</a></li><li><a href="accessibilita.html">Accessibilità</a></li></ul>
+          </li>
+          <li class="menu-mobile__voce">
+            <button class="menu-mobile__link" type="button" aria-expanded="false" aria-controls="mm-esplora">Esplora il museo<span class="menu-mobile__segno" aria-hidden="true"></span></button>
+            <ul class="lista-pulita menu-mobile__sotto" id="mm-esplora" hidden><li><a href="esplora_il_museo.html">Tutto su Esplora il museo</a></li><li><a href="opere.html">Opere</a></li><li><a href="chi_siamo.html">Chi siamo</a></li><li><a href="sostienici.html">Sostienici</a></li><li><a href="virtual_tour.html">Virtual tour</a></li><li><a href="mostre_ed_eventi.html">Mostre ed eventi</a></li></ul>
+          </li>
+          <li class="menu-mobile__voce">
+            <button class="menu-mobile__link" type="button" aria-expanded="false" aria-controls="mm-educazione">Educazione e ricerca<span class="menu-mobile__segno" aria-hidden="true"></span></button>
+            <ul class="lista-pulita menu-mobile__sotto" id="mm-educazione" hidden><li><a href="educazione_e_ricerca.html">Tutto su Educazione e ricerca</a></li><li><a href="scuole.html">Scuole</a></li><li><a href="famiglie.html">Famiglie</a></li><li><a href="adulti_e_gruppi.html">Adulti e gruppi</a></li><li><a href="tirocini_e_stage.html">Tirocini e stage</a></li></ul>
+          </li>
+          <li class="menu-mobile__voce">
+            <button class="menu-mobile__link" type="button" aria-expanded="false" aria-controls="mm-servizi">Servizi<span class="menu-mobile__segno" aria-hidden="true"></span></button>
+            <ul class="lista-pulita menu-mobile__sotto" id="mm-servizi" hidden><li><a href="servizi.html">Tutto su Servizi</a></li><li><a href="formazione.html">Formazione</a></li><li><a href="servizi_tiflodidattici.html">Servizi tiflodidattici</a></li><li><a href="servizio_civile.html">Servizio civile</a></li></ul>
+          </li>
+        </ul>
+        <p class="menu-mobile__piede"><a href="contatti.html">Contatti</a> · <a href="newsletter.html">Newsletter</a> · <a href="sostienici.html">Sostienici</a></p>
+      </div>
+    </nav>
 
     <div class="mega" id="mega-organizza" hidden>
       <div class="container">
@@ -147,24 +175,24 @@
           <div class="col-12 col-lg-3">
             <div class="mega__indice">
               <div>
-                <p class="pretitolo">Organizza la visita</p>
+                <p class="pretitolo">Organizza la visita</p>
                 <ul class="lista-pulita mega__elenco">
               <li><a class="mega__voce" href="orari.html">Orari</a></li>
               <li><a class="mega__voce" href="come_raggiungerci.html">Come raggiungerci</a></li>
-              <li><a class="mega__voce" href="visite_guidate_e_laboratori.html">Visite guidate e laboratori</a></li>
+              <li><a class="mega__voce" href="visite_guidate_e_laboratori.html">Visite guidate e laboratori</a></li>
               <li><a class="mega__voce" href="accessibilita.html">Accessibilità</a></li>
                 </ul>
               </div>
-              <a class="link-azione" href="organizza_la_visita.html">Tutto su Organizza la visita →</a>
+              <a class="link-azione" href="organizza_la_visita.html">Tutto su Organizza la visita →</a>
             </div>
           </div>
           <div class="col-12 col-lg-8 offset-lg-1">
             <div class="promo">
               <img src="img/menu_organizza.webp" alt="Mani che esplorano una scultura in pietra con una colomba" width="1200" height="587" loading="lazy">
-              <p class="pretitolo">In evidenza</p>
-              <p class="h1">Vieni a toccare l'arte.</p>
-              <p>Ingresso gratuito, dal martedì alla domenica. Orari, percorsi e servizi per una visita senza barriere.</p>
-              <a class="bottone" href="organizza_la_visita.html">Organizza la visita <span aria-hidden="true">→</span></a>
+              <p class="pretitolo">In evidenza</p>
+              <p class="h1">Vieni a toccare l'arte.</p>
+              <p>Ingresso gratuito, dal martedì alla domenica. Orari, percorsi e servizi per una visita senza barriere.</p>
+              <a class="bottone" href="organizza_la_visita.html">Organizza la visita <span aria-hidden="true">→</span></a>
             </div>
           </div>
         </div>
@@ -183,25 +211,25 @@
           <div class="col-12 col-lg-3">
             <div class="mega__indice">
               <div>
-                <p class="pretitolo">Esplora il museo</p>
+                <p class="pretitolo">Esplora il museo</p>
                 <ul class="lista-pulita mega__elenco">
               <li><a class="mega__voce" href="opere.html">Opere</a></li>
               <li><a class="mega__voce" href="chi_siamo.html">Chi siamo</a></li>
               <li><a class="mega__voce" href="sostienici.html">Sostienici</a></li>
               <li><a class="mega__voce" href="virtual_tour.html">Virtual tour</a></li>
-              <li><a class="mega__voce" href="mostre_ed_eventi.html">Mostre ed eventi</a></li>
+              <li><a class="mega__voce" href="mostre_ed_eventi.html">Mostre ed eventi</a></li>
                 </ul>
               </div>
-              <a class="link-azione" href="esplora_il_museo.html">Tutto su Esplora il museo →</a>
+              <a class="link-azione" href="esplora_il_museo.html">Tutto su Esplora il museo →</a>
             </div>
           </div>
           <div class="col-12 col-lg-8 offset-lg-1">
             <div class="promo">
               <img src="img/menu_esplora.webp" alt="Una Vespa esposta nella sala della Collezione Design" width="1200" height="587" loading="lazy">
-              <p class="pretitolo">La collezione</p>
-              <p class="h1">Oltre 200 opere<br>da toccare.</p>
-              <p>Dalla scultura classica al design: un viaggio tattile nella forma, su 1.500 metri quadrati.</p>
-              <a class="bottone" href="opere.html">Scopri le opere <span aria-hidden="true">→</span></a>
+              <p class="pretitolo">La collezione</p>
+              <p class="h1">Oltre 200 opere<br>da toccare.</p>
+              <p>Dalla scultura classica al design: un viaggio tattile nella forma, su 1.500 metri quadrati.</p>
+              <a class="bottone" href="opere.html">Scopri le opere <span aria-hidden="true">→</span></a>
             </div>
           </div>
         </div>
@@ -220,24 +248,24 @@
           <div class="col-12 col-lg-3">
             <div class="mega__indice">
               <div>
-                <p class="pretitolo">Educazione e ricerca</p>
+                <p class="pretitolo">Educazione e ricerca</p>
                 <ul class="lista-pulita mega__elenco">
               <li><a class="mega__voce" href="scuole.html">Scuole</a></li>
               <li><a class="mega__voce" href="famiglie.html">Famiglie</a></li>
-              <li><a class="mega__voce" href="adulti_e_gruppi.html">Adulti e gruppi</a></li>
-              <li><a class="mega__voce" href="tirocini_e_stage.html">Tirocini e stage</a></li>
+              <li><a class="mega__voce" href="adulti_e_gruppi.html">Adulti e gruppi</a></li>
+              <li><a class="mega__voce" href="tirocini_e_stage.html">Tirocini e stage</a></li>
                 </ul>
               </div>
-              <a class="link-azione" href="educazione_e_ricerca.html">Tutto su Educazione e ricerca →</a>
+              <a class="link-azione" href="educazione_e_ricerca.html">Tutto su Educazione e ricerca →</a>
             </div>
           </div>
           <div class="col-12 col-lg-8 offset-lg-1">
             <div class="promo">
               <img src="img/menu_educazione.webp" alt="Bambini che toccano una scultura durante un laboratorio" width="1200" height="587" loading="lazy">
-              <p class="pretitolo">Per scuole e famiglie</p>
-              <p class="h1">Imparare con le mani, a ogni età.</p>
-              <p>Visite tattili e laboratori per scuole, famiglie, adulti e gruppi, al museo o in classe.</p>
-              <a class="bottone" href="educazione_e_ricerca.html">Scopri i percorsi <span aria-hidden="true">→</span></a>
+              <p class="pretitolo">Per scuole e famiglie</p>
+              <p class="h1">Imparare con le mani, a ogni età.</p>
+              <p>Visite tattili e laboratori per scuole, famiglie, adulti e gruppi, al museo o in classe.</p>
+              <a class="bottone" href="educazione_e_ricerca.html">Scopri i percorsi <span aria-hidden="true">→</span></a>
             </div>
           </div>
         </div>
@@ -263,16 +291,16 @@
               <li><a class="mega__voce" href="servizio_civile.html">Servizio civile</a></li>
                 </ul>
               </div>
-              <a class="link-azione" href="servizi.html">Tutto su Servizi →</a>
+              <a class="link-azione" href="servizi.html">Tutto su Servizi →</a>
             </div>
           </div>
           <div class="col-12 col-lg-8 offset-lg-1">
             <div class="promo">
               <img src="img/menu_servizi.webp" alt="Un uomo sorridente legge un libro in Braille accanto a una ragazza" width="1200" height="587" loading="lazy">
-              <p class="pretitolo">Per enti e professionisti</p>
-              <p class="h1">L'esperienza del museo,<br>al servizio di tutti.</p>
-              <p>Formazione, consulenze tiflodidattiche e Servizio Civile: quello che il museo sa fare, a disposizione degli altri.</p>
-              <a class="bottone" href="servizi.html">Scopri i servizi <span aria-hidden="true">→</span></a>
+              <p class="pretitolo">Per enti e professionisti</p>
+              <p class="h1">L'esperienza del museo,<br>al servizio di tutti.</p>
+              <p>Formazione, consulenze tiflodidattiche e Servizio Civile: quello che il museo sa fare, a disposizione degli altri.</p>
+              <a class="bottone" href="servizi.html">Scopri i servizi <span aria-hidden="true">→</span></a>
             </div>
           </div>
         </div>
@@ -289,7 +317,7 @@
           <div class="col">
             <nav aria-label="Ti trovi in">
               <ol class="lista-pulita">
-                <li><a href="index.html">Home</a></li><li><span aria-current="page">Il museo</span></li>
+                <li><a href="index.html">Home</a></li><li><span aria-current="page">Il museo</span></li>
               </ol>
             </nav>
           </div>
@@ -305,8 +333,8 @@
       <div class="container">
         <div class="row">
           <div class="col-12 col-lg-6">
-            <h1 class="display">Il museo</h1>
-            <p class="sottotitolo hero__testo">Nel 1985 due viaggiatori ciechi, Aldo Grassini e Daniela Bottegoni, decidono che l'arte si deve poter toccare. Nel 1993 ad Ancona nasce il Museo Omero: questa è la sua storia, e quella che verrà.</p>
+            <h1 class="display">Il museo</h1>
+            <p class="sottotitolo hero__testo">Nel 1985 due viaggiatori ciechi, Aldo Grassini e Daniela Bottegoni, decidono che l'arte si deve poter toccare. Nel 1993 ad Ancona nasce il Museo Omero: questa è la sua storia, e quella che verrà.</p>
           </div>
         </div>
       </div>
@@ -316,12 +344,12 @@
       <div class="container">
         <div class="row gy-5">
           <div class="col-12 col-lg-7">
-            <p class="storia-intro__testo">Qui le sculture si accarezzano, i modelli dei palazzi si percorrono con le dita e una lampada di Magistretti si apre e si chiude per capire come funziona. Il Museo Omero è nato da due persone cieche che non volevano più restare fuori dalla porta dell'arte. Oggi è aperto a tutti, anche a chi ci vede benissimo.</p>
+            <p class="storia-intro__testo">Qui le sculture si accarezzano, i modelli dei palazzi si percorrono con le dita e una lampada di Magistretti si apre e si chiude per capire come funziona. Il Museo Omero è nato da due persone cieche che non volevano più restare fuori dalla porta dell'arte. Oggi è aperto a tutti, anche a chi ci vede benissimo.</p>
           </div>
           <div class="col-12 col-lg-4 offset-lg-1">
             <blockquote class="citazione" data-citazione style="--n:8">
               <p aria-label="«Le opere possono essere accarezzate, più che toccate.»"><span class="parola" style="--i:0" aria-hidden="true">«Le</span> <span class="parola" style="--i:1" aria-hidden="true">opere</span> <span class="parola" style="--i:2" aria-hidden="true">possono</span> <span class="parola" style="--i:3" aria-hidden="true">essere</span> <span class="parola" style="--i:4" aria-hidden="true">accarezzate,</span> <span class="parola" style="--i:5" aria-hidden="true">più</span> <span class="parola" style="--i:6" aria-hidden="true">che</span> <span class="parola" style="--i:7" aria-hidden="true">toccate.»</span></p>
-              <footer>Aldo Grassini, fondatore e presidente</footer>
+              <footer>Aldo Grassini, fondatore e presidente</footer>
             </blockquote>
           </div>
         </div>
@@ -339,9 +367,9 @@
           <div class="container">
             <div class="row">
               <div class="col-12 col-lg-8 offset-lg-2">
-                <p class="pretitolo">La storia</p>
-                <h2 class="h1">Dal cartello alla Mole,<br>in sei tappe.</h2>
-                <p class="sottotitolo mt-3">Scorri: la linea rossa segue il racconto.</p>
+                <p class="pretitolo">La storia</p>
+                <h2 class="h1">Dal cartello alla Mole,<br>in sei tappe.</h2>
+                <p class="sottotitolo mt-3">Scorri: la linea rossa segue il racconto.</p>
               </div>
             </div>
           </div>
@@ -357,50 +385,50 @@
             <li class="tappa" data-tappa>
               <span class="tappa__punto" aria-hidden="true"></span>
               <p class="tappa__anno">1985</p>
-              <h3 class="tappa__titolo">Un viaggio in Germania</h3>
+              <h3 class="tappa__titolo">Un viaggio in Germania</h3>
               <div class="tappa__foto dissolvenza" data-dissolvenza><img class="attiva" src="img/accessibilita.webp" alt="Una mano che legge al tatto una fila di caratteri in rilievo" width="1024" height="683" loading="lazy"><img src="img/visite_guidate_mani.webp" alt="Tre persone in controluce sollevano e toccano una scultura" width="775" height="684" loading="lazy"><img src="img/organizza_hero.webp" alt="Una visitatrice bendata esplora con le mani una scultura" width="1024" height="683" loading="lazy"><p class="dissolvenza__credito" aria-live="off"></p></div>
-              <p class="tappa__testo">Aldo Grassini e Daniela Bottegoni sono marito e moglie, entrambi ciechi, viaggiatori ed esperantisti. Nel 1985 girano i musei della Germania e in ognuno trovano lo stesso cartello: vietato toccare. Tornano ad Ancona con un'idea che Grassini, ancora oggi, chiama folle: un museo dove l'arte si conosce con le mani.</p>
-              <p class="tappa__dato"><strong>2</strong> <span>viaggiatori ciechi e un cartello di troppo</span></p>
+              <p class="tappa__testo">Aldo Grassini e Daniela Bottegoni sono marito e moglie, entrambi ciechi, viaggiatori ed esperantisti. Nel 1985 girano i musei della Germania e in ognuno trovano lo stesso cartello: vietato toccare. Tornano ad Ancona con un'idea che Grassini, ancora oggi, chiama folle: un museo dove l'arte si conosce con le mani.</p>
+              <p class="tappa__dato"><strong>2</strong> <span>viaggiatori ciechi e un cartello di troppo</span></p>
             </li>
             <li class="tappa tappa--destra" data-tappa>
               <span class="tappa__punto" aria-hidden="true"></span>
               <p class="tappa__anno">1993</p>
-              <h3 class="tappa__titolo">Tre aule e diciannove gessi</h3>
+              <h3 class="tappa__titolo">Tre aule e diciannove gessi</h3>
               <div class="tappa__foto dissolvenza" data-dissolvenza><img class="attiva" src="img/visita_tattile.webp" alt="Copie in gesso di sculture classiche nella sala del museo" width="1200" height="802" loading="lazy"><img src="img/opere_evidenza.webp" alt="La Venere, il Discobolo e la Lupa in gesso" width="1200" height="802" loading="lazy"><img src="img/famiglie.webp" alt="Un bambino in braccio tocca la barba del Mosè in gesso" width="1200" height="802" loading="lazy"><p class="dissolvenza__credito" aria-live="off"></p></div>
-              <p class="tappa__testo">La prima a crederci è Rosa Brunori Ciriaco, della Regione Marche. Il 29 maggio 1993 il Comune di Ancona, con la Regione e su ispirazione dell'Unione Italiana Ciechi, apre il Museo Omero. Si parte in tre aule della scuola elementare Carlo Antognini: 19 copie in gesso di sculture classiche e un modello architettonico.</p>
-              <p class="tappa__dato"><strong>19</strong> <span>copie in gesso per cominciare</span></p>
+              <p class="tappa__testo">La prima a crederci è Rosa Brunori Ciriaco, della Regione Marche. Il 29 maggio 1993 il Comune di Ancona, con la Regione e su ispirazione dell'Unione Italiana Ciechi, apre il Museo Omero. Si parte in tre aule della scuola elementare Carlo Antognini: 19 copie in gesso di sculture classiche e un modello architettonico.</p>
+              <p class="tappa__dato"><strong>19</strong> <span>copie in gesso per cominciare</span></p>
             </li>
             <li class="tappa" data-tappa>
               <span class="tappa__punto" aria-hidden="true"></span>
               <p class="tappa__anno">1997</p>
-              <h3 class="tappa__titolo">Le aule non bastano più</h3>
+              <h3 class="tappa__titolo">Le aule non bastano più</h3>
               <div class="tappa__foto dissolvenza" data-dissolvenza><img class="attiva" src="img/scuole.webp" alt="Un gruppo di ragazzi bendati in una sala del museo" width="1200" height="802" loading="lazy"><img src="img/lab_libri.webp" alt="Materiali di un libro tattile per bambini" width="1200" height="802" loading="lazy"><img src="img/educazione_hero.webp" alt="Un laboratorio con bambini al museo" width="1200" height="802" loading="lazy"><img src="img/menu_educazione.webp" alt="Bambini che toccano una scultura durante un laboratorio" width="1200" height="587" loading="lazy"><p class="dissolvenza__credito" aria-live="off"></p></div>
-              <p class="tappa__testo">Le opere crescono e arrivano visitatori che ci vedono benissimo. Il museo trasloca in un'ala della scuola media Donatello, in via Tiziano: più spazio, più gessi, più classi in visita.</p>
-              <p class="tappa__dato"><strong>2ª</strong> <span>sede, sempre dentro una scuola</span></p>
+              <p class="tappa__testo">Le opere crescono e arrivano visitatori che ci vedono benissimo. Il museo trasloca in un'ala della scuola media Donatello, in via Tiziano: più spazio, più gessi, più classi in visita.</p>
+              <p class="tappa__dato"><strong>2ª</strong> <span>sede, sempre dentro una scuola</span></p>
             </li>
             <li class="tappa tappa--destra" data-tappa>
               <span class="tappa__punto" aria-hidden="true"></span>
               <p class="tappa__anno">1999</p>
-              <h3 class="tappa__titolo">Una legge tutta per lui</h3>
+              <h3 class="tappa__titolo">Una legge tutta per lui</h3>
               <div class="tappa__foto dissolvenza" data-dissolvenza><img class="attiva" src="img/sostienici.webp" alt="Il volto della copia in gesso del David di Michelangelo" width="1024" height="684" loading="lazy"><img src="img/tiflodidattica.webp" alt="Un disegno a rilievo di un dipinto, preparato per essere letto con le dita" width="1024" height="588" loading="lazy"><img src="img/esplora_hero.webp" alt="Una visitatrice tocca il volto del David in gesso" width="1024" height="502" loading="lazy"><p class="dissolvenza__credito" aria-live="off"></p></div>
-              <p class="tappa__testo">Il 25 novembre il Parlamento approva la legge 452 e l'Omero diventa museo statale, un caso unico in Italia. Il compito è far crescere la cultura delle persone con disabilità visiva, con le porte aperte a chiunque.</p>
-              <p class="tappa__dato"><strong>452</strong> <span>il numero della legge che lo rende statale</span></p>
+              <p class="tappa__testo">Il 25 novembre il Parlamento approva la legge 452 e l'Omero diventa museo statale, un caso unico in Italia. Il compito è far crescere la cultura delle persone con disabilità visiva, con le porte aperte a chiunque.</p>
+              <p class="tappa__dato"><strong>452</strong> <span>il numero della legge che lo rende statale</span></p>
             </li>
             <li class="tappa" data-tappa>
               <span class="tappa__punto" aria-hidden="true"></span>
               <p class="tappa__anno">2012</p>
-              <h3 class="tappa__titolo">Una casa sul mare</h3>
+              <h3 class="tappa__titolo">Una casa sul mare</h3>
               <div class="tappa__foto dissolvenza" data-dissolvenza><img class="attiva" src="img/mole_tramonto.webp" alt="La Mole Vanvitelliana al tramonto" width="1200" height="668" loading="lazy" data-credito="Foto: Vittoriacecamore, CC BY-SA 3.0, Wikimedia Commons"><img src="img/mole_giorno.webp" alt="La Mole Vanvitelliana vista dall’alto di giorno" width="1200" height="668" loading="lazy"><img src="img/mole_sera.webp" alt="Il cortile della Mole illuminato di sera" width="960" height="534" loading="lazy" data-credito="Foto: Claudio.stanco, CC BY-SA 3.0, Wikimedia Commons"><img src="img/mole_notte.webp" alt="La Mole e il porto di Ancona di notte" width="960" height="534" loading="lazy" data-credito="Foto: Vittoriacecamore, CC BY-SA 4.0, Wikimedia Commons"><p class="dissolvenza__credito" aria-live="off"></p></div>
-              <p class="tappa__testo">Roberto Farroni, direttore dal 2002 al 2011, prepara il trasloco più grande: nell'estate 2012 il museo entra nella Mole Vanvitelliana, il pentagono che Luigi Vanvitelli costruì sul porto nel Settecento. Dal 2017 tutta la collezione occupa il secondo e il terzo piano.</p>
-              <p class="tappa__dato"><strong>3.000</strong> <span>metri quadrati dentro la Mole</span></p>
+              <p class="tappa__testo">Roberto Farroni, direttore dal 2002 al 2011, prepara il trasloco più grande: nell'estate 2012 il museo entra nella Mole Vanvitelliana, il pentagono che Luigi Vanvitelli costruì sul porto nel Settecento. Dal 2017 tutta la collezione occupa il secondo e il terzo piano.</p>
+              <p class="tappa__dato"><strong>3.000</strong> <span>metri quadrati dentro la Mole</span></p>
             </li>
             <li class="tappa tappa--destra" data-tappa>
               <span class="tappa__punto" aria-hidden="true"></span>
               <p class="tappa__anno">2021</p>
-              <h3 class="tappa__titolo">Anche il design si tocca</h3>
+              <h3 class="tappa__titolo">Anche il design si tocca</h3>
               <div class="tappa__foto dissolvenza" data-dissolvenza><img class="attiva" src="img/toccare_design.webp" alt="Visitatori nella sala della Collezione Design" width="1200" height="482" loading="lazy"><img src="img/opera_eclisse_grande.webp" alt="La lampada Eclisse di Vico Magistretti" width="1053" height="1181" loading="lazy"><img src="img/opera_bocca.webp" alt="Il divano Bocca di Studio 65" width="650" height="780" loading="lazy"><img src="img/opera_tizio.webp" alt="La lampada Tizio di Richard Sapper" width="650" height="781" loading="lazy"><p class="dissolvenza__credito" aria-live="off"></p></div>
-              <p class="tappa__testo">Il 18 dicembre apre la Collezione Design: 32 oggetti del design italiano da prendere in mano, aprire, accendere, ascoltare. Le ha donate l'associazione degli amici del museo. Nel 2022 e nel 2023 la collezione entra nell'ADI Design Index.</p>
-              <p class="tappa__dato"><strong>32</strong> <span>icone del design italiano</span></p>
+              <p class="tappa__testo">Il 18 dicembre apre la Collezione Design: 32 oggetti del design italiano da prendere in mano, aprire, accendere, ascoltare. Le ha donate l'associazione degli amici del museo. Nel 2022 e nel 2023 la collezione entra nell'ADI Design Index.</p>
+              <p class="tappa__dato"><strong>32</strong> <span>icone del design italiano</span></p>
             </li>
           </ol>
           </div>
@@ -410,13 +438,13 @@
 
     <section class="sezione sfondo-nero numeri-museo">
       <div class="container">
-        <p class="pretitolo">Il museo oggi</p>
-        <h2 class="h1 mt-3">Quanto è grande, oggi.</h2>
+        <p class="pretitolo">Il museo oggi</p>
+        <h2 class="h1 mt-3">Quanto è grande, oggi.</h2>
         <ul class="lista-pulita row gy-5 mt-2" data-conta-sequenza>
-          <li class="col-6 col-lg-3"><p class="numero-grande" data-conta="200" data-dopo="+">200+</p><p class="didascalia">opere da toccare, dalle copie classiche al design</p></li>
-          <li class="col-6 col-lg-3"><p class="numero-grande" data-conta="3000" data-dopo=" m²">3.000 m²</p><p class="didascalia">dentro la Mole Vanvitelliana</p></li>
-          <li class="col-6 col-lg-3"><p class="numero-grande" data-conta="22">22</p><p class="didascalia">modelli di architetture famose</p></li>
-          <li class="col-6 col-lg-3"><p class="numero-grande" data-conta="32">32</p><p class="didascalia">icone del design italiano</p></li>
+          <li class="col-6 col-lg-3"><p class="numero-grande" data-conta="200" data-dopo="+">200+</p><p class="didascalia">opere da toccare, dalle copie classiche al design</p></li>
+          <li class="col-6 col-lg-3"><p class="numero-grande" data-conta="3000" data-dopo=" m²">3.000 m²</p><p class="didascalia">dentro la Mole Vanvitelliana</p></li>
+          <li class="col-6 col-lg-3"><p class="numero-grande" data-conta="22">22</p><p class="didascalia">modelli di architetture famose</p></li>
+          <li class="col-6 col-lg-3"><p class="numero-grande" data-conta="32">32</p><p class="didascalia">icone del design italiano</p></li>
         </ul>
       </div>
     </section>
@@ -425,25 +453,25 @@
       <div class="container">
         <div class="row">
           <div class="col-12 col-lg-9">
-            <p class="pretitolo">La mission</p>
-            <h2 class="display-2">Un posto senza barriere, dove tutti possono toccare con mano. Anche chi ci vede benissimo.</h2>
-            <p class="sottotitolo mt-5">La legge che ci ha resi museo statale ci chiede di far crescere la cultura delle persone con disabilità visiva. Noi lo facciamo aprendo le porte a bambini, curiosi e scettici: bastano due mani e un po' di voglia di stupirsi.</p>
+            <p class="pretitolo">La mission</p>
+            <h2 class="display-2">Un posto senza barriere, dove tutti possono toccare con mano. Anche chi ci vede benissimo.</h2>
+            <p class="sottotitolo mt-5 dopo-titolo">La legge che ci ha resi museo statale ci chiede di far crescere la cultura delle persone con disabilità visiva. Noi lo facciamo aprendo le porte a bambini, curiosi e scettici: bastano due mani e un po' di voglia di stupirsi.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="foto-piena" aria-label="Foto: tre persone in controluce toccano una scultura">
-      <img src="img/visione_foto.webp" alt="Tre persone in controluce davanti a una finestra sollevano e toccano una scultura" width="1024" height="684" loading="lazy">
+    <section class="foto-piena" aria-label="Foto: una mano legge il Braille accanto al modello di una cupola">
+      <img src="img/servizi_hero.webp" alt="Una mano legge la didascalia in Braille accanto al modello della cupola del Duomo di Firenze" width="1200" height="802" loading="lazy">
     </section>
 
     <section class="sezione">
       <div class="container">
         <div class="row">
           <div class="col-12 col-lg-8">
-            <p class="pretitolo">La visione</p>
-            <h2 class="h1">Domani: un museo<br>da vivere con tutti i sensi.</h2>
-            <p class="sottotitolo mt-4">Il nuovo percorso non seguirà più le epoche dell'arte ma la percezione: quattro sezioni per scoprire cosa sanno fare le mani, le orecchie e perfino il naso. Con mappe tattili, pannelli in Braille, tecnologie multimediali e un sistema per girare il museo da soli, senza accompagnatore.</p>
+            <p class="pretitolo">La visione</p>
+            <h2 class="h1">Domani: un museo<br>da vivere con tutti i sensi.</h2>
+            <p class="sottotitolo mt-4">Il nuovo percorso non seguirà più le epoche dell'arte ma la percezione: quattro sezioni per scoprire cosa sanno fare le mani, le orecchie e perfino il naso. Con mappe tattili, pannelli in Braille, tecnologie multimediali e un sistema per girare il museo da soli, senza accompagnatore.</p>
           </div>
         </div>
       </div>
@@ -453,12 +481,12 @@
       <div class="container">
         <div class="row">
           <div class="col-12 col-lg-8">
-            <p class="pretitolo">Ascolta la pagina</p>
-            <h2>Preferisci ascoltarla? Te la raccontiamo noi.</h2>
+            <p class="pretitolo">Ascolta la pagina</p>
+            <h2>Preferisci ascoltarla? Te la raccontiamo noi.</h2>
             <div class="mt-4"><div class="lettore" data-lettore>
                 <button class="audio" type="button" aria-pressed="false" data-leggi="contenuto">
                   <span class="audio__cerchio" aria-hidden="true">▶</span>
-                  <span class="audio__testo"><span class="audio__titolo">Clicca per ascoltare</span><span class="audio__durata">Audiodescrizione · 8 min</span></span>
+                  <span class="audio__testo"><span class="audio__titolo">Clicca per ascoltare</span><span class="audio__durata">Audiodescrizione · 8 min</span></span>
                 </button>
                 <div class="lettore__barra" hidden>
                   <span class="lettore__tempo" data-trascorso>0:00</span>
@@ -468,7 +496,7 @@
                   <span class="lettore__tempo" data-mancante>-8 min</span>
                 </div>
               </div></div>
-            <p class="mt-4">Tutta la storia del museo, la mission e il futuro allestimento, letti ad alta voce.</p>
+            <p class="mt-4">Tutta la storia del museo, la mission e il futuro allestimento, letti ad alta voce.</p>
           </div>
         </div>
       </div>
@@ -480,7 +508,7 @@
           <div class="col-12">
             <a href="organizza_la_visita.html">
               <span class="pretitolo pretitolo--grigio">Pagina successiva</span>
-              <span class="pagina-successiva__titolo">Organizza la visita</span>
+              <span class="pagina-successiva__titolo">Organizza la visita</span>
               <span class="pagina-successiva__freccia" aria-hidden="true">→</span>
             </a>
           </div>
@@ -563,9 +591,9 @@
         <div class="col-12 col-md-6 col-lg-3">
           <div class="footer__colonna">
             <a class="footer__titolo" href="chi_siamo.html">Museo Tattile Statale Omero →</a>
-            <address>Mole Vanvitelliana<br>Banchina Giovanni da Chio 28<br>60121 Ancona</address>
-            <p>Mar–Sab 15:00–18:00<br>Dom e festivi 10:00–18:00</p>
-            <a class="testo-forte" href="orari.html">Tutti gli orari →</a>
+            <address>Mole Vanvitelliana<br>Banchina Giovanni da Chio 28<br>60121 Ancona</address>
+            <p>Mar–Sab 15:00–18:00<br>Dom e festivi 10:00–18:00</p>
+            <a class="testo-forte" href="orari.html">Tutti gli orari →</a>
           </div>
         </div>
         <div class="col-12 col-md-6 col-lg-3">
@@ -579,15 +607,15 @@
         <div class="col-12 col-md-6 col-lg-3">
           <div class="footer__colonna">
             <a class="footer__titolo" href="newsletter.html">Newsletter →</a>
-            <p>Mostre, laboratori e novità<br>dal museo, una volta al mese.</p>
+            <p>Mostre, laboratori e novità<br>dal museo, una volta al mese.</p>
             <a class="testo-forte" href="newsletter.html">Iscriviti →</a>
           </div>
         </div>
         <div class="col-12 col-md-6 col-lg-3">
           <div class="footer__colonna">
             <a class="footer__titolo" href="sostienici.html">Sostienici →</a>
-            <p>Il museo cresce<br>anche grazie a te.</p>
-            <a class="testo-forte" href="sostienici.html">Dona il 5×1000 →</a>
+            <p>Il museo cresce<br>anche grazie a te.</p>
+            <a class="testo-forte" href="sostienici.html">Dona il 5×1000 →</a>
           </div>
         </div>
       </div>
@@ -599,7 +627,7 @@
             <li><a href="#">Cookie</a></li>
             <li><a href="accessibilita.html">Accessibilità</a></li>
             <li><a href="#">Trasparenza</a></li>
-            <li><a href="#">Mappa del sito</a></li>
+            <li><a href="#">Mappa del sito</a></li>
             <li><a href="#">Credits</a></li>
           </ul>
         </div>

@@ -472,7 +472,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var titolo = b.querySelector('.audio__titolo');
     var cerchio = b.querySelector('.audio__cerchio');
     if (!('speechSynthesis' in window)) { b.disabled = true; titolo.textContent = 'Audio non disponibile in questo browser'; return; }
-    var testo = '', inizio = 0, posizione = 0, stato = 'fermo', ultimo = 0, giro = null;
+    var testo = '', inizio = 0, posizione = 0, stato = 'fermo', ultimo = 0, giro = null, gettone = 0;
     // durata stimata dal testo reale della pagina
     var fonte0 = document.getElementById(b.getAttribute('data-leggi')) || document.querySelector('main');
     testo = fonte0.innerText.replace(/\s+/g, ' ').trim();
@@ -504,22 +504,34 @@ document.addEventListener('DOMContentLoaded', function () {
       box.classList.toggle('in-pausa', s === 'pausa');
     }
     function parlaDa(indice) {
+      var mio = ++gettone;           // le voci vecchie, se finiscono dopo, non contano più
       window.speechSynthesis.cancel();
-      // riparte dall'inizio della parola
       while (indice > 0 && /\S/.test(testo[indice - 1])) indice--;
       inizio = indice; posizione = indice;
       var voce = new SpeechSynthesisUtterance(testo.slice(indice));
       voce.lang = 'it-IT';
-      voce.onboundary = function (e) { posizione = inizio + e.charIndex; };
+      voce.onboundary = function (e) { if (mio === gettone) posizione = inizio + e.charIndex; };
       voce.onend = function () {
-        if (stato !== 'parla') return;
+        if (mio !== gettone || stato !== 'parla') return;
         posizione = testo.length; disegna(); aspetto('fermo');
-        setTimeout(function () { posizione = 0; disegna(); }, 1200);
+        setTimeout(function () { if (stato === 'fermo') { posizione = 0; disegna(); } }, 1200);
       };
-      voce.onerror = function () { if (stato === 'parla') aspetto('fermo'); };
-      window.speechSynthesis.speak(voce);
+      voce.onerror = function (e) {
+        if (mio !== gettone || stato !== 'parla') return;
+        if (e && (e.error === 'interrupted' || e.error === 'canceled')) return;
+        aspetto('fermo');
+        titolo.textContent = 'Audio non disponibile, riprova';
+      };
       aspetto('parla'); ultimo = 0;
+      setTimeout(function () { if (mio === gettone) window.speechSynthesis.speak(voce); }, 60);
       cancelAnimationFrame(giro); giro = requestAnimationFrame(scorri);
+    }
+    function pausa() {
+      gettone++;                      // la voce in corso viene ignorata
+      window.speechSynthesis.cancel();
+      cancelAnimationFrame(giro);
+      aspetto('pausa');
+      disegna();
     }
     function apriBarra() {
       if (!barra.hidden) return;
@@ -533,20 +545,14 @@ document.addEventListener('DOMContentLoaded', function () {
         testo = fonte.innerText.replace(/\s+/g, ' ').trim();
       }
       apriBarra();
-      if (stato === 'parla') { window.speechSynthesis.pause(); aspetto('pausa'); cancelAnimationFrame(giro); }
-      else if (stato === 'pausa') {
-        window.speechSynthesis.resume();
-        // alcuni browser non riprendono: in quel caso si riparte dal punto
-        setTimeout(function () { if (!window.speechSynthesis.speaking || window.speechSynthesis.paused) parlaDa(Math.floor(posizione)); }, 300);
-        aspetto('parla'); ultimo = 0; giro = requestAnimationFrame(scorri);
-      }
+      if (stato === 'parla') pausa();
       else parlaDa(posizione >= testo.length ? 0 : Math.floor(posizione));
       disegna();
     });
     function salta(p) {
       p = Math.max(0, Math.min(0.999, p));
       posizione = Math.floor(p * testo.length);
-      if (stato === 'parla') parlaDa(posizione); else disegna();
+      if (stato === 'parla') parlaDa(posizione); else { if (stato === 'fermo') aspetto('pausa'); disegna(); }
     }
     traccia.addEventListener('click', function (e) {
       var r = traccia.getBoundingClientRect();
@@ -633,7 +639,7 @@ document.addEventListener('DOMContentLoaded', function () {
   document.querySelectorAll('[data-conta-sequenza]').forEach(function (lista) {
     var numeri = Array.prototype.slice.call(lista.querySelectorAll('[data-conta]'));
     if (menoMovimento || !('IntersectionObserver' in window)) { lista.classList.add('contati'); return; }
-    var DURATA = 650, timer = [];
+    var DURATA = 1400, timer = [];
     function formatta(v, el) { return String(v).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + (el.getAttribute('data-dopo') || ''); }
     function azzera() {
       timer.forEach(clearTimeout); timer = [];
@@ -654,7 +660,7 @@ document.addEventListener('DOMContentLoaded', function () {
     new IntersectionObserver(function (v) {
       if (!v[0].isIntersecting) { azzera(); return; }
       if (timer.length) return;
-      numeri.forEach(function (el, i) { timer.push(setTimeout(function () { conta(el); }, 250 + i * (DURATA + 80))); });
+      numeri.forEach(function (el) { timer.push(setTimeout(function () { conta(el); }, 250)); });
     }, { threshold: 0.5 }).observe(lista);
   });
 
@@ -796,4 +802,37 @@ document.addEventListener('DOMContentLoaded', function () {
     campoOpere.dispatchEvent(new Event('input'));
   }
 
+
+  /* ---------- 11. MENU A PANINO (telefono e schermi piccoli) ---------- */
+  var panino = document.querySelector('[data-apri-panino]');
+  var menuMobile = document.getElementById('menu-mobile');
+  function chiudiPanino(focus) {
+    if (!menuMobile || menuMobile.hidden) return;
+    menuMobile.classList.remove('aperto');
+    panino.setAttribute('aria-expanded', 'false');
+    document.documentElement.classList.remove('menu-aperto');
+    setTimeout(function () { menuMobile.hidden = true; }, 350);
+    if (focus) panino.focus();
+  }
+  if (panino && menuMobile) {
+    panino.addEventListener('click', function () {
+      if (!menuMobile.hidden) { chiudiPanino(); return; }
+      chiudiRicerca(); chiudiA11y();
+      menuMobile.hidden = false;
+      void menuMobile.offsetWidth;
+      menuMobile.classList.add('aperto');
+      panino.setAttribute('aria-expanded', 'true');
+      document.documentElement.classList.add('menu-aperto');
+    });
+    menuMobile.querySelectorAll('button[aria-controls]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var sotto = document.getElementById(b.getAttribute('aria-controls'));
+        var aperta = b.getAttribute('aria-expanded') === 'true';
+        b.setAttribute('aria-expanded', aperta ? 'false' : 'true');
+        sotto.hidden = aperta;
+      });
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') chiudiPanino(true); });
+    window.matchMedia('(min-width: 992px)').addEventListener('change', function (m) { if (m.matches) chiudiPanino(); });
+  }
 });

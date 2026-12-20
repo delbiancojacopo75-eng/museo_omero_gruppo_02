@@ -7,12 +7,12 @@
   <meta name="description" content="Iscriviti alla newsletter del Museo Omero: mostre, laboratori e novità dal museo, un&#x27;e-mail al mese accessibile anche ai lettori di schermo.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/bootstrap-grid.css">
-  <link rel="stylesheet" href="css/main_css/main.css?v=202612201454">
-  <script src="js/main_js/ricerca.js?v=202612201454" defer></script>
-  <script src="js/main_js/main.js?v=202612201454" defer></script>
+  <link rel="stylesheet" href="css/main_css/main.css?v=202612201501">
+  <script src="js/main_js/ricerca.js?v=202612201501" defer></script>
+  <script src="js/main_js/main.js?v=202612201501" defer></script>
 </head>
 <body>
-  <a class="salta-contenuto" href="#contenuto">Salta al contenuto</a>
+  <a class="salta-contenuto" href="#contenuto">Salta al contenuto</a>
 
   <header class="header">
     <div class="container">
@@ -44,10 +44,10 @@
         <div class="col">
           <nav class="nav nav__desktop" aria-label="Menu principale">
             <ul class="lista-pulita nav__voci">
-              <li><a class="nav__voce" href="storia_e_visione.html">Il museo</a></li>
-              <li><button class="nav__voce" type="button" aria-expanded="false" aria-controls="mega-organizza">Organizza la visita</button></li>
-              <li><button class="nav__voce" type="button" aria-expanded="false" aria-controls="mega-esplora">Esplora il museo</button></li>
-              <li><button class="nav__voce" type="button" aria-expanded="false" aria-controls="mega-educazione">Educazione e ricerca</button></li>
+              <li><a class="nav__voce" href="storia_e_visione.html">Il museo</a></li>
+              <li><button class="nav__voce" type="button" aria-expanded="false" aria-controls="mega-organizza">Organizza la visita</button></li>
+              <li><button class="nav__voce" type="button" aria-expanded="false" aria-controls="mega-esplora">Esplora il museo</button></li>
+              <li><button class="nav__voce" type="button" aria-expanded="false" aria-controls="mega-educazione">Educazione e ricerca</button></li>
               <li><button class="nav__voce" type="button" aria-expanded="false" aria-controls="mega-servizi">Servizi</button></li>
             </ul>
             <span class="nav__separatore" aria-hidden="true"></span>
@@ -61,7 +61,7 @@
 <path id="Vector_4" d="M7.92952 18.2381L10.5727 12.5112L13.2159 18.2381" stroke-width="1.54185" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
 </g>
 </svg>
-                <span class="nav__etichetta">Accessibilità del sito</span>
+                <span class="nav__etichetta">Accessibilità del sito</span>
               </button>
               <button class="nav__icona" type="button" aria-expanded="false" aria-controls="ricerca" data-apri-ricerca>
                 <svg class="icona" aria-hidden="true" focusable="false" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -81,11 +81,15 @@
 </svg>
                 <span class="nav__etichetta">Negozio</span>
               </a>
+              <button class="nav__panino" type="button" aria-expanded="false" aria-controls="menu-mobile" data-apri-panino>
+                <span class="nav__panino-righe" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span class="solo-sr">Menu</span>
+              </button>
             </div>
           </nav>
           <div class="ricerca" id="ricerca" hidden>
             <form class="ricerca__modulo" role="search" action="opere.html" data-ricerca>
-              <label class="solo-sr" for="ricerca-testo">Cerca nel sito</label>
+              <label class="solo-sr" for="ricerca-testo">Cerca nel sito</label>
               <span class="ricerca__lente" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g id="Icona cerca">
 <path id="Vector" d="M16.5 9.5C16.5 13.366 13.366 16.5 9.5 16.5C5.63401 16.5 2.5 13.366 2.5 9.5C2.5 5.63401 5.63401 2.5 9.5 2.5C13.366 2.5 16.5 5.63401 16.5 9.5Z" stroke-width="1.6" stroke="currentColor"/>
@@ -99,21 +103,21 @@
             </form>
             <div class="ricerca__pannello" hidden>
               <ul class="lista-pulita ricerca__elenco" id="ricerca-suggerimenti" role="listbox" aria-label="Suggerimenti"></ul>
-              <p class="ricerca__vuoto" hidden>Nessun risultato. Prova con un'altra parola, per esempio "orari", "scuole" o "Eclisse".</p>
+              <p class="ricerca__vuoto" hidden>Nessun risultato. Prova con un'altra parola, per esempio "orari", "scuole" o "Eclisse".</p>
             </div>
           </div>
           <div class="pannello-a11y" id="pannello-accessibilita" role="dialog" aria-labelledby="titolo-a11y" hidden>
             <div class="pannello-a11y__testa">
-              <h2 class="h3" id="titolo-a11y">Accessibilità del sito</h2>
+              <h2 class="h3" id="titolo-a11y">Accessibilità del sito</h2>
               <button class="pannello-a11y__chiudi" type="button" data-chiudi-accessibilita>Chiudi <span aria-hidden="true">×</span></button>
             </div>
-            <p class="pannello-a11y__intro">Scegli come vuoi vedere il sito. Le impostazioni valgono per tutte le pagine.</p>
+            <p class="pannello-a11y__intro">Scegli come vuoi vedere il sito. Le impostazioni valgono per tutte le pagine.</p>
             <p class="pannello-a11y__gruppo">Contrasto</p>
             <div class="pannello-a11y__scelte">
               <button type="button" data-modalita="contrasto" data-valore="">Standard</button>
               <button type="button" data-modalita="contrasto" data-valore="alto">Alto contrasto</button>
             </div>
-            <p class="pannello-a11y__gruppo">Dimensione del testo</p>
+            <p class="pannello-a11y__gruppo">Dimensione del testo</p>
             <div class="pannello-a11y__scelte">
               <button type="button" data-modalita="testo" data-valore="">A&nbsp; Standard</button>
               <button type="button" data-modalita="testo" data-valore="grande">A+&nbsp; Grande</button>
@@ -128,11 +132,35 @@
               <button type="button" aria-pressed="true">Italiano</button>
               <button type="button" data-lingua="en">English</button>
             </div>
-            <p class="pannello-a11y__nota">Il sito funziona anche con il lettore di schermo, la tastiera e lo zoom del browser. Cerchi come visitare il museo senza barriere? <a href="accessibilita.html">Accessibilità del museo →</a></p>
+            <p class="pannello-a11y__nota">Il sito funziona anche con il lettore di schermo, la tastiera e lo zoom del browser. Cerchi come visitare il museo senza barriere? <a href="accessibilita.html">Accessibilità del museo →</a></p>
           </div>
         </div>
       </div>
     </div>
+    <nav class="menu-mobile" id="menu-mobile" aria-label="Menu principale" hidden>
+      <div class="container">
+        <ul class="lista-pulita menu-mobile__voci">
+          <li class="menu-mobile__voce"><a class="menu-mobile__link" href="storia_e_visione.html">Il museo</a></li>
+          <li class="menu-mobile__voce">
+            <button class="menu-mobile__link" type="button" aria-expanded="false" aria-controls="mm-organizza">Organizza la visita<span class="menu-mobile__segno" aria-hidden="true"></span></button>
+            <ul class="lista-pulita menu-mobile__sotto" id="mm-organizza" hidden><li><a href="organizza_la_visita.html">Tutto su Organizza la visita</a></li><li><a href="orari.html">Orari</a></li><li><a href="come_raggiungerci.html">Come raggiungerci</a></li><li><a href="visite_guidate_e_laboratori.html">Visite guidate e laboratori</a></li><li><a href="accessibilita.html">Accessibilità</a></li></ul>
+          </li>
+          <li class="menu-mobile__voce">
+            <button class="menu-mobile__link" type="button" aria-expanded="false" aria-controls="mm-esplora">Esplora il museo<span class="menu-mobile__segno" aria-hidden="true"></span></button>
+            <ul class="lista-pulita menu-mobile__sotto" id="mm-esplora" hidden><li><a href="esplora_il_museo.html">Tutto su Esplora il museo</a></li><li><a href="opere.html">Opere</a></li><li><a href="chi_siamo.html">Chi siamo</a></li><li><a href="sostienici.html">Sostienici</a></li><li><a href="virtual_tour.html">Virtual tour</a></li><li><a href="mostre_ed_eventi.html">Mostre ed eventi</a></li></ul>
+          </li>
+          <li class="menu-mobile__voce">
+            <button class="menu-mobile__link" type="button" aria-expanded="false" aria-controls="mm-educazione">Educazione e ricerca<span class="menu-mobile__segno" aria-hidden="true"></span></button>
+            <ul class="lista-pulita menu-mobile__sotto" id="mm-educazione" hidden><li><a href="educazione_e_ricerca.html">Tutto su Educazione e ricerca</a></li><li><a href="scuole.html">Scuole</a></li><li><a href="famiglie.html">Famiglie</a></li><li><a href="adulti_e_gruppi.html">Adulti e gruppi</a></li><li><a href="tirocini_e_stage.html">Tirocini e stage</a></li></ul>
+          </li>
+          <li class="menu-mobile__voce">
+            <button class="menu-mobile__link" type="button" aria-expanded="false" aria-controls="mm-servizi">Servizi<span class="menu-mobile__segno" aria-hidden="true"></span></button>
+            <ul class="lista-pulita menu-mobile__sotto" id="mm-servizi" hidden><li><a href="servizi.html">Tutto su Servizi</a></li><li><a href="formazione.html">Formazione</a></li><li><a href="servizi_tiflodidattici.html">Servizi tiflodidattici</a></li><li><a href="servizio_civile.html">Servizio civile</a></li></ul>
+          </li>
+        </ul>
+        <p class="menu-mobile__piede"><a href="contatti.html">Contatti</a> · <a href="newsletter.html">Newsletter</a> · <a href="sostienici.html">Sostienici</a></p>
+      </div>
+    </nav>
 
     <div class="mega" id="mega-organizza" hidden>
       <div class="container">
@@ -147,24 +175,24 @@
           <div class="col-12 col-lg-3">
             <div class="mega__indice">
               <div>
-                <p class="pretitolo">Organizza la visita</p>
+                <p class="pretitolo">Organizza la visita</p>
                 <ul class="lista-pulita mega__elenco">
               <li><a class="mega__voce" href="orari.html">Orari</a></li>
               <li><a class="mega__voce" href="come_raggiungerci.html">Come raggiungerci</a></li>
-              <li><a class="mega__voce" href="visite_guidate_e_laboratori.html">Visite guidate e laboratori</a></li>
+              <li><a class="mega__voce" href="visite_guidate_e_laboratori.html">Visite guidate e laboratori</a></li>
               <li><a class="mega__voce" href="accessibilita.html">Accessibilità</a></li>
                 </ul>
               </div>
-              <a class="link-azione" href="organizza_la_visita.html">Tutto su Organizza la visita →</a>
+              <a class="link-azione" href="organizza_la_visita.html">Tutto su Organizza la visita →</a>
             </div>
           </div>
           <div class="col-12 col-lg-8 offset-lg-1">
             <div class="promo">
               <img src="img/menu_organizza.webp" alt="Mani che esplorano una scultura in pietra con una colomba" width="1200" height="587" loading="lazy">
-              <p class="pretitolo">In evidenza</p>
-              <p class="h1">Vieni a toccare l'arte.</p>
-              <p>Ingresso gratuito, dal martedì alla domenica. Orari, percorsi e servizi per una visita senza barriere.</p>
-              <a class="bottone" href="organizza_la_visita.html">Organizza la visita <span aria-hidden="true">→</span></a>
+              <p class="pretitolo">In evidenza</p>
+              <p class="h1">Vieni a toccare l'arte.</p>
+              <p>Ingresso gratuito, dal martedì alla domenica. Orari, percorsi e servizi per una visita senza barriere.</p>
+              <a class="bottone" href="organizza_la_visita.html">Organizza la visita <span aria-hidden="true">→</span></a>
             </div>
           </div>
         </div>
@@ -183,25 +211,25 @@
           <div class="col-12 col-lg-3">
             <div class="mega__indice">
               <div>
-                <p class="pretitolo">Esplora il museo</p>
+                <p class="pretitolo">Esplora il museo</p>
                 <ul class="lista-pulita mega__elenco">
               <li><a class="mega__voce" href="opere.html">Opere</a></li>
               <li><a class="mega__voce" href="chi_siamo.html">Chi siamo</a></li>
               <li><a class="mega__voce" href="sostienici.html">Sostienici</a></li>
               <li><a class="mega__voce" href="virtual_tour.html">Virtual tour</a></li>
-              <li><a class="mega__voce" href="mostre_ed_eventi.html">Mostre ed eventi</a></li>
+              <li><a class="mega__voce" href="mostre_ed_eventi.html">Mostre ed eventi</a></li>
                 </ul>
               </div>
-              <a class="link-azione" href="esplora_il_museo.html">Tutto su Esplora il museo →</a>
+              <a class="link-azione" href="esplora_il_museo.html">Tutto su Esplora il museo →</a>
             </div>
           </div>
           <div class="col-12 col-lg-8 offset-lg-1">
             <div class="promo">
               <img src="img/menu_esplora.webp" alt="Una Vespa esposta nella sala della Collezione Design" width="1200" height="587" loading="lazy">
-              <p class="pretitolo">La collezione</p>
-              <p class="h1">Oltre 200 opere<br>da toccare.</p>
-              <p>Dalla scultura classica al design: un viaggio tattile nella forma, su 1.500 metri quadrati.</p>
-              <a class="bottone" href="opere.html">Scopri le opere <span aria-hidden="true">→</span></a>
+              <p class="pretitolo">La collezione</p>
+              <p class="h1">Oltre 200 opere<br>da toccare.</p>
+              <p>Dalla scultura classica al design: un viaggio tattile nella forma, su 1.500 metri quadrati.</p>
+              <a class="bottone" href="opere.html">Scopri le opere <span aria-hidden="true">→</span></a>
             </div>
           </div>
         </div>
@@ -220,24 +248,24 @@
           <div class="col-12 col-lg-3">
             <div class="mega__indice">
               <div>
-                <p class="pretitolo">Educazione e ricerca</p>
+                <p class="pretitolo">Educazione e ricerca</p>
                 <ul class="lista-pulita mega__elenco">
               <li><a class="mega__voce" href="scuole.html">Scuole</a></li>
               <li><a class="mega__voce" href="famiglie.html">Famiglie</a></li>
-              <li><a class="mega__voce" href="adulti_e_gruppi.html">Adulti e gruppi</a></li>
-              <li><a class="mega__voce" href="tirocini_e_stage.html">Tirocini e stage</a></li>
+              <li><a class="mega__voce" href="adulti_e_gruppi.html">Adulti e gruppi</a></li>
+              <li><a class="mega__voce" href="tirocini_e_stage.html">Tirocini e stage</a></li>
                 </ul>
               </div>
-              <a class="link-azione" href="educazione_e_ricerca.html">Tutto su Educazione e ricerca →</a>
+              <a class="link-azione" href="educazione_e_ricerca.html">Tutto su Educazione e ricerca →</a>
             </div>
           </div>
           <div class="col-12 col-lg-8 offset-lg-1">
             <div class="promo">
               <img src="img/menu_educazione.webp" alt="Bambini che toccano una scultura durante un laboratorio" width="1200" height="587" loading="lazy">
-              <p class="pretitolo">Per scuole e famiglie</p>
-              <p class="h1">Imparare con le mani, a ogni età.</p>
-              <p>Visite tattili e laboratori per scuole, famiglie, adulti e gruppi, al museo o in classe.</p>
-              <a class="bottone" href="educazione_e_ricerca.html">Scopri i percorsi <span aria-hidden="true">→</span></a>
+              <p class="pretitolo">Per scuole e famiglie</p>
+              <p class="h1">Imparare con le mani, a ogni età.</p>
+              <p>Visite tattili e laboratori per scuole, famiglie, adulti e gruppi, al museo o in classe.</p>
+              <a class="bottone" href="educazione_e_ricerca.html">Scopri i percorsi <span aria-hidden="true">→</span></a>
             </div>
           </div>
         </div>
@@ -263,16 +291,16 @@
               <li><a class="mega__voce" href="servizio_civile.html">Servizio civile</a></li>
                 </ul>
               </div>
-              <a class="link-azione" href="servizi.html">Tutto su Servizi →</a>
+              <a class="link-azione" href="servizi.html">Tutto su Servizi →</a>
             </div>
           </div>
           <div class="col-12 col-lg-8 offset-lg-1">
             <div class="promo">
               <img src="img/menu_servizi.webp" alt="Un uomo sorridente legge un libro in Braille accanto a una ragazza" width="1200" height="587" loading="lazy">
-              <p class="pretitolo">Per enti e professionisti</p>
-              <p class="h1">L'esperienza del museo,<br>al servizio di tutti.</p>
-              <p>Formazione, consulenze tiflodidattiche e Servizio Civile: quello che il museo sa fare, a disposizione degli altri.</p>
-              <a class="bottone" href="servizi.html">Scopri i servizi <span aria-hidden="true">→</span></a>
+              <p class="pretitolo">Per enti e professionisti</p>
+              <p class="h1">L'esperienza del museo,<br>al servizio di tutti.</p>
+              <p>Formazione, consulenze tiflodidattiche e Servizio Civile: quello che il museo sa fare, a disposizione degli altri.</p>
+              <a class="bottone" href="servizi.html">Scopri i servizi <span aria-hidden="true">→</span></a>
             </div>
           </div>
         </div>
@@ -316,8 +344,8 @@
         <div class="row">
           <div class="col-12 col-lg-8">
             <p class="pretitolo">Cosa riceverai</p>
-            <h2 class="h1">Una lettera al mese,<br>da leggere con calma.</h2>
-            <p class="sottotitolo mt-4">Le mostre appena inaugurate e gli eventi in arrivo, i laboratori per scuole e famiglie prima che si riempiano, le opere nuove da toccare e le novità del negozio. Niente spam, niente fretta: un'e-mail al mese, scritta per essere letta bene anche con i lettori di schermo.</p>
+            <h2 class="h1">Una lettera al mese,<br>da leggere con calma.</h2>
+            <p class="sottotitolo mt-4">Le mostre appena inaugurate e gli eventi in arrivo, i laboratori per scuole e famiglie prima che si riempiano, le opere nuove da toccare e le novità del negozio. Niente spam, niente fretta: un'e-mail al mese, scritta per essere letta bene anche con i lettori di schermo.</p>
           </div>
         </div>
       </div>
@@ -329,10 +357,10 @@
           <div class="col-12">
             <h2 class="h1 mb-5">Iscriviti</h2>
             <form class="modulo" data-modulo data-esito="Grazie! Controlla la tua casella: ti abbiamo scritto per confermare l&#x27;iscrizione." novalidate>
-                <div class="campo"><label for="nome">Nome</label><input id="nome" name="nome" type="text" required autocomplete="given-name"></div><div class="campo"><label for="email">E-mail</label><input id="email" name="email" type="email" required autocomplete="email"></div><label class="consenso"><input type="checkbox" name="privacy" required><span>Acconsento a ricevere la newsletter (informativa privacy)</span></label>
+                <div class="campo"><label for="nome">Nome</label><input id="nome" name="nome" type="text" required autocomplete="given-name"></div><div class="campo"><label for="email">E-mail</label><input id="email" name="email" type="email" required autocomplete="email"></div><label class="consenso"><input type="checkbox" name="privacy" required><span>Acconsento a ricevere la newsletter (informativa privacy)</span></label>
                 <p><button class="bottone" type="submit">Iscriviti <span aria-hidden="true">→</span></button></p>
               </form>
-            <p class="didascalia mt-4">Puoi cancellarti in qualsiasi momento dal link in fondo a ogni e-mail.</p>
+            <p class="didascalia mt-4">Puoi cancellarti in qualsiasi momento dal link in fondo a ogni e-mail.</p>
           </div>
         </div>
       </div>
@@ -413,9 +441,9 @@
         <div class="col-12 col-md-6 col-lg-3">
           <div class="footer__colonna">
             <a class="footer__titolo" href="chi_siamo.html">Museo Tattile Statale Omero →</a>
-            <address>Mole Vanvitelliana<br>Banchina Giovanni da Chio 28<br>60121 Ancona</address>
-            <p>Mar–Sab 15:00–18:00<br>Dom e festivi 10:00–18:00</p>
-            <a class="testo-forte" href="orari.html">Tutti gli orari →</a>
+            <address>Mole Vanvitelliana<br>Banchina Giovanni da Chio 28<br>60121 Ancona</address>
+            <p>Mar–Sab 15:00–18:00<br>Dom e festivi 10:00–18:00</p>
+            <a class="testo-forte" href="orari.html">Tutti gli orari →</a>
           </div>
         </div>
         <div class="col-12 col-md-6 col-lg-3">
@@ -429,15 +457,15 @@
         <div class="col-12 col-md-6 col-lg-3">
           <div class="footer__colonna">
             <a class="footer__titolo" href="newsletter.html">Newsletter →</a>
-            <p>Mostre, laboratori e novità<br>dal museo, una volta al mese.</p>
+            <p>Mostre, laboratori e novità<br>dal museo, una volta al mese.</p>
             <a class="testo-forte" href="newsletter.html">Iscriviti →</a>
           </div>
         </div>
         <div class="col-12 col-md-6 col-lg-3">
           <div class="footer__colonna">
             <a class="footer__titolo" href="sostienici.html">Sostienici →</a>
-            <p>Il museo cresce<br>anche grazie a te.</p>
-            <a class="testo-forte" href="sostienici.html">Dona il 5×1000 →</a>
+            <p>Il museo cresce<br>anche grazie a te.</p>
+            <a class="testo-forte" href="sostienici.html">Dona il 5×1000 →</a>
           </div>
         </div>
       </div>
@@ -449,7 +477,7 @@
             <li><a href="#">Cookie</a></li>
             <li><a href="accessibilita.html">Accessibilità</a></li>
             <li><a href="#">Trasparenza</a></li>
-            <li><a href="#">Mappa del sito</a></li>
+            <li><a href="#">Mappa del sito</a></li>
             <li><a href="#">Credits</a></li>
           </ul>
         </div>
