@@ -4150,7 +4150,7 @@ button.nav__icona {
   text-decoration: none;
 }
 
-.menu-mobile__sotto li:first-child a {
+.menu-mobile__sotto .menu-mobile__tutto a {
   color: #b5b5b5;
   font-size: 15px;
 }
