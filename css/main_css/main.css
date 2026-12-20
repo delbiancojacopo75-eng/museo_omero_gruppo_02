@@ -4718,8 +4718,8 @@ button.bottone,
     animation: comparsa 900ms var(--easing-entrata) 100ms both;
   }
 
-  /* Mole: niente cornice, foto grande da bordo a bordo */
-  .dissolvenza {
+  /* Mole: niente cornice, foto grande da bordo a bordo (solo in home) */
+  .dissolvenza:not(.tappa__foto) {
     width: 100vw;
     margin-left: calc(50% - 50vw);
     aspect-ratio: 4 / 3;
@@ -4821,4 +4821,65 @@ button.bottone,
 
 .prodotto:hover .prodotto__copertina img {
   transform: translateY(-8px) scale(1.02);
+}
+
+/* 38. HOME: barra nera degli orari più bassa (solo orario di oggi + ingresso) */
+.info-rapide { padding: 28px 0; }
+.info-rapide .row { --bs-gutter-y: 20px; }
+@media (max-width: 767.98px) {
+  .info-rapide { padding: 24px 0; }
+  .info-rapide__dato { font-size: 24px; line-height: 30px; }
+}
+
+/* 39. NOVITÀ su telefono: prima la foto (a tutta larghezza), poi testo e link; frecce sulla foto */
+@media (max-width: 991.98px) {
+  .novita__voce { --bs-gutter-y: 24px; }
+  .novita__voce > [class*="col-"]:last-child { order: -1; }
+
+  .novita__comandi { display: flex; }
+  .novita__comandi > [class*="col-"] { margin-left: 0; }
+
+  .novita__frecce {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    aspect-ratio: 2 / 1;
+    padding: 0 14px;
+  }
+
+  .novita__freccia {
+    width: 44px;
+    height: 44px;
+    font-size: 19px;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* 40. MODULI: campi a pillola (lati arrotondati), come bottoni e ricerca */
+.campo input:not([type="checkbox"]):not([type="radio"]),
+.campo select {
+  border-radius: var(--raggio-pillola);
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+.campo select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 52px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%230b0b0b' stroke-width='2'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 24px center;
+}
+
+.campo textarea {
+  border-radius: 28px;
+  padding: 18px 24px;
+}
+
+.campo select:hover { border-color: #d6001c; }
+
+/* 41. LINEA DEL TEMPO: la foto sta sempre a destra della linea rossa, allineata al testo */
+@media (max-width: 991.98px) {
+  .tappa__foto, .tappa--destra .tappa__foto { width: 100%; margin-left: 0; margin-right: 0; }
 }
