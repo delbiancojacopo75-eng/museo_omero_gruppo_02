@@ -420,9 +420,18 @@ document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('input[name="ordine"]').forEach(function (r) {
       r.addEventListener('change', function () {
         var lista = originali.slice();
-        if (r.value !== 'museo') {
+        var anno = function (o) { var v = o.getAttribute('data-anno'); return v === '' || v === null ? null : parseInt(v, 10); };
+        if (r.value === 'az') {
           lista.sort(function (a, b) { return a.getAttribute('data-titolo').localeCompare(b.getAttribute('data-titolo'), 'it'); });
-          if (r.value === 'za') lista.reverse();
+        } else if (r.value === 'recenti' || r.value === 'antiche') {
+          var verso = r.value === 'recenti' ? -1 : 1;
+          lista.sort(function (a, b) {
+            var x = anno(a), y = anno(b);
+            if (x === null && y === null) return 0;
+            if (x === null) return 1;          // le opere senza data vanno in fondo
+            if (y === null) return -1;
+            return (x - y) * verso;
+          });
         }
         lista.forEach(function (o) { griglia.appendChild(o); });
         opere = griglia.querySelectorAll('[data-opera]');
