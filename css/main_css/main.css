@@ -2952,3 +2952,319 @@ a.nav__voce:focus-visible {
   .hero > img { animation: none; }
 }
 .voci-elenco--strette .voce p { font-size: 16px; line-height: 24px; color: #0b0b0b; }
+
+/* --------------------------------------------------------------------------
+   15. PAGINA "IL MUSEO" (storia e visione) — racconto animato
+   -------------------------------------------------------------------------- */
+
+/* Cartello d'apertura: "Vietato toccare" con il "non" timbrato in mezzo */
+.cartello {
+  padding: var(--spazio-10) 0 var(--spazio-12);
+  background-color: #d6001c;
+  background-color: var(--colore-rosso);
+  color: #ffffff;
+  overflow: hidden;
+}
+
+.cartello__titolo {
+  margin: var(--spazio-6) 0 0;
+  font-family: var(--font-titoli);
+  font-weight: var(--peso-titoli);
+  font-size: clamp(64px, 12vw, 176px);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+}
+
+.cartello__riga {
+  display: block;
+  animation: entra-sinistra 1000ms var(--easing-entrata) both;
+}
+
+.cartello__riga + .cartello__non + .cartello__riga {
+  animation-delay: 200ms;
+}
+
+.cartello__non {
+  display: inline-block;
+  margin: 0.08em 0 0.12em 0.9em;
+  padding: 0.02em 0.32em 0.1em;
+  border-radius: 999px;
+  background-color: #0b0b0b;
+  color: #ffffff;
+  font-size: 0.62em;
+  transform: rotate(-7deg);
+  animation: timbro 650ms cubic-bezier(0.2, 1.6, 0.4, 1) 900ms both;
+}
+
+@keyframes timbro {
+  0%   { opacity: 0; transform: rotate(-20deg) scale(2.4); }
+  100% { opacity: 1; transform: rotate(-7deg) scale(1); }
+}
+
+.cartello__lead {
+  max-width: 640px;
+  margin-top: var(--spazio-8);
+  font-size: 24px;
+  line-height: 34px;
+  animation: entra-sinistra 1000ms var(--easing-entrata) 400ms both;
+}
+
+/* Introduzione: testo grande + citazione */
+.storia-intro__testo {
+  font-family: var(--font-titoli);
+  font-weight: var(--peso-titoli-medio);
+  font-size: clamp(24px, 2.4vw, 34px);
+  line-height: 1.3;
+}
+
+.citazione {
+  margin: 0;
+  padding-left: var(--spazio-6);
+  border-left: 4px solid #d6001c;
+}
+
+.citazione p {
+  font-family: var(--font-titoli);
+  font-weight: var(--peso-titoli-medio);
+  font-size: 28px;
+  line-height: 36px;
+  color: #d6001c;
+}
+
+.citazione footer {
+  margin-top: var(--spazio-4);
+  color: #5e5e5e;
+  font-size: var(--fs-piccolo);
+}
+
+/* Foto che si avvicina mentre scorri */
+.avvicina {
+  --p: 0;
+  position: relative;
+  height: 180vh;
+}
+
+.avvicina__fermo {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.avvicina__foto {
+  width: calc(100% * (0.42 + 0.58 * var(--p)));
+  height: calc(100% * (0.5 + 0.5 * var(--p)));
+  object-fit: cover;
+}
+
+.avvicina__didascalia {
+  position: absolute;
+  left: 40px;
+  bottom: 32px;
+  padding: 8px 14px;
+  background-color: #0b0b0b;
+  color: #ffffff;
+  font-size: var(--fs-piccolo);
+  opacity: calc((var(--p) - 0.8) * 5);
+}
+
+/* Linea del tempo verticale: stretta e alta, la linea rossa cresce con lo scroll */
+.linea-tempo {
+  --p: 0;
+  position: relative;
+  margin-top: var(--spazio-10);
+  padding-left: 88px;
+}
+
+.linea-tempo::before,
+.linea-tempo::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 18px;
+  width: 4px;
+  background-color: #d9d4cc;
+}
+
+.linea-tempo::after {
+  background-color: #d6001c;
+  transform: scaleY(var(--p));
+  transform-origin: top;
+}
+
+.tappa {
+  position: relative;
+  padding-bottom: 120px;
+}
+
+.tappa:last-child {
+  padding-bottom: 0;
+}
+
+.tappa__punto {
+  position: absolute;
+  top: 34px;
+  left: -88px;
+  z-index: 1;
+  width: 40px;
+  height: 40px;
+  border: 4px solid #d6001c;
+  border-radius: 50%;
+  background-color: #f4f1ec;
+  transition: background-color 400ms var(--easing), transform 400ms var(--easing-entrata);
+}
+
+.tappa.raggiunta .tappa__punto {
+  background-color: #d6001c;
+  transform: scale(1.15);
+}
+
+.tappa__anno {
+  color: #d6001c;
+  font-family: var(--font-titoli);
+  font-weight: var(--peso-titoli);
+  font-size: clamp(72px, 9vw, 136px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.tappa__titolo {
+  margin-top: var(--spazio-3);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+}
+
+.tappa__foto {
+  display: block;
+  width: 82%;
+  margin: var(--spazio-6) 0;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.tappa--destra .tappa__foto {
+  margin-left: auto;
+}
+
+.tappa__testo {
+  max-width: 640px;
+  font-size: 20px;
+  line-height: 30px;
+}
+
+.tappa__dato {
+  display: flex;
+  align-items: baseline;
+  gap: var(--spazio-3);
+  margin-top: var(--spazio-5);
+  color: #5e5e5e;
+  font-size: var(--fs-piccolo);
+}
+
+.tappa__dato strong {
+  color: #0b0b0b;
+  font-family: var(--font-titoli);
+  font-weight: var(--peso-titoli);
+  font-size: 48px;
+  line-height: 1;
+}
+
+/* entrata di ogni tappa quando arriva a schermo */
+.js-tappe .tappa > :not(.tappa__punto) {
+  opacity: 0;
+  transform: translateX(-48px);
+  transition: opacity 900ms var(--easing-entrata), transform 900ms var(--easing-entrata);
+}
+
+.js-tappe .tappa .tappa__foto {
+  transform: none;
+  clip-path: inset(0 0 100% 0);
+  transition: opacity 600ms var(--easing), clip-path 1100ms var(--easing-entrata);
+}
+
+.js-tappe .tappa.in-vista > * {
+  opacity: 1;
+  transform: none;
+}
+
+.js-tappe .tappa.in-vista .tappa__foto {
+  clip-path: inset(0 0 0 0);
+}
+
+.js-tappe .tappa.in-vista .tappa__titolo { transition-delay: 120ms; }
+.js-tappe .tappa.in-vista .tappa__foto   { transition-delay: 220ms; }
+.js-tappe .tappa.in-vista .tappa__testo  { transition-delay: 320ms; }
+.js-tappe .tappa.in-vista .tappa__dato   { transition-delay: 420ms; }
+
+/* Perché Omero */
+.perche-omero .pretitolo {
+  color: #f07a6e;
+}
+
+.perche-omero h2 {
+  color: #ffffff;
+}
+
+/* Titolo molto grande (mission) */
+.display-2 {
+  font-family: var(--font-titoli);
+  font-weight: var(--peso-titoli);
+  font-size: clamp(36px, 4.6vw, 68px);
+  line-height: 1.06;
+  letter-spacing: -0.01em;
+}
+
+.numeri-museo .numero-grande {
+  color: #d6001c;
+  font-variant-numeric: tabular-nums;
+}
+
+.foto-verticale {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+@media (max-width: 991.98px) {
+  .linea-tempo { padding-left: 56px; }
+  .linea-tempo::before, .linea-tempo::after { left: 10px; }
+  .tappa__punto { left: -56px; width: 28px; height: 28px; top: 22px; }
+  .tappa { padding-bottom: 80px; }
+  .tappa__foto { width: 100%; }
+  .avvicina { height: auto; }
+  .avvicina__fermo { position: static; height: auto; }
+  .avvicina__foto { width: 100%; height: auto; aspect-ratio: 4 / 3; }
+  .avvicina__didascalia { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cartello__riga, .cartello__non, .cartello__lead { animation: none; }
+  .avvicina { height: auto; }
+  .avvicina__fermo { position: static; height: auto; }
+  .avvicina__foto { width: 100%; height: auto; }
+  .avvicina__didascalia { opacity: 1; }
+  .linea-tempo::after { transform: none; }
+}
+
+.avvicina__fermo {
+  top: var(--header-altezza);
+  height: calc(100vh - var(--header-altezza));
+}
+
+.omero-greco {
+  margin-top: var(--spazio-10);
+  color: #f07a6e;
+  color: var(--colore-rosso-su-scuro);
+  font-family: var(--font-titoli);
+  font-weight: var(--peso-titoli);
+  font-size: clamp(72px, 16vw, 240px);
+  line-height: 0.85;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  overflow: hidden;
+}

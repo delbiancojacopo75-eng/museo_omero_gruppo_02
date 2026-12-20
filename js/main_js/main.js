@@ -122,7 +122,7 @@ document.addEventListener('DOMContentLoaded', function () {
     sezione.classList.add('rivela');
     var n = 0;
     sezione.querySelectorAll(TESTI).forEach(function (el) {
-      if (el.closest('.entra') || el.closest('.scorrimento') || el.closest('.mega') || el.closest('[data-voce]') || el.closest('dialog') || el.closest('.modulo') || el.closest('.serpentina')) return;
+      if (el.closest('.entra') || el.closest('.scorrimento') || el.closest('.mega') || el.closest('[data-voce]') || el.closest('dialog') || el.closest('.modulo') || el.closest('.serpentina') || el.closest('.tappa') || el.closest('.cartello') || el.closest('[data-avvicina]')) return;
       el.classList.add('entra');
       if (el.closest('.text-center')) el.classList.add('entra--centro');
       el.style.setProperty('--ritardo', Math.min(n * 90, 720) + 'ms');
@@ -474,6 +474,68 @@ document.addEventListener('DOMContentLoaded', function () {
     b.addEventListener('click', function () { finestra.showModal(); });
     finestra.addEventListener('click', function (e) { if (e.target === finestra) finestra.close(); });
     finestra.querySelector('[data-chiudi]').addEventListener('click', function () { finestra.close(); });
+  });
+
+
+  /* ---------- 9. PAGINA "IL MUSEO": foto che si avvicina, linea del tempo, numeri ----------
+     --p va da 0 a 1 in base a quanto si è scorso dentro l'elemento. */
+  var avvicina = document.querySelector('[data-avvicina]');
+  var linea = document.querySelector('[data-linea-tempo]');
+  var largo = window.matchMedia('(min-width: 992px)');
+
+  function avanzamento(el, inizio, fine) {
+    var r = el.getBoundingClientRect();
+    var h = window.innerHeight;
+    var tot = r.height - h * (fine || 0) + h * (inizio || 0);
+    var p = (h * (inizio || 0) - r.top) / tot;
+    return Math.max(0, Math.min(1, p));
+  }
+
+  if ((avvicina || linea) && !menoMovimento) {
+    var inAttesa = false;
+    function aggiorna() {
+      inAttesa = false;
+      if (avvicina && largo.matches) avvicina.style.setProperty('--p', avanzamento(avvicina, 0, 1).toFixed(3));
+      if (linea) linea.style.setProperty('--p', avanzamento(linea, 0.6, 0).toFixed(3));
+    }
+    window.addEventListener('scroll', function () {
+      if (!inAttesa) { inAttesa = true; requestAnimationFrame(aggiorna); }
+    }, { passive: true });
+    window.addEventListener('resize', aggiorna);
+    aggiorna();
+  }
+
+  if (linea && 'IntersectionObserver' in window) {
+    if (!menoMovimento) linea.classList.add('js-tappe');
+    var osservaTappe = new IntersectionObserver(function (voci) {
+      voci.forEach(function (v) {
+        var t = v.target;
+        if (v.isIntersecting) t.classList.add('in-vista');
+        else if (v.boundingClientRect.top > 0) t.classList.remove('in-vista');  // riparte tornando su
+        // la tappa è "raggiunta" quando la sua cima supera il 60% dello schermo
+        t.classList.toggle('raggiunta', v.boundingClientRect.top < window.innerHeight * 0.6);
+      });
+    }, { threshold: [0, 0.2, 0.5, 0.8, 1], rootMargin: '0px 0px -15% 0px' });
+    linea.querySelectorAll('[data-tappa]').forEach(function (t) { osservaTappe.observe(t); });
+  }
+
+  // Numeri che contano fino al valore quando arrivano a schermo
+  document.querySelectorAll('[data-conta]').forEach(function (el) {
+    var fine = parseInt(el.getAttribute('data-conta'), 10);
+    var dopo = el.getAttribute('data-dopo') || '';
+    if (menoMovimento || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function (voci) {
+      if (!voci[0].isIntersecting) { el.textContent = '0' + dopo; return; }
+      var t0 = null;
+      function passo(t) {
+        if (!t0) t0 = t;
+        var k = Math.min(1, (t - t0) / 1400);
+        var v = Math.round(fine * (1 - Math.pow(1 - k, 3)));
+        el.textContent = String(v).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + dopo;
+        if (k < 1) requestAnimationFrame(passo);
+      }
+      requestAnimationFrame(passo);
+    }, { threshold: 0.6 }).observe(el);
   });
 
 });
