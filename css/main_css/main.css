@@ -4352,3 +4352,77 @@ h1, h2, h3, .display, .display-2, .h1, .h2, .h3 {
     display: none;
   }
 }
+
+/* --------------------------------------------------------------------------
+   28. RIFINITURE: X del menu a tendina a destra, mission, ascolto fluttuante
+   -------------------------------------------------------------------------- */
+.mega .col-12:has(> .mega__chiudi) {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.mega__chiudi {
+  margin-bottom: var(--spazio-4);
+}
+
+/* Mission: due righe, la seconda in nero */
+.mission__accento {
+  color: #0b0b0b;
+}
+
+/* Lettore che resta in basso a destra mentre leggi la pagina */
+.ascolto-fluttuante {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 90;
+  padding: 8px 22px 8px 8px;
+  border-radius: 999px;
+  background-color: #ffffff;
+  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.22);
+  transform: translateY(160%);
+  transition: transform 500ms var(--easing-entrata), padding 400ms var(--easing), background-color 300ms var(--easing), box-shadow 300ms var(--easing);
+}
+
+.ascolto-fluttuante.visibile {
+  transform: none;
+}
+
+/* aperto: resta solo la pillola rossa */
+.ascolto-fluttuante:has(.lettore.aperto) {
+  padding: 0;
+  background-color: transparent;
+  box-shadow: 0 10px 34px rgba(214, 0, 28, 0.35);
+}
+
+.ascolto-fluttuante .audio__titolo {
+  font-size: 16px;
+}
+
+@media (max-width: 991.98px) {
+  .ascolto-fluttuante {
+    right: 12px;
+    bottom: 12px;
+  }
+
+  .ascolto-fluttuante .lettore__barra {
+    width: min(300px, calc(100vw - 90px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ascolto-fluttuante { transition: none; }
+}
+
+/* Foto del catalogo (scontornate su bianco): intere, senza tagli */
+.opera__foto img[src*="img/opere/"] {
+  object-fit: contain;
+  background-color: #ffffff;
+}
+.lettore__barra[hidden] { display: none; }
+/* aperto sopra fondi rossi: un bordo bianco lo tiene sempre visibile */
+.ascolto-fluttuante:has(.lettore.aperto) {
+  padding: 3px;
+  background-color: #ffffff;
+  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.28);
+}

@@ -388,22 +388,34 @@ document.addEventListener('DOMContentLoaded', function () {
     var cerca = document.querySelector('#cerca');
     var conteggio = document.querySelector('[data-conteggio]');
     var vuoto = document.querySelector('[data-vuoto]');
-    function filtra() {
+    var altre = document.querySelector('[data-altre]');
+    var PASSO = 24, mostrate = PASSO;
+    function filtra(tieni) {
+      if (tieni !== true) mostrate = PASSO;
       var testo = cerca ? cerca.value.trim().toLowerCase() : '';
       var percorso = (document.querySelector('input[name="percorso"]:checked') || {}).value || '';
       var tipologia = (document.querySelector('input[name="tipologia"]:checked') || {}).value || '';
-      var n = 0;
+      var n = 0, visti = 0;
       opere.forEach(function (o) {
         var ok = (!testo || o.textContent.toLowerCase().indexOf(testo) > -1) &&
                  (!percorso || o.getAttribute('data-percorso') === percorso) &&
                  (!tipologia || o.getAttribute('data-tipologia') === tipologia);
-        o.hidden = !ok;
-        o.classList.remove('appare');
-        if (ok) { void o.offsetWidth; o.classList.add('appare'); n++; }
+        if (ok) n++;
+        var vedi = ok && visti < mostrate;
+        if (vedi) visti++;
+        var era = !o.hidden;
+        o.hidden = !vedi;
+        if (vedi && !era) { o.classList.remove('appare'); void o.offsetWidth; o.classList.add('appare'); }
       });
-      if (conteggio) conteggio.textContent = (percorso || 'Tutte le opere') + ' · ' + n + (n === 1 ? ' opera' : ' opere');
+      if (conteggio) conteggio.textContent = (percorso || (tipologia ? tipologia : 'Tutte le opere')) + ' · ' + n + (n === 1 ? ' opera' : ' opere');
       if (vuoto) vuoto.hidden = n > 0;
+      if (altre) {
+        altre.hidden = n <= visti;
+        altre.textContent = 'Mostra altre opere (' + (n - visti) + ')';
+      }
     }
+    if (altre) altre.addEventListener('click', function () { mostrate += PASSO; filtra(true); });
+    filtra();
     if (cerca) cerca.addEventListener('input', filtra);
     document.querySelectorAll('input[name="percorso"], input[name="tipologia"]').forEach(function (i) {
       i.addEventListener('change', filtra);
@@ -834,5 +846,14 @@ document.addEventListener('DOMContentLoaded', function () {
     });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') chiudiPanino(true); });
     window.matchMedia('(min-width: 992px)').addEventListener('change', function (m) { if (m.matches) chiudiPanino(); });
+  }
+
+  /* ---------- 12. ASCOLTO FLUTTUANTE: compare dopo la foto iniziale ---------- */
+  var fluttuante = document.querySelector('[data-fluttuante]');
+  if (fluttuante) {
+    var soglia = function () { return (document.querySelector('.hero') || document.body).offsetHeight * 0.6; };
+    var vediFlutt = function () { fluttuante.classList.toggle('visibile', window.scrollY > soglia() || fluttuante.querySelector('.lettore.aperto')); };
+    window.addEventListener('scroll', vediFlutt, { passive: true });
+    vediFlutt();
   }
 });
