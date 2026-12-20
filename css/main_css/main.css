@@ -4305,3 +4305,50 @@ h1, h2, h3, .display, .display-2, .h1, .h2, .h3 {
   --z: clamp(0, calc((var(--p) - 0.22) / 0.78), 1);
   transform: scale(calc(1 + var(--z) * var(--z) * 13));
 }
+
+/* --------------------------------------------------------------------------
+   27. FOOTER: icone dei social; su telefono solo museo, orari e contatti
+   -------------------------------------------------------------------------- */
+.footer__social a {
+  display: inline-flex;
+  align-items: center;
+}
+
+.footer__social-icona {
+  display: none;
+  width: 26px;
+  height: 26px;
+}
+
+@media (max-width: 991.98px) {
+  .solo-desktop {
+    display: none !important;
+  }
+
+  .footer__social {
+    gap: 12px;
+  }
+
+  .footer__social a {
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid #3a3833;
+    border-radius: 50%;
+    color: #ffffff;
+    transition: background-color var(--durata) var(--easing), border-color var(--durata) var(--easing);
+  }
+
+  .footer__social a:hover {
+    border-color: #f0503f;
+    background-color: #f0503f;
+  }
+
+  .footer__social-icona {
+    display: block;
+  }
+
+  .footer__social-testo {
+    display: none;
+  }
+}
