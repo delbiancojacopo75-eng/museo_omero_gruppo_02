@@ -415,6 +415,20 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     }
     if (altre) altre.addEventListener('click', function () { mostrate += PASSO; filtra(true); });
+    // Ordina: come nel museo (ordine originale) o alfabetico
+    var originali = Array.prototype.slice.call(opere);
+    document.querySelectorAll('input[name="ordine"]').forEach(function (r) {
+      r.addEventListener('change', function () {
+        var lista = originali.slice();
+        if (r.value !== 'museo') {
+          lista.sort(function (a, b) { return a.getAttribute('data-titolo').localeCompare(b.getAttribute('data-titolo'), 'it'); });
+          if (r.value === 'za') lista.reverse();
+        }
+        lista.forEach(function (o) { griglia.appendChild(o); });
+        opere = griglia.querySelectorAll('[data-opera]');
+        filtra();
+      });
+    });
     filtra();
     if (cerca) cerca.addEventListener('input', filtra);
     document.querySelectorAll('input[name="percorso"], input[name="tipologia"]').forEach(function (i) {
