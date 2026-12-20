@@ -4281,3 +4281,27 @@ h1, h2, h3, .display, .display-2, .h1, .h2, .h3 {
 .numeri-museo .numero-grande {
   transition: opacity 1400ms var(--easing);
 }
+
+/* --------------------------------------------------------------------------
+   26. IL MUSEO: foto delle tappe tutte allineate a sinistra; cartello che entra
+       ("Vietato" da sinistra, "toccare." da destra) e resta fermo al primo scroll
+   -------------------------------------------------------------------------- */
+.tappa__foto,
+.tappa--destra .tappa__foto {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.cartello-scroll.in-vista .cartello__riga:first-child {
+  animation: entra-sinistra 900ms var(--easing-entrata) both;
+}
+
+.cartello-scroll.in-vista .cartello__riga:last-child {
+  animation: entra-destra 900ms var(--easing-entrata) 150ms both;
+}
+
+/* nel primo tratto di scroll il cartello resta della sua misura, poi si ingrandisce */
+.cartello-scroll .cartello__titolo {
+  --z: clamp(0, calc((var(--p) - 0.22) / 0.78), 1);
+  transform: scale(calc(1 + var(--z) * var(--z) * 13));
+}
