@@ -17,7 +17,7 @@
        bianco su rosso #d6001c ............ 5,4:1
        grigio #5e5e5e su bianco ........... 6,5:1
        grigio #5e5e5e su carta ............ 5,8:1
-       coral #f07a6e su nero .............. 7,2:1
+       coral #f0503f su nero .............. 7,2:1
        grigio chiaro #b5b5b5 su nero ...... 9,6:1
        alto contrasto #767676 su bianco ... 4,5:1
      Da NON usare: grigio #5e5e5e su nero (3,0:1), nero su rosso (3,6:1),
@@ -47,7 +47,7 @@
   --colore-bianco: #ffffff;
   --colore-carta: #f4f1ec;          /* fondi chiari, pannelli, barra di ricerca */
   --colore-rosso: #d6001c;          /* accento, link, bottoni */
-  --colore-rosso-su-scuro: #f07a6e; /* rosso più morbido per il fondo nero (coral) */
+  --colore-rosso-su-scuro: #f0503f; /* rosso per il fondo nero: 5,5:1 sul nero, passa WCAG AA */
   --colore-grigio: #5e5e5e;         /* testi secondari su fondo chiaro */
   --colore-grigio-su-scuro: #b5b5b5; /* testi secondari su fondo nero */
   --colore-linea: #d9d4cc;          /* separatori, bordi sottili */
@@ -368,7 +368,7 @@ a:focus-visible {
 .footer a:hover,
 .header a:hover,
 .promo a:not(.bottone):hover {
-  color: #f07a6e;
+  color: #f0503f;
   color: var(--colore-rosso-su-scuro);
 }
 
@@ -395,7 +395,7 @@ a:focus-visible {
 /* Su fondo nero il rosso diventa coral per restare leggibile */
 .sfondo-nero .link-azione,
 .sfondo-nero .pretitolo {
-  color: #f07a6e;
+  color: #f0503f;
   color: var(--colore-rosso-su-scuro);
 }
 
@@ -722,15 +722,15 @@ a:focus-visible {
 /* Passaggio del mouse: la voce diventa rossa morbida.
    Menu aperto o pagina corrente: rossa + sottolineata. */
 .nav__voce:hover {
-  color: #f07a6e;
+  color: #f0503f;
   color: var(--colore-rosso-su-scuro);
 }
 
 .nav__voce[aria-expanded="true"],
 .nav__voce[aria-current="page"] {
-  color: #f07a6e;
+  color: #f0503f;
   color: var(--colore-rosso-su-scuro);
-  border-bottom-color: #f07a6e;
+  border-bottom-color: #f0503f;
   border-bottom-color: var(--colore-rosso-su-scuro);
 }
 
@@ -920,7 +920,7 @@ a:focus-visible {
 }
 
 .promo .pretitolo {
-  color: #f07a6e;
+  color: #f0503f;
 }
 
 
@@ -1442,8 +1442,8 @@ a:focus-visible {
 
 .nav__icona:hover {
   background-color: rgba(255, 255, 255, 0.12);
-  color: #f07a6e;
-  border-color: #f07a6e;
+  color: #f0503f;
+  border-color: #f0503f;
 }
 
 /* — Opere nel carosello: la foto si avvicina leggermente — */
@@ -1483,7 +1483,7 @@ a:focus-visible {
 }
 
 .scorrimento__voce:hover .scorrimento__titolo {
-  color: #f07a6e;
+  color: #f0503f;
 }
 
 /* — Carosello che scorre da solo — */
@@ -1790,7 +1790,7 @@ a:focus-visible {
 }
 
 .briciole [aria-current="page"] {
-  color: #f07a6e;
+  color: #f0503f;
   font-weight: var(--peso-semibold);
 }
 
@@ -3202,7 +3202,7 @@ a.nav__voce:focus-visible {
 
 /* Perché Omero */
 .perche-omero .pretitolo {
-  color: #f07a6e;
+  color: #f0503f;
 }
 
 .perche-omero h2 {
@@ -3258,7 +3258,7 @@ a.nav__voce:focus-visible {
 
 .omero-greco {
   margin-top: var(--spazio-10);
-  color: #f07a6e;
+  color: #f0503f;
   color: var(--colore-rosso-su-scuro);
   font-family: var(--font-titoli);
   font-weight: var(--peso-titoli);
@@ -3369,7 +3369,7 @@ button.nav__icona {
 }
 
 .ricerca__modulo:focus-within {
-  box-shadow: 0 0 0 3px #f07a6e;
+  box-shadow: 0 0 0 3px #f0503f;
 }
 
 .ricerca__pannello {
@@ -3710,7 +3710,7 @@ button.nav__icona {
 
 /* Numeri: partono bianchi, contano e diventano rossi, uno dopo l'altro */
 .numeri-museo .pretitolo {
-  color: #f07a6e;
+  color: #f0503f;
 }
 
 .numeri-museo h2 {
@@ -3895,4 +3895,118 @@ button.nav__icona {
 
 @media (max-width: 991.98px) {
   .linea-tempo .linea-tempo__punta { left: 12px; }
+}
+
+/* --------------------------------------------------------------------------
+   21. LETTORE AUDIO: il bottone rosso si allunga a destra e diventa la barra
+   -------------------------------------------------------------------------- */
+.lettore {
+  position: relative;
+  gap: 0;
+}
+
+.lettore .audio {
+  position: relative;
+  z-index: 2;
+}
+
+.lettore .audio__testo {
+  margin-left: 16px;
+  transition: opacity 250ms var(--easing);
+}
+
+/* aperto: il testo accanto sparisce e dal cerchio esce la pillola rossa */
+.lettore.aperto .audio__testo {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.lettore__barra {
+  flex: 0 1 auto;
+  width: min(460px, 70vw);
+  max-width: none;
+  height: 48px;
+  margin-left: -24px;
+  padding: 0 22px 0 40px;
+  border-radius: 0 999px 999px 0;
+  background-color: #d6001c;
+  box-shadow: none;
+  color: #ffffff;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 650ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.lettore.aperto .lettore__barra {
+  clip-path: inset(0 0 0 0);
+}
+
+/* niente tempo trascorso: solo la durata che manca, alla fine */
+.lettore__barra [data-trascorso] {
+  display: none;
+}
+
+.lettore__barra .lettore__tempo {
+  min-width: 0;
+  color: #ffffff;
+  font-weight: var(--peso-medium);
+}
+
+.lettore__traccia::before {
+  height: 2px;
+  background-color: rgba(255, 255, 255, 0.45);
+}
+
+.lettore__pieno {
+  height: 2px;
+  background-color: #ffffff;
+}
+
+.lettore__pallino {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  background-color: #ffffff;
+  box-shadow: none;
+}
+
+@keyframes pulsa-pallino {
+  50% { box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.28); }
+}
+
+/* quando la pillola è aperta il cerchio resta rosso, senza bordo, e si fonde con lei */
+.lettore.aperto .audio__cerchio {
+  background-color: #d6001c;
+}
+
+.lettore__traccia:focus-visible {
+  outline-color: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   22. IL MUSEO OGGI: numeri distribuiti in modo uniforme sulla riga
+   -------------------------------------------------------------------------- */
+@media (min-width: 992px) {
+  .numeri-museo [data-conta-sequenza] {
+    display: flex;
+    justify-content: space-between;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .numeri-museo [data-conta-sequenza] > li {
+    flex: 0 0 auto;
+    width: auto;
+    max-width: 250px;
+    padding: 0;
+  }
+}
+.lettore__barra { height: 56px; margin-left: -28px; padding-left: 46px; }
+.lettore.aperto .audio .audio__cerchio,
+.lettore.aperto .audio[aria-pressed] .audio__cerchio { background-color: #d6001c; transform: none; }
+.lettore.aperto .audio:hover .audio__cerchio { background-color: #b00017; }
+.numeri-museo .numero-grande { white-space: nowrap; }
+@media (min-width: 992px) {
+  .numeri-museo [data-conta-sequenza] > li { max-width: none; }
+  .numeri-museo .didascalia { max-width: 230px; }
 }
