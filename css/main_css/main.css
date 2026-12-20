@@ -2806,3 +2806,60 @@ a.nav__voce:focus-visible {
 .storia--foto.sezione { padding-top: 80px; }
 .titolo-pagina__lead { max-width: 900px; }
 .storia .pretitolo { margin-bottom: 16px; }
+
+/* --------------------------------------------------------------------------
+   13. STILE PIÙ MINIMAL (meno "scheda", più testo)
+   -------------------------------------------------------------------------- */
+
+/* Indice laterale: senza numeri, solo righe sottili */
+.indice li:first-child a {
+  border-top: 1px solid #d9d4cc;
+}
+
+.indice a[aria-current="page"] {
+  padding-left: 0;
+}
+
+/* Voci una sotto l'altra (persone, servizi): niente griglia né righe */
+.voci-elenco > li + li {
+  margin-top: var(--spazio-6);
+}
+
+.voci-elenco .voce h3 {
+  font-size: 20px;
+  line-height: 28px;
+}
+
+.voci-elenco .voce p {
+  margin-top: var(--spazio-1);
+}
+
+/* Dati della scheda opera: senza righe, etichette grigie */
+.tabella--semplice {
+  border-top: 0;
+}
+
+.tabella--semplice .tabella__riga {
+  padding: 6px 0;
+  border-bottom: 0;
+}
+
+@media (min-width: 768px) {
+  .tabella--semplice .tabella__riga {
+    grid-template-columns: 180px 1fr;
+  }
+}
+
+.tabella--semplice .tabella__etichetta {
+  color: #5e5e5e;
+}
+
+/* Ricerca opere: campo pieno chiaro, senza bordo */
+.campo-ricerca {
+  border: 0;
+  background-color: #f4f1ec;
+  background-color: var(--colore-carta);
+}
+.tabella--semplice dd:empty { display: none; }
+.campo-ricerca input { min-width: 0; }
+.campo-ricerca__freccia { color: #d6001c; flex: none; }
