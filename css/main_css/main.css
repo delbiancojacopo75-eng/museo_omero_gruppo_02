@@ -3722,3 +3722,143 @@ button.nav__icona {
 @media (prefers-reduced-motion: reduce) {
   .hero-rossa--zoom .hero-rossa__foto { animation: none; }
 }
+
+/* --------------------------------------------------------------------------
+   19. IL MUSEO — hero come la home, numeri in sequenza, foto a tutto schermo,
+       lettore audio con barra di avanzamento
+   -------------------------------------------------------------------------- */
+.hero--museo > img {
+  object-position: 60% 40%;
+}
+
+/* Numeri: partono bianchi, contano e diventano rossi, uno dopo l'altro */
+.numeri-museo .pretitolo {
+  color: #f07a6e;
+}
+
+.numeri-museo h2 {
+  color: #ffffff;
+}
+
+.numeri-museo .numero-grande {
+  color: #ffffff;
+  transition: color 650ms var(--easing);
+}
+
+.numeri-museo .numero-grande.contato,
+.numeri-museo .contati .numero-grande {
+  color: #d6001c;
+  color: var(--colore-rosso);
+}
+
+.numeri-museo .didascalia {
+  color: #b5b5b5;
+  color: var(--colore-grigio-su-scuro);
+}
+
+/* Foto a tutto schermo */
+.foto-piena {
+  overflow: hidden;
+  background-color: #0b0b0b;
+}
+
+.foto-piena img {
+  display: block;
+  width: 100%;
+  height: calc(100vh - var(--header-altezza));
+  min-height: 420px;
+  object-fit: cover;
+}
+
+/* Lettore audio */
+.lettore {
+  --avanzamento: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 32px;
+}
+
+.lettore__barra {
+  display: flex;
+  flex: 1 1 360px;
+  align-items: center;
+  gap: 14px;
+  max-width: 560px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background-color: #ffffff;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+  clip-path: inset(0 100% 0 0 round 999px);
+  transition: clip-path 500ms var(--easing-entrata);
+}
+
+.lettore.aperto .lettore__barra {
+  clip-path: inset(0 0 0 0 round 999px);
+}
+
+.lettore__tempo {
+  min-width: 42px;
+  color: #5e5e5e;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.lettore__traccia {
+  position: relative;
+  flex: 1;
+  height: 28px;
+  cursor: pointer;
+}
+
+.lettore__traccia::before,
+.lettore__pieno {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  height: 4px;
+  border-radius: 2px;
+  transform: translateY(-50%);
+}
+
+.lettore__traccia::before {
+  right: 0;
+  background-color: #d9d4cc;
+}
+
+.lettore__pieno {
+  width: calc(var(--avanzamento) * 100%);
+  background-color: #d6001c;
+}
+
+.lettore__pallino {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--avanzamento) * 100%);
+  width: 18px;
+  height: 18px;
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+  background-color: #d6001c;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
+  transform: translate(-50%, -50%);
+}
+
+.lettore:not(.in-pausa) .audio[aria-pressed="true"] ~ .lettore__barra .lettore__pallino {
+  animation: pulsa-pallino 1.2s ease-in-out infinite;
+}
+
+@keyframes pulsa-pallino {
+  50% { box-shadow: 0 0 0 6px rgba(214, 0, 28, 0.18); }
+}
+
+.lettore__traccia:focus-visible {
+  outline: 2px solid #d6001c;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lettore__barra { clip-path: none; transition: none; }
+}

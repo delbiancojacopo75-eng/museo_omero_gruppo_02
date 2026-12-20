@@ -300,23 +300,20 @@
       </div>
     </section>
 
-    <section class="sfondo-rosso hero-rossa hero-rossa--zoom">
-      <div class="container-fluid p-0">
-        <div class="row g-0">
+    <section class="hero hero--museo">
+      <img src="img/storia_foto.webp" alt="Aldo Grassini e Daniela Bottegoni, fondatori del museo, esplorano con le mani una scultura nella sala" width="1024" height="683" fetchpriority="high">
+      <div class="container">
+        <div class="row">
           <div class="col-12 col-lg-6">
-            <div class="hero-rossa__testo">
-              <h1 class="display">Il museo</h1>
-              <p class="sottotitolo">Nel 1985 due viaggiatori ciechi, Aldo Grassini e Daniela Bottegoni, decidono che l'arte si deve poter toccare. Nel 1993 ad Ancona nasce il Museo Omero: questa è la sua storia, e quella che verrà.</p>
-            </div>
-          </div>
-          <div class="col-12 col-lg-6 hero-rossa__cornice">
-            <img class="hero-rossa__foto" src="img/storia_foto.webp" alt="Aldo Grassini e Daniela Bottegoni, fondatori del museo, esplorano con le mani una scultura nella sala" width="1024" height="683" fetchpriority="high">
+            <h1 class="display">Il museo</h1>
+            <p class="sottotitolo hero__testo">Nel 1985 due viaggiatori ciechi, Aldo Grassini e Daniela Bottegoni, decidono che l'arte si deve poter toccare. Nel 1993 ad Ancona nasce il Museo Omero: questa è la sua storia, e quella che verrà.</p>
+            <a class="bottone" href="#racconto">Inizia dalla storia <span aria-hidden="true">↓</span></a>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="sezione storia-intro" data-anima-sempre>
+    <section class="sezione storia-intro" id="racconto" data-anima-sempre>
       <div class="container">
         <div class="row gy-5">
           <div class="col-12 col-lg-7">
@@ -412,25 +409,11 @@
       </div>
     </section>
 
-    <section class="sezione sfondo-nero perche-omero">
-      <div class="container">
-        <div class="row gy-4">
-          <div class="col-12 col-lg-5">
-            <p class="pretitolo">Il nome</p>
-            <h2 class="h1">Perché proprio Omero?</h2>
-          </div>
-          <div class="col-12 col-lg-6 offset-lg-1">
-            <p class="sottotitolo">Perché il poeta dell'Iliade e dell'Odissea, secondo la tradizione, era cieco. Eppure ha raccontato battaglie, mari e volti meglio di chiunque. Ai fondatori sembrava il padrino giusto per un museo in cui si conosce senza guardare.</p>
-          </div>
-        </div>
-        <p class="omero-greco" aria-hidden="true">ΟΜΗΡΟΣ</p>
-      </div>
-    </section>
-
-    <section class="sezione numeri-museo">
+    <section class="sezione sfondo-nero numeri-museo">
       <div class="container">
         <p class="pretitolo">Il museo oggi</p>
-        <ul class="lista-pulita row gy-5 mt-2">
+        <h2 class="h1 mt-3">Quanto è grande, oggi.</h2>
+        <ul class="lista-pulita row gy-5 mt-2" data-conta-sequenza>
           <li class="col-6 col-lg-3"><p class="numero-grande" data-conta="200" data-dopo="+">200+</p><p class="didascalia">opere da toccare, dalle copie classiche al design</p></li>
           <li class="col-6 col-lg-3"><p class="numero-grande" data-conta="3000" data-dopo=" m²">3.000 m²</p><p class="didascalia">dentro la Mole Vanvitelliana</p></li>
           <li class="col-6 col-lg-3"><p class="numero-grande" data-conta="22">22</p><p class="didascalia">modelli di architetture famose</p></li>
@@ -451,16 +434,17 @@
       </div>
     </section>
 
+    <section class="foto-piena" aria-label="Foto: tre persone in controluce toccano una scultura">
+      <img class="da-destra" src="img/visione_foto.webp" alt="Tre persone in controluce davanti a una finestra sollevano e toccano una scultura" width="1024" height="684" loading="lazy">
+    </section>
+
     <section class="sezione">
       <div class="container">
-        <div class="row gy-5 align-items-end">
-          <div class="col-12 col-lg-6">
-            <img class="foto-verticale da-destra" src="img/visione_foto.webp" alt="Tre persone in controluce davanti a una finestra sollevano e toccano una scultura" width="1024" height="684" loading="lazy">
-          </div>
-          <div class="col-12 col-lg-5 offset-lg-1">
+        <div class="row">
+          <div class="col-12 col-lg-8">
             <p class="pretitolo">La visione</p>
             <h2 class="h1">Domani: un museo<br>da vivere con tutti i sensi.</h2>
-            <p class="mt-4">Il nuovo percorso non seguirà più le epoche dell'arte ma la percezione: quattro sezioni per scoprire cosa sanno fare le mani, le orecchie e perfino il naso. Con mappe tattili, pannelli in Braille, tecnologie multimediali e un sistema per girare il museo da soli, senza accompagnatore.</p>
+            <p class="sottotitolo mt-4">Il nuovo percorso non seguirà più le epoche dell'arte ma la percezione: quattro sezioni per scoprire cosa sanno fare le mani, le orecchie e perfino il naso. Con mappe tattili, pannelli in Braille, tecnologie multimediali e un sistema per girare il museo da soli, senza accompagnatore.</p>
           </div>
         </div>
       </div>
@@ -472,10 +456,19 @@
           <div class="col-12 col-lg-8">
             <p class="pretitolo">Ascolta la pagina</p>
             <h2>Preferisci ascoltarla? Te la raccontiamo noi.</h2>
-            <div class="mt-4"><button class="audio" type="button" aria-pressed="false" data-leggi="contenuto">
-                <span class="audio__cerchio" aria-hidden="true">▶</span>
-                <span class="audio__testo"><span class="audio__titolo">Clicca per ascoltare</span><span class="audio__durata">Audiodescrizione · 8 min</span></span>
-              </button></div>
+            <div class="mt-4"><div class="lettore" data-lettore>
+                <button class="audio" type="button" aria-pressed="false" data-leggi="contenuto">
+                  <span class="audio__cerchio" aria-hidden="true">▶</span>
+                  <span class="audio__testo"><span class="audio__titolo">Clicca per ascoltare</span><span class="audio__durata">Audiodescrizione · 8 min</span></span>
+                </button>
+                <div class="lettore__barra" hidden>
+                  <span class="lettore__tempo" data-trascorso>0:00</span>
+                  <div class="lettore__traccia" role="slider" tabindex="0" aria-label="Punto dell'ascolto" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0%">
+                    <span class="lettore__pieno"></span><span class="lettore__pallino"></span>
+                  </div>
+                  <span class="lettore__tempo" data-mancante>-8 min</span>
+                </div>
+              </div></div>
             <p class="mt-4">Tutta la storia del museo, la mission e il futuro allestimento, letti ad alta voce.</p>
           </div>
         </div>

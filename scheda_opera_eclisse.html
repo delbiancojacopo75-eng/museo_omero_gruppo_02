@@ -310,10 +310,19 @@
             <div class="contenuto" id="testo-opera">
               <p class="pretitolo">Oggetto di design · Collezione design</p>
               <h1 class="display">Eclisse</h1>
-              <button class="audio" type="button" aria-pressed="false" data-leggi="testo-opera">
-                <span class="audio__cerchio" aria-hidden="true">▶</span>
-                <span class="audio__testo"><span class="audio__titolo">Clicca per ascoltare</span><span class="audio__durata">Audiodescrizione · 2 min</span></span>
-              </button>
+              <div class="lettore" data-lettore>
+                <button class="audio" type="button" aria-pressed="false" data-leggi="testo-opera">
+                  <span class="audio__cerchio" aria-hidden="true">▶</span>
+                  <span class="audio__testo"><span class="audio__titolo">Clicca per ascoltare</span><span class="audio__durata">Audiodescrizione · 2 min</span></span>
+                </button>
+                <div class="lettore__barra" hidden>
+                  <span class="lettore__tempo" data-trascorso>0:00</span>
+                  <div class="lettore__traccia" role="slider" tabindex="0" aria-label="Punto dell'ascolto" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0%">
+                    <span class="lettore__pieno"></span><span class="lettore__pallino"></span>
+                  </div>
+                  <span class="lettore__tempo" data-mancante>-2 min</span>
+                </div>
+              </div>
               <dl class="tabella tabella--semplice"><div class="tabella__riga"><dt class="tabella__etichetta">Autore</dt><dd class="tabella__valore m-0">Vico Magistretti</dd><dd class="m-0"></dd></div><div class="tabella__riga"><dt class="tabella__etichetta">Periodo</dt><dd class="tabella__valore m-0">Novecento</dd><dd class="m-0"></dd></div><div class="tabella__riga"><dt class="tabella__etichetta">Dimensioni</dt><dd class="tabella__valore m-0">20 cm in altezza, 12 cm di diametro</dd><dd class="m-0"></dd></div><div class="tabella__riga"><dt class="tabella__etichetta">Materiale</dt><dd class="tabella__valore m-0">Alluminio verniciato</dd><dd class="m-0"></dd></div></dl>
               <p>Lampada da tavolo disegnata da Vico Magistretti nel 1965 per Artemide, su idea di Ernesto Gismondi.</p>
               <p>Due paralumi a calotta sferica, uno esterno fisso e uno interno rotante, permettono di regolare la luce: ruotando la calotta interna la sorgente luminosa si "eclissa", come la lanterna cieca descritta da Victor Hugo nei Miserabili.</p>

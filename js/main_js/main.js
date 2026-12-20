@@ -458,25 +458,106 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
   // 8.6 Audiodescrizione: il browser legge ad alta voce il testo della pagina
-  document.querySelectorAll('[data-leggi]').forEach(function (b) {
-    if (!('speechSynthesis' in window)) return;
-    b.addEventListener('click', function () {
-      if (b.getAttribute('aria-pressed') === 'true') {
-        window.speechSynthesis.cancel();
-        return;
-      }
-      var fonte = document.getElementById(b.getAttribute('data-leggi')) || document.querySelector('main');
-      var voce = new SpeechSynthesisUtterance(fonte.innerText);
-      voce.lang = 'it-IT';
-      voce.onend = voce.onerror = function () {
-        b.setAttribute('aria-pressed', 'false');
-        b.querySelector('.audio__cerchio').textContent = '▶';
-      };
+  /* Lettore dell'audiodescrizione: la voce del browser legge la pagina.
+     Al primo ascolto compare la barra con il pallino che avanza; si può mettere
+     in pausa, riprendere o toccare la barra per spostarsi. */
+  var VELOCITA = 14;   // caratteri al secondo, per stimare i tempi
+  function mmss(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+  document.querySelectorAll('[data-lettore]').forEach(function (box) {
+    var b = box.querySelector('[data-leggi]');
+    var barra = box.querySelector('.lettore__barra');
+    var traccia = box.querySelector('.lettore__traccia');
+    var trascorso = box.querySelector('[data-trascorso]');
+    var mancante = box.querySelector('[data-mancante]');
+    var titolo = b.querySelector('.audio__titolo');
+    var cerchio = b.querySelector('.audio__cerchio');
+    if (!('speechSynthesis' in window)) { b.disabled = true; titolo.textContent = 'Audio non disponibile in questo browser'; return; }
+    var testo = '', inizio = 0, posizione = 0, stato = 'fermo', ultimo = 0, giro = null;
+    // durata stimata dal testo reale della pagina
+    var fonte0 = document.getElementById(b.getAttribute('data-leggi')) || document.querySelector('main');
+    testo = fonte0.innerText.replace(/\s+/g, ' ').trim();
+    var durataEl = b.querySelector('.audio__durata');
+    if (durataEl) durataEl.textContent = durataEl.textContent.split(' · ')[0] + ' · circa ' + Math.max(1, Math.round(testo.length / VELOCITA / 60)) + ' min';
+    mancante.textContent = '-' + mmss(testo.length / VELOCITA);
+
+    function totale() { return testo.length / VELOCITA; }
+    function disegna() {
+      var p = testo.length ? Math.min(1, posizione / testo.length) : 0;
+      box.style.setProperty('--avanzamento', p);
+      traccia.setAttribute('aria-valuenow', Math.round(p * 100));
+      traccia.setAttribute('aria-valuetext', Math.round(p * 100) + '%, mancano ' + mmss(totale() * (1 - p)));
+      trascorso.textContent = mmss(totale() * p);
+      mancante.textContent = '-' + mmss(totale() * (1 - p));
+    }
+    function scorri(t) {   // tra una parola e l'altra il pallino avanza da solo
+      if (stato !== 'parla') return;
+      if (ultimo) posizione = Math.min(testo.length, posizione + (t - ultimo) / 1000 * VELOCITA);
+      ultimo = t;
+      disegna();
+      giro = requestAnimationFrame(scorri);
+    }
+    function aspetto(s) {
+      stato = s;
+      b.setAttribute('aria-pressed', s === 'parla' ? 'true' : 'false');
+      cerchio.textContent = s === 'parla' ? '❚❚' : '▶';
+      titolo.textContent = s === 'parla' ? 'In ascolto, clicca per la pausa' : (s === 'pausa' ? 'In pausa, clicca per riprendere' : 'Clicca per ascoltare');
+      box.classList.toggle('in-pausa', s === 'pausa');
+    }
+    function parlaDa(indice) {
       window.speechSynthesis.cancel();
+      // riparte dall'inizio della parola
+      while (indice > 0 && /\S/.test(testo[indice - 1])) indice--;
+      inizio = indice; posizione = indice;
+      var voce = new SpeechSynthesisUtterance(testo.slice(indice));
+      voce.lang = 'it-IT';
+      voce.onboundary = function (e) { posizione = inizio + e.charIndex; };
+      voce.onend = function () {
+        if (stato !== 'parla') return;
+        posizione = testo.length; disegna(); aspetto('fermo');
+        setTimeout(function () { posizione = 0; disegna(); }, 1200);
+      };
+      voce.onerror = function () { if (stato === 'parla') aspetto('fermo'); };
       window.speechSynthesis.speak(voce);
-      b.setAttribute('aria-pressed', 'true');
-      b.querySelector('.audio__cerchio').textContent = '❚❚';
+      aspetto('parla'); ultimo = 0;
+      cancelAnimationFrame(giro); giro = requestAnimationFrame(scorri);
+    }
+    function apriBarra() {
+      if (!barra.hidden) return;
+      barra.hidden = false;
+      void barra.offsetWidth;
+      box.classList.add('aperto');
+    }
+    b.addEventListener('click', function () {
+      if (!testo) {
+        var fonte = document.getElementById(b.getAttribute('data-leggi')) || document.querySelector('main');
+        testo = fonte.innerText.replace(/\s+/g, ' ').trim();
+      }
+      apriBarra();
+      if (stato === 'parla') { window.speechSynthesis.pause(); aspetto('pausa'); cancelAnimationFrame(giro); }
+      else if (stato === 'pausa') {
+        window.speechSynthesis.resume();
+        // alcuni browser non riprendono: in quel caso si riparte dal punto
+        setTimeout(function () { if (!window.speechSynthesis.speaking || window.speechSynthesis.paused) parlaDa(Math.floor(posizione)); }, 300);
+        aspetto('parla'); ultimo = 0; giro = requestAnimationFrame(scorri);
+      }
+      else parlaDa(posizione >= testo.length ? 0 : Math.floor(posizione));
+      disegna();
     });
+    function salta(p) {
+      p = Math.max(0, Math.min(0.999, p));
+      posizione = Math.floor(p * testo.length);
+      if (stato === 'parla') parlaDa(posizione); else disegna();
+    }
+    traccia.addEventListener('click', function (e) {
+      var r = traccia.getBoundingClientRect();
+      salta((e.clientX - r.left) / r.width);
+    });
+    traccia.addEventListener('keydown', function (e) {
+      var p = posizione / (testo.length || 1);
+      if (e.key === 'ArrowRight') { e.preventDefault(); salta(p + 0.05); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); salta(p - 0.05); }
+    });
+    window.addEventListener('beforeunload', function () { window.speechSynthesis.cancel(); });
   });
 
   // 8.7 Linea del tempo: ogni anno apre la sua finestra
@@ -541,25 +622,34 @@ document.addEventListener('DOMContentLoaded', function () {
     linea.querySelectorAll('[data-tappa]').forEach(function (t) { osservaTappe.observe(t); });
   }
 
-  // Numeri che contano fino al valore quando arrivano a schermo
-  document.querySelectorAll('[data-conta]').forEach(function (el) {
-    var fine = parseInt(el.getAttribute('data-conta'), 10);
-    var dopo = el.getAttribute('data-dopo') || '';
-    if (menoMovimento || !('IntersectionObserver' in window)) return;
-    new IntersectionObserver(function (voci) {
-      if (!voci[0].isIntersecting) { el.textContent = '0' + dopo; return; }
-      var t0 = null;
+  // Numeri che contano uno dopo l'altro: ognuno parte bianco e diventa rosso
+  document.querySelectorAll('[data-conta-sequenza]').forEach(function (lista) {
+    var numeri = Array.prototype.slice.call(lista.querySelectorAll('[data-conta]'));
+    if (menoMovimento || !('IntersectionObserver' in window)) { lista.classList.add('contati'); return; }
+    var DURATA = 650, timer = [];
+    function formatta(v, el) { return String(v).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + (el.getAttribute('data-dopo') || ''); }
+    function azzera() {
+      timer.forEach(clearTimeout); timer = [];
+      numeri.forEach(function (el) { el.classList.remove('contato'); el.textContent = formatta(0, el); });
+    }
+    function conta(el) {
+      var fine = parseInt(el.getAttribute('data-conta'), 10), t0 = null;
+      el.classList.add('contato');
       function passo(t) {
         if (!t0) t0 = t;
-        var k = Math.min(1, (t - t0) / 1400);
-        var v = Math.round(fine * (1 - Math.pow(1 - k, 3)));
-        el.textContent = String(v).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + dopo;
+        var k = Math.min(1, (t - t0) / DURATA);
+        el.textContent = formatta(Math.round(fine * (1 - Math.pow(1 - k, 3))), el);
         if (k < 1) requestAnimationFrame(passo);
       }
       requestAnimationFrame(passo);
-    }, { threshold: 0.6 }).observe(el);
+    }
+    azzera();
+    new IntersectionObserver(function (v) {
+      if (!v[0].isIntersecting) { azzera(); return; }
+      if (timer.length) return;
+      numeri.forEach(function (el, i) { timer.push(setTimeout(function () { conta(el); }, 250 + i * (DURATA + 80))); });
+    }, { threshold: 0.5 }).observe(lista);
   });
-
 
   /* ---------- 10. HEADER: RICERCA NEL SITO E PANNELLO ACCESSIBILITÀ ---------- */
   var apriRicerca = document.querySelector('[data-apri-ricerca]');
