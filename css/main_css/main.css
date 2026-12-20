@@ -4470,3 +4470,30 @@ h1, h2, h3, .display, .display-2, .h1, .h2, .h3 {
   background-color: #d6001c;
   color: #ffffff;
 }
+
+/* --------------------------------------------------------------------------
+   30. TUTTI I BOTTONI A PILLOLA (lati arrotondati)
+   -------------------------------------------------------------------------- */
+.bottone,
+a.bottone,
+button.bottone,
+.pannello-a11y__scelte button,
+.quantita button,
+.quantita {
+  border-radius: 999px;
+}
+
+.bottone {
+  padding-left: 28px;
+  padding-right: 28px;
+}
+
+.bottone:focus-visible {
+  outline: 2px solid #0b0b0b;
+  outline-offset: 3px;
+}
+
+.sfondo-rosso .bottone:focus-visible,
+.sfondo-nero .bottone:focus-visible {
+  outline-color: #ffffff;
+}
