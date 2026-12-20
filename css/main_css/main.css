@@ -4668,3 +4668,77 @@ button.bottone,
     text-transform: uppercase;
   }
 }
+
+/* 32. MOBILE: niente indice di sezione, niente etichetta "Pagina successiva" */
+@media (max-width: 991.98px) {
+  .corpo .indice { display: none; }
+  .pagina-successiva .pretitolo { display: none; }
+}
+
+/* --------------------------------------------------------------------------
+   33. FOTO GRANDI: scorrimento orizzontale al posto dello zoom (home, il museo)
+       + novità e Mole a tutta larghezza su mobile
+   -------------------------------------------------------------------------- */
+@keyframes scorri-orizzontale {
+  0%   { transform: scale(1.14) translateX(-6%); }
+  100% { transform: scale(1.14) translateX(6%); }
+}
+
+@keyframes scorri-orizzontale-mobile {
+  0%   { object-position: 0% 50%; }
+  100% { object-position: 100% 50%; }
+}
+
+.hero > img,
+.hero--museo > img {
+  transform-origin: 50% 50%;
+  animation: scorri-orizzontale 12s ease-in-out infinite alternate;
+}
+
+@media (max-width: 991.98px) {
+  .hero > img,
+  .hero--museo > img {
+    transform: none;
+    animation: scorri-orizzontale-mobile 14s ease-in-out infinite alternate;
+  }
+
+  /* Novità: rettangolo a tutta pagina */
+  .novita__foto {
+    display: block;
+    width: 100vw;
+    max-width: none;
+    min-height: 0;
+    height: auto;
+    aspect-ratio: 2 / 1;
+    margin-left: calc(50% - 50vw);
+    object-fit: cover;
+  }
+
+  .novita__voce.attiva .novita__foto {
+    animation: comparsa 900ms var(--easing-entrata) 100ms both;
+  }
+
+  /* Mole: niente cornice, foto grande da bordo a bordo */
+  .dissolvenza {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero > img, .hero--museo > img { animation: none; }
+}
+
+/* le righe senza spazi (g-0) restano davvero senza spazi: niente scorrimento laterale */
+.row.g-0 { --bs-gutter-x: 0; --bs-gutter-y: 0; }
+
+/* 34. MOBILE: titolo e payoff delle pagine principali subito in cima, fascia rossa compatta */
+@media (max-width: 991.98px) {
+  .hero-rossa__testo {
+    min-height: 0;
+    justify-content: flex-start;
+    gap: var(--spazio-4);
+    padding: 32px var(--griglia-margine) 40px;
+  }
+}
