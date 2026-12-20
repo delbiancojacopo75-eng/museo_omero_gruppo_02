@@ -154,14 +154,15 @@ document.addEventListener('DOMContentLoaded', function () {
           // fuori dallo schermo: si prepara e si spegne (senza transizione)
           preparaSezione(sezione);
           sezione.classList.remove('visibile');
-        } else if (v.intersectionRatio >= 0.12 && sezione.classList.contains('rivela')) {
+        } else if ((v.intersectionRatio >= 0.12 || v.intersectionRect.height >= 180) && sezione.classList.contains('rivela')) {
+          // sezioni alte (es. linea del tempo): basta che se ne vedano 180px
           sezione.classList.add('visibile');
         }
       });
-    }, { threshold: [0, 0.12] });
+    }, { threshold: [0, 0.01, 0.03, 0.06, 0.12] });
 
     document.querySelectorAll('main > section, .footer').forEach(function (sezione) {
-      if (sezione.getBoundingClientRect().top > window.innerHeight) preparaSezione(sezione);
+      if (sezione.hasAttribute('data-anima-sempre') || sezione.getBoundingClientRect().top > window.innerHeight) preparaSezione(sezione);
       osservatore.observe(sezione);
     });
   }
@@ -492,6 +493,7 @@ document.addEventListener('DOMContentLoaded', function () {
      --p va da 0 a 1 in base a quanto si è scorso dentro l'elemento. */
   var avvicina = document.querySelector('[data-avvicina]');
   var linea = document.querySelector('[data-linea-tempo]');
+  var citazione = document.querySelector('[data-citazione]');
   var largo = window.matchMedia('(min-width: 992px)');
 
   function avanzamento(el, inizio, fine) {
@@ -503,13 +505,20 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   if (avvicina && menoMovimento) avvicina.classList.add('in-vista');
-  if ((avvicina || linea) && !menoMovimento) {
+  if (citazione && menoMovimento) citazione.style.setProperty('--p', '1');
+  if ((avvicina || linea || citazione) && !menoMovimento) {
     var inAttesa = false;
     function aggiorna() {
       inAttesa = false;
       if (avvicina && largo.matches) avvicina.style.setProperty('--p', avanzamento(avvicina, 0, 1).toFixed(3));
       if (avvicina) avvicina.classList.toggle('in-vista', avvicina.getBoundingClientRect().top < window.innerHeight * 0.75);
       if (linea) linea.style.setProperty('--p', avanzamento(linea, 0.6, 0).toFixed(3));
+      if (citazione) {
+        // da quando la citazione entra dal basso (90%) a quando arriva a metà schermo (45%)
+        var r = citazione.getBoundingClientRect(), h = window.innerHeight;
+        var pc = (h * 0.9 - r.top) / (h * 0.45);
+        citazione.style.setProperty('--p', Math.max(0, Math.min(1, pc)).toFixed(3));
+      }
     }
     window.addEventListener('scroll', function () {
       if (!inAttesa) { inAttesa = true; requestAnimationFrame(aggiorna); }
