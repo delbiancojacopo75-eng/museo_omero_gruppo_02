@@ -4497,3 +4497,44 @@ button.bottone,
 .sfondo-nero .bottone:focus-visible {
   outline-color: #ffffff;
 }
+
+/* Il museo: mission su bianco, "E per tutti gli altri." e parole chiave in rosso */
+.mission {
+  background-color: #ffffff;
+  color: #0b0b0b;
+}
+
+.mission .mission__accento,
+.testo-rosso {
+  color: #d6001c;
+}
+
+/* Social: solo i loghi, anche su desktop */
+.footer__social {
+  gap: 12px;
+}
+
+.footer__social a {
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid #3a3833;
+  border-radius: 50%;
+  color: #ffffff;
+  text-decoration: none;
+  transition: background-color var(--durata) var(--easing), border-color var(--durata) var(--easing);
+}
+
+.footer__social a:hover,
+.footer__social a:focus-visible {
+  border-color: #f0503f;
+  background-color: #f0503f;
+}
+
+.footer__social-icona {
+  display: block;
+}
+
+.footer__social-testo {
+  display: none;
+}
