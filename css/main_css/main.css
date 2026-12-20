@@ -4597,3 +4597,74 @@ button.bottone,
   border-radius: 999px;
 }
 .text-center .modulo-newsletter, .newsletter .modulo-newsletter { margin-left: auto; margin-right: auto; }
+
+/* --------------------------------------------------------------------------
+   31. FOOTER MOBILE (come nel Figma: luogo, contatti, social, copyright)
+   -------------------------------------------------------------------------- */
+.footer-mobile {
+  display: none;
+}
+
+@media (max-width: 991.98px) {
+  .footer {
+    padding: 40px 0 28px;
+  }
+
+  .footer .footer__social:not(.footer-mobile__social),
+  .footer__colonne,
+  .footer__legale-riga {
+    display: none !important;
+  }
+
+  .footer-mobile {
+    display: block;
+    margin-top: 32px;
+  }
+
+  .footer-mobile__titolo {
+    font-family: var(--font-titoli);
+    font-weight: var(--peso-titoli-medio);
+    font-size: 20px;
+    line-height: 26px;
+  }
+
+  .footer-mobile__testo {
+    display: block;
+    margin-top: 8px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .footer-mobile__contatti {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 24px;
+    padding: 18px 0;
+    border-top: 1px solid #3a3833;
+    border-bottom: 1px solid #3a3833;
+    color: #ffffff;
+    text-decoration: none;
+  }
+
+  .footer-mobile__contatti .footer-mobile__testo {
+    margin-top: 2px;
+  }
+
+  .footer-mobile__etichetta {
+    display: block;
+    font-weight: var(--peso-semibold);
+  }
+
+  .footer-mobile__social {
+    margin-top: 24px;
+  }
+
+  .footer-mobile__copy {
+    margin-top: 24px;
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+}
