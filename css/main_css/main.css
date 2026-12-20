@@ -4742,3 +4742,46 @@ button.bottone,
     padding: 32px var(--griglia-margine) 40px;
   }
 }
+
+/* --------------------------------------------------------------------------
+   35. IL MUSEO su telefono e tablet: stesso cartello del desktop
+       (resta fermo, si ingrandisce con lo scroll e lascia il posto alla linea del tempo)
+   -------------------------------------------------------------------------- */
+@media (max-width: 991.98px) and (prefers-reduced-motion: no-preference) {
+  .cartello-scroll { height: 240vh; height: 240svh; }
+
+  .cartello-scroll__fermo {
+    position: sticky;
+    top: var(--header-altezza);
+    height: calc(100vh - var(--header-altezza));
+    height: calc(100svh - var(--header-altezza));
+    padding: 0 20px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  .cartello-scroll__fermo::after { display: block; }
+
+  .cartello-scroll .cartello__titolo {
+    font-size: clamp(56px, 17vw, 120px);
+    line-height: 0.98;
+    transform-origin: 30% 50%;
+    transform: scale(calc(1 + var(--z) * var(--z) * 16));
+  }
+
+  .cartello-scroll__dopo {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 120px;
+    margin-top: 0;
+    color: #0b0b0b;
+    opacity: clamp(0, calc((var(--p) - 0.78) / 0.14), 1);
+    transform: translateY(calc((1 - clamp(0, calc((var(--p) - 0.78) / 0.14), 1)) * 40px));
+  }
+
+  .cartello-scroll__dopo .display-2 { font-size: 34px; line-height: 40px; }
+
+  .storia-tempo.sezione { padding-top: 24px; }
+}

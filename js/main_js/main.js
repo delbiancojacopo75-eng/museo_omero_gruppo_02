@@ -632,7 +632,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var inAttesa = false;
     function aggiorna() {
       inAttesa = false;
-      if (avvicina && largo.matches) avvicina.style.setProperty('--p', avanzamento(avvicina, 0, 1).toFixed(3));
+      if (avvicina) avvicina.style.setProperty('--p', avanzamento(avvicina, 0, 1).toFixed(3));
       if (avvicina) avvicina.classList.toggle('in-vista', avvicina.getBoundingClientRect().top < window.innerHeight * 0.75);
       if (linea) {
         // la punta della linea sta sempre a metà schermo: non si perde mai
