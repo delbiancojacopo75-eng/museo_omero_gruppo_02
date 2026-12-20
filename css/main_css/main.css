@@ -4538,3 +4538,18 @@ button.bottone,
 .footer__social-testo {
   display: none;
 }
+
+/* Scheda opera: foto intera su fondo bianco */
+.scheda__foto {
+  position: sticky;
+  top: calc(var(--header-altezza) + 24px);
+  background-color: #ffffff;
+}
+
+.scheda__foto img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(100vh - var(--header-altezza) - 48px);
+  object-fit: contain;
+}
