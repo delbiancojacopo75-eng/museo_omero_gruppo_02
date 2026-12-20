@@ -33,7 +33,7 @@
    Funnel Display → titoli · Inter → testi
    Atkinson Hyperlegible Next → modalità "Alta leggibilità"
    -------------------------------------------------------------------------- */
-@import url("https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500;600&family=Permanent+Marker&family=Inter:wght@400;500;600&family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500;600&family=Inter:wght@400;500;600&family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap");
 
 
 /* --------------------------------------------------------------------------
@@ -3657,29 +3657,6 @@ button.nav__icona {
   opacity: clamp(0, calc((var(--p) - 0.88) / 0.12), 1);
 }
 
-/* "non" scritto a mano col pennarello, come una correzione sul cartello */
-.cartello__non {
-  margin: -0.02em 0 0.06em 1.3em;
-  padding: 0;
-  border-radius: 0;
-  background: none;
-  color: #0b0b0b;
-  font-family: "Permanent Marker", "Comic Sans MS", cursive;
-  font-weight: 400;
-  font-size: 0.78em;
-  line-height: 1;
-  transform: rotate(-8deg);
-}
-
-.cartello-scroll.in-vista .cartello__non {
-  animation: scrivi 900ms cubic-bezier(0.6, 0, 0.3, 1) 650ms both;
-}
-
-@keyframes scrivi {
-  0%   { opacity: 1; clip-path: inset(0 100% 0 0); }
-  100% { opacity: 1; clip-path: inset(0 -10% 0 0); }
-}
-
 /* il rosso sfuma prima, e al suo posto compare subito il titolo della storia */
 .cartello-scroll__fermo::after {
   opacity: clamp(0, calc((var(--p) - 0.6) / 0.25), 1);
@@ -3861,4 +3838,61 @@ button.nav__icona {
 
 @media (prefers-reduced-motion: reduce) {
   .lettore__barra { clip-path: none; transition: none; }
+}
+
+/* --------------------------------------------------------------------------
+   20. IL MUSEO — rifiniture
+   -------------------------------------------------------------------------- */
+/* "non" timbrato nel riquadro nero, centrato */
+.cartello-scroll .cartello__non {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0.06em 0 0.1em 0.9em;
+  padding: 0.04em 0.36em 0.1em;
+  line-height: 1;
+}
+
+/* numeri: partono tenui e si accendono di bianco, uno dopo l'altro */
+.numeri-museo .numero-grande {
+  color: #ffffff;
+  opacity: 0.22;
+  transition: opacity 650ms var(--easing);
+}
+
+.numeri-museo .numero-grande.contato,
+.numeri-museo .contati .numero-grande {
+  color: #ffffff;
+  opacity: 1;
+}
+
+/* foto della visione: davvero a tutta pagina */
+.foto-piena {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.foto-piena img {
+  width: 100vw;
+  max-width: 100%;
+  height: calc(100vh - var(--header-altezza));
+}
+
+/* linea del tempo: la punta rossa segue il centro dello schermo, con un pallino */
+.linea-tempo .linea-tempo__punta {
+  position: absolute;
+  left: 20px;
+  top: calc(var(--p) * 100%);
+  z-index: 2;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: #d6001c;
+  box-shadow: 0 0 0 6px rgba(214, 0, 28, 0.18);
+  transform: translate(-50%, -50%);
+}
+
+@media (max-width: 991.98px) {
+  .linea-tempo .linea-tempo__punta { left: 12px; }
 }

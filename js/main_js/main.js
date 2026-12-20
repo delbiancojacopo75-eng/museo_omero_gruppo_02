@@ -593,7 +593,15 @@ document.addEventListener('DOMContentLoaded', function () {
       inAttesa = false;
       if (avvicina && largo.matches) avvicina.style.setProperty('--p', avanzamento(avvicina, 0, 1).toFixed(3));
       if (avvicina) avvicina.classList.toggle('in-vista', avvicina.getBoundingClientRect().top < window.innerHeight * 0.75);
-      if (linea) linea.style.setProperty('--p', avanzamento(linea, 0.6, 0).toFixed(3));
+      if (linea) {
+        // la punta della linea sta sempre a metà schermo: non si perde mai
+        var rl = linea.getBoundingClientRect();
+        var pl = (window.innerHeight * 0.55 - rl.top) / rl.height;
+        linea.style.setProperty('--p', Math.max(0, Math.min(1, pl)).toFixed(4));
+        linea.querySelectorAll('[data-tappa]').forEach(function (t) {
+          t.classList.toggle('raggiunta', t.getBoundingClientRect().top + 50 < window.innerHeight * 0.55);
+        });
+      }
       if (citazione) {
         // da quando la citazione entra dal basso (90%) a quando arriva a metà schermo (45%)
         var r = citazione.getBoundingClientRect(), h = window.innerHeight;
@@ -616,7 +624,6 @@ document.addEventListener('DOMContentLoaded', function () {
         if (v.isIntersecting) t.classList.add('in-vista');
         else if (v.boundingClientRect.top > 0) t.classList.remove('in-vista');  // riparte tornando su
         // la tappa è "raggiunta" quando la sua cima supera il 60% dello schermo
-        t.classList.toggle('raggiunta', v.boundingClientRect.top < window.innerHeight * 0.6);
       });
     }, { threshold: [0, 0.2, 0.5, 0.8, 1], rootMargin: '0px 0px -15% 0px' });
     linea.querySelectorAll('[data-tappa]').forEach(function (t) { osservaTappe.observe(t); });
