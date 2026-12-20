@@ -3268,3 +3268,384 @@ a.nav__voce:focus-visible {
   white-space: nowrap;
   overflow: hidden;
 }
+
+/* --------------------------------------------------------------------------
+   16. HEADER: RICERCA NEL SITO E PANNELLO ACCESSIBILITÀ DEL SITO
+   -------------------------------------------------------------------------- */
+button.nav__icona {
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.nav__icona[aria-expanded="true"] {
+  background-color: #ffffff;
+  color: #0b0b0b;
+}
+
+.header .col {
+  position: relative;
+}
+
+/* mentre si cerca le voci del menu si fanno da parte */
+.nav__voci,
+.nav__separatore {
+  transition: opacity 300ms var(--easing), transform 400ms var(--easing-entrata);
+}
+
+.header--ricerca .nav__voci,
+.header--ricerca .nav__separatore {
+  opacity: 0;
+  transform: translateX(-24px);
+  pointer-events: none;
+}
+
+.ricerca {
+  position: absolute;
+  top: 50%;
+  right: calc(var(--bs-gutter-x, 20px) * 0.5 + 150px);
+  width: min(640px, calc(100% - 170px));
+  transform: translateY(-50%);
+  z-index: 3;
+}
+
+.ricerca__modulo {
+  display: flex;
+  align-items: center;
+  height: 52px;
+  padding: 0 8px 0 18px;
+  border-radius: 999px;
+  background-color: #ffffff;
+  color: #0b0b0b;
+  clip-path: inset(0 0 0 100% round 999px);
+  transition: clip-path 450ms var(--easing-entrata);
+}
+
+.ricerca.aperta .ricerca__modulo {
+  clip-path: inset(0 0 0 0 round 999px);
+}
+
+.ricerca__lente {
+  display: inline-flex;
+  margin-right: 10px;
+  color: #d6001c;
+}
+
+.ricerca__lente svg {
+  width: 20px;
+  height: 20px;
+}
+
+.ricerca__campo {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: none;
+  color: #0b0b0b;
+  font-size: 17px;
+  outline: none;
+}
+
+.ricerca__campo::placeholder {
+  color: #5e5e5e;
+}
+
+.ricerca__chiudi {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background-color: #f4f1ec;
+  color: #0b0b0b;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ricerca__chiudi:hover {
+  background-color: #d6001c;
+  color: #ffffff;
+}
+
+.ricerca__modulo:focus-within {
+  box-shadow: 0 0 0 3px #f07a6e;
+}
+
+.ricerca__pannello {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  right: 0;
+  padding: 8px;
+  border-radius: 20px;
+  background-color: #ffffff;
+  color: #0b0b0b;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.22);
+  animation: comparsa 300ms var(--easing-entrata) both;
+}
+
+.ricerca__voce {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 16px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  color: #0b0b0b;
+  text-decoration: none;
+}
+
+.ricerca__voce:hover,
+[aria-selected="true"] > .ricerca__voce {
+  background-color: #f4f1ec;
+}
+
+.ricerca__titolo {
+  font-weight: var(--peso-semibold);
+}
+
+.ricerca__titolo mark {
+  background: none;
+  color: #d6001c;
+}
+
+.ricerca__sezione {
+  color: #d6001c;
+  font-size: 12px;
+  font-weight: var(--peso-medium);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  align-self: center;
+}
+
+.ricerca__desc {
+  grid-column: 1 / -1;
+  overflow: hidden;
+  color: #5e5e5e;
+  font-size: 14px;
+  line-height: 20px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.ricerca__vuoto {
+  padding: 12px 14px;
+  color: #5e5e5e;
+  font-size: 14px;
+}
+
+/* Pannello accessibilità del sito: tendina sotto l'icona */
+.pannello-a11y {
+  position: absolute;
+  top: calc(100% + 18px);
+  right: calc(var(--bs-gutter-x, 20px) * 0.5);
+  z-index: 4;
+  width: 440px;
+  max-width: calc(100vw - 40px);
+  padding: 32px;
+  border-radius: 20px;
+  background-color: #ffffff;
+  color: #0b0b0b;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  transform: translateY(-12px);
+  transition: opacity 250ms var(--easing), transform 350ms var(--easing-entrata);
+}
+
+.pannello-a11y.aperto {
+  opacity: 1;
+  transform: none;
+}
+
+.pannello-a11y__testa {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.pannello-a11y__chiudi {
+  padding: 8px 14px;
+  border: 1px solid #0b0b0b;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #0b0b0b;
+  font-weight: var(--peso-semibold);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.pannello-a11y__intro {
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 22px;
+}
+
+.pannello-a11y__gruppo {
+  margin-top: 22px;
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: var(--peso-medium);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.pannello-a11y__scelte {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.pannello-a11y__scelte button {
+  min-height: 48px;
+  border: 1px solid #0b0b0b;
+  border-radius: 12px;
+  background-color: #ffffff;
+  color: #0b0b0b;
+  font-weight: var(--peso-semibold);
+  font-size: 15px;
+  cursor: pointer;
+  transition: background-color var(--durata) var(--easing), color var(--durata) var(--easing);
+}
+
+.pannello-a11y__scelte button:hover {
+  border-color: #d6001c;
+  color: #d6001c;
+}
+
+.pannello-a11y__scelte button[aria-pressed="true"] {
+  border-color: #0b0b0b;
+  background-color: #0b0b0b;
+  color: #ffffff;
+}
+
+.pannello-a11y__nota {
+  margin-top: 22px;
+  color: #5e5e5e;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.pannello-a11y__nota a {
+  color: #d6001c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ricerca__modulo { clip-path: none; transition: none; }
+  .pannello-a11y { transition: none; }
+}
+.ricerca__campo::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+.pannello-a11y__chiudi { flex: none; white-space: nowrap; }
+
+/* --------------------------------------------------------------------------
+   17. IL MUSEO: citazione parola per parola e cartello che si ingrandisce
+   -------------------------------------------------------------------------- */
+.citazione {
+  position: relative;
+  border-left: 0;
+}
+
+.citazione::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 4px;
+  background-color: #d6001c;
+  transform-origin: top;
+}
+
+.parola {
+  display: inline-block;
+}
+
+.rivela .citazione::before {
+  transform: scaleY(0);
+  transition: transform 700ms var(--easing-entrata) 200ms;
+}
+
+.rivela .citazione .parola,
+.rivela .citazione footer {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 600ms var(--easing), transform 600ms var(--easing-entrata);
+  transition-delay: calc(800ms + var(--i, 9) * 160ms);
+}
+
+.rivela.visibile .citazione::before {
+  transform: scaleY(1);
+}
+
+.rivela.visibile .citazione .parola,
+.rivela.visibile .citazione footer {
+  opacity: 1;
+  transform: none;
+}
+
+/* Cartello che appare e si ingrandisce con lo scroll fino alla linea del tempo */
+.cartello-scroll {
+  --p: 0;
+  position: relative;
+  height: 280vh;
+  background-color: #d6001c;
+}
+
+.cartello-scroll__fermo {
+  position: sticky;
+  top: var(--header-altezza);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(100vh - var(--header-altezza));
+  overflow: hidden;
+  background-color: #d6001c;
+  color: #ffffff;
+}
+
+/* alla fine il rosso sfuma nel beige della linea del tempo */
+.cartello-scroll__fermo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background-color: #f4f1ec;
+  opacity: clamp(0, calc((var(--p) - 0.62) / 0.3), 1);
+  pointer-events: none;
+}
+
+.cartello-scroll .cartello__titolo {
+  margin: 0;
+  transform: scale(calc(1 + var(--p) * var(--p) * 10));
+  transform-origin: 38% 52%;
+}
+
+.cartello-scroll .cartello__riga,
+.cartello-scroll .cartello__non {
+  animation: none;
+  opacity: 0;
+}
+
+.cartello-scroll.in-vista .cartello__riga {
+  animation: entra-sinistra 900ms var(--easing-entrata) both;
+}
+
+.cartello-scroll.in-vista .cartello__riga:last-child {
+  animation-delay: 180ms;
+}
+
+.cartello-scroll.in-vista .cartello__non {
+  animation: timbro 650ms cubic-bezier(0.2, 1.6, 0.4, 1) 700ms both;
+}
+
+@media (max-width: 991.98px), (prefers-reduced-motion: reduce) {
+  .cartello-scroll { height: auto; }
+  .cartello-scroll__fermo { position: static; height: auto; padding: 96px 20px; }
+  .cartello-scroll__fermo::after { display: none; }
+  .cartello-scroll .cartello__titolo { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cartello-scroll .cartello__riga, .cartello-scroll .cartello__non { opacity: 1; animation: none; }
+  .rivela .citazione .parola, .rivela .citazione footer, .rivela .citazione::before { opacity: 1; transform: none; transition: none; }
+}

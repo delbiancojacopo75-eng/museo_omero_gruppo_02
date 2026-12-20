@@ -8,6 +8,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/bootstrap-grid.css">
   <link rel="stylesheet" href="css/main_css/main.css">
+  <script src="js/main_js/ricerca.js" defer></script>
   <script src="js/main_js/main.js" defer></script>
 </head>
 <body>
@@ -51,7 +52,7 @@
             </ul>
             <span class="nav__separatore" aria-hidden="true"></span>
             <div class="nav__icone">
-              <a class="nav__icona" href="accessibilita.html">
+              <button class="nav__icona" type="button" aria-expanded="false" aria-controls="pannello-accessibilita" data-apri-accessibilita>
                 <svg class="icona" aria-hidden="true" focusable="false" viewBox="0 0 21.1454 20" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g id="Icona accessibilit&#195;&#160;">
 <path id="Vector" d="M11.9824 3.17181C11.9824 3.95036 11.3512 4.5815 10.5727 4.5815C9.79414 4.5815 9.163 3.95036 9.163 3.17181C9.163 2.39325 9.79414 1.76211 10.5727 1.76211C11.3512 1.76211 11.9824 2.39325 11.9824 3.17181Z" fill="currentColor" stroke-width="1.54185" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
@@ -60,9 +61,9 @@
 <path id="Vector_4" d="M7.92952 18.2381L10.5727 12.5112L13.2159 18.2381" stroke-width="1.54185" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
 </g>
 </svg>
-                <span class="nav__etichetta">Accessibilità</span>
-              </a>
-              <a class="nav__icona" href="opere.html#cerca">
+                <span class="nav__etichetta">Accessibilità del sito</span>
+              </button>
+              <button class="nav__icona" type="button" aria-expanded="false" aria-controls="ricerca" data-apri-ricerca>
                 <svg class="icona" aria-hidden="true" focusable="false" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g id="Icona cerca">
 <path id="Vector" d="M16.5 9.5C16.5 13.366 13.366 16.5 9.5 16.5C5.63401 16.5 2.5 13.366 2.5 9.5C2.5 5.63401 5.63401 2.5 9.5 2.5C13.366 2.5 16.5 5.63401 16.5 9.5Z" stroke-width="1.6" stroke="currentColor"/>
@@ -70,7 +71,7 @@
 </g>
 </svg>
                 <span class="nav__etichetta">Cerca</span>
-              </a>
+              </button>
               <a class="nav__icona" href="negozio.html">
                 <svg class="icona" aria-hidden="true" focusable="false" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g id="Icona negozio">
@@ -82,6 +83,53 @@
               </a>
             </div>
           </nav>
+          <div class="ricerca" id="ricerca" hidden>
+            <form class="ricerca__modulo" role="search" action="opere.html" data-ricerca>
+              <label class="solo-sr" for="ricerca-testo">Cerca nel sito</label>
+              <span class="ricerca__lente" aria-hidden="true"><svg class="icona" aria-hidden="true" focusable="false" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Icona cerca">
+<path id="Vector" d="M16.5 9.5C16.5 13.366 13.366 16.5 9.5 16.5C5.63401 16.5 2.5 13.366 2.5 9.5C2.5 5.63401 5.63401 2.5 9.5 2.5C13.366 2.5 16.5 5.63401 16.5 9.5Z" stroke-width="1.6" stroke="currentColor"/>
+<path id="Vector_2" d="M14.5 14.5L20 20" stroke-width="1.6" stroke-linecap="round" stroke="currentColor"/>
+</g>
+</svg></span>
+              <input class="ricerca__campo" id="ricerca-testo" name="q" type="search" autocomplete="off"
+                     placeholder="Cerca qui: un'opera, una pagina, un servizio…"
+                     role="combobox" aria-expanded="false" aria-controls="ricerca-suggerimenti" aria-autocomplete="list">
+              <button class="ricerca__chiudi" type="button" data-chiudi-ricerca aria-label="Chiudi la ricerca"><span aria-hidden="true">×</span></button>
+            </form>
+            <div class="ricerca__pannello" hidden>
+              <ul class="lista-pulita ricerca__elenco" id="ricerca-suggerimenti" role="listbox" aria-label="Suggerimenti"></ul>
+              <p class="ricerca__vuoto" hidden>Nessun risultato. Prova con un'altra parola, per esempio "orari", "scuole" o "Eclisse".</p>
+            </div>
+          </div>
+          <div class="pannello-a11y" id="pannello-accessibilita" role="dialog" aria-labelledby="titolo-a11y" hidden>
+            <div class="pannello-a11y__testa">
+              <h2 class="h3" id="titolo-a11y">Accessibilità del sito</h2>
+              <button class="pannello-a11y__chiudi" type="button" data-chiudi-accessibilita>Chiudi <span aria-hidden="true">×</span></button>
+            </div>
+            <p class="pannello-a11y__intro">Scegli come vuoi vedere il sito. Le impostazioni valgono per tutte le pagine.</p>
+            <p class="pannello-a11y__gruppo">Contrasto</p>
+            <div class="pannello-a11y__scelte">
+              <button type="button" data-modalita="contrasto" data-valore="">Standard</button>
+              <button type="button" data-modalita="contrasto" data-valore="alto">Alto contrasto</button>
+            </div>
+            <p class="pannello-a11y__gruppo">Dimensione del testo</p>
+            <div class="pannello-a11y__scelte">
+              <button type="button" data-modalita="testo" data-valore="">A&nbsp; Standard</button>
+              <button type="button" data-modalita="testo" data-valore="grande">A+&nbsp; Grande</button>
+            </div>
+            <p class="pannello-a11y__gruppo">Carattere</p>
+            <div class="pannello-a11y__scelte">
+              <button type="button" data-modalita="carattere" data-valore="">Standard</button>
+              <button type="button" data-modalita="carattere" data-valore="leggibile">Alta leggibilità</button>
+            </div>
+            <p class="pannello-a11y__gruppo">Lingua</p>
+            <div class="pannello-a11y__scelte">
+              <button type="button" aria-pressed="true">Italiano</button>
+              <button type="button" data-lingua="en">English</button>
+            </div>
+            <p class="pannello-a11y__nota">Il sito funziona anche con il lettore di schermo, la tastiera e lo zoom del browser. Cerchi come visitare il museo senza barriere? <a href="accessibilita.html">Accessibilità del museo →</a></p>
+          </div>
         </div>
       </div>
     </div>
@@ -252,15 +300,19 @@
       </div>
     </section>
 
-    <section class="cartello" aria-labelledby="titolo-museo">
-      <div class="container">
-        <p class="pretitolo pretitolo--bianco">Il museo · Storia e visione</p>
-        <h1 class="cartello__titolo" id="titolo-museo">
-          <span class="cartello__riga">Vietato</span>
-          <span class="cartello__non">non</span>
-          <span class="cartello__riga">toccare.</span>
-        </h1>
-        <p class="cartello__lead">Tutti i musei del mondo ti chiedono di tenere le mani in tasca. Noi, dal 1993, ti chiediamo il contrario.</p>
+    <section class="sfondo-rosso hero-rossa">
+      <div class="container-fluid p-0">
+        <div class="row g-0">
+          <div class="col-12 col-lg-6">
+            <div class="hero-rossa__testo">
+              <h1 class="display">Il museo</h1>
+              <p class="sottotitolo">Nel 1985 due viaggiatori ciechi, Aldo Grassini e Daniela Bottegoni, decidono che l'arte si deve poter toccare. Nel 1993 ad Ancona nasce il Museo Omero: questa è la sua storia, e quella che verrà.</p>
+            </div>
+          </div>
+          <div class="col-12 col-lg-6">
+            <img class="hero-rossa__foto" src="img/storia_foto.webp" alt="Aldo Grassini e Daniela Bottegoni, fondatori del museo, esplorano con le mani una scultura nella sala" width="1024" height="683" fetchpriority="high">
+          </div>
+        </div>
       </div>
     </section>
 
@@ -272,7 +324,7 @@
           </div>
           <div class="col-12 col-lg-4 offset-lg-1">
             <blockquote class="citazione">
-              <p>«Le opere possono essere accarezzate, più che toccate.»</p>
+              <p aria-label="«Le opere possono essere accarezzate, più che toccate.»"><span class="parola" style="--i:0" aria-hidden="true">«Le</span> <span class="parola" style="--i:1" aria-hidden="true">opere</span> <span class="parola" style="--i:2" aria-hidden="true">possono</span> <span class="parola" style="--i:3" aria-hidden="true">essere</span> <span class="parola" style="--i:4" aria-hidden="true">accarezzate,</span> <span class="parola" style="--i:5" aria-hidden="true">più</span> <span class="parola" style="--i:6" aria-hidden="true">che</span> <span class="parola" style="--i:7" aria-hidden="true">toccate.»</span></p>
               <footer>Aldo Grassini, fondatore e presidente</footer>
             </blockquote>
           </div>
@@ -280,10 +332,13 @@
       </div>
     </section>
 
-    <section class="avvicina" data-avvicina aria-label="Foto: una visitatrice tocca il volto di una scultura">
-      <div class="avvicina__fermo">
-        <img class="avvicina__foto" src="img/esplora_hero.webp" alt="Una visitatrice appoggia le mani sul volto della copia in gesso del David" width="1024" height="502" loading="lazy">
-        <p class="avvicina__didascalia">Guardare con le mani, alla Mole Vanvitelliana.</p>
+    <section class="cartello-scroll" data-avvicina aria-labelledby="titolo-cartello">
+      <div class="cartello-scroll__fermo">
+        <h2 class="cartello__titolo" id="titolo-cartello">
+          <span class="cartello__riga">Vietato</span>
+          <span class="cartello__non">non</span>
+          <span class="cartello__riga">toccare.</span>
+        </h2>
       </div>
     </section>
 
@@ -303,7 +358,7 @@
               <span class="tappa__punto" aria-hidden="true"></span>
               <p class="tappa__anno">1985</p>
               <h3 class="tappa__titolo">Un viaggio in Germania</h3>
-              <img class="tappa__foto" src="img/accessibilita.webp" alt="Una mano che legge al tatto una fila di caratteri in rilievo" width="1024" height="683" loading="lazy">
+              <div class="tappa__foto dissolvenza" data-dissolvenza><img class="attiva" src="img/accessibilita.webp" alt="Una mano che legge al tatto una fila di caratteri in rilievo" width="1024" height="683" loading="lazy"><img src="img/visite_guidate_mani.webp" alt="Tre persone in controluce sollevano e toccano una scultura" width="775" height="684" loading="lazy"><img src="img/organizza_hero.webp" alt="Una visitatrice bendata esplora con le mani una scultura" width="1024" height="683" loading="lazy"><p class="dissolvenza__credito" aria-live="off"></p></div>
               <p class="tappa__testo">Aldo Grassini e Daniela Bottegoni sono marito e moglie, entrambi ciechi, viaggiatori ed esperantisti. Nel 1985 girano i musei della Germania e in ognuno trovano lo stesso cartello: vietato toccare. Tornano ad Ancona con un'idea che Grassini, ancora oggi, chiama folle: un museo dove l'arte si conosce con le mani.</p>
               <p class="tappa__dato"><strong>2</strong> <span>viaggiatori ciechi e un cartello di troppo</span></p>
             </li>
@@ -311,7 +366,7 @@
               <span class="tappa__punto" aria-hidden="true"></span>
               <p class="tappa__anno">1993</p>
               <h3 class="tappa__titolo">Tre aule e diciannove gessi</h3>
-              <img class="tappa__foto" src="img/visita_tattile.webp" alt="Copie in gesso di sculture classiche nella sala del museo" width="1200" height="802" loading="lazy">
+              <div class="tappa__foto dissolvenza" data-dissolvenza><img class="attiva" src="img/visita_tattile.webp" alt="Copie in gesso di sculture classiche nella sala del museo" width="1200" height="802" loading="lazy"><img src="img/opere_evidenza.webp" alt="La Venere, il Discobolo e la Lupa in gesso" width="1200" height="802" loading="lazy"><img src="img/famiglie.webp" alt="Un bambino in braccio tocca la barba del Mosè in gesso" width="1200" height="802" loading="lazy"><p class="dissolvenza__credito" aria-live="off"></p></div>
               <p class="tappa__testo">La prima a crederci è Rosa Brunori Ciriaco, della Regione Marche. Il 29 maggio 1993 il Comune di Ancona, con la Regione e su ispirazione dell'Unione Italiana Ciechi, apre il Museo Omero. Si parte in tre aule della scuola elementare Carlo Antognini: 19 copie in gesso di sculture classiche e un modello architettonico.</p>
               <p class="tappa__dato"><strong>19</strong> <span>copie in gesso per cominciare</span></p>
             </li>
@@ -319,7 +374,7 @@
               <span class="tappa__punto" aria-hidden="true"></span>
               <p class="tappa__anno">1997</p>
               <h3 class="tappa__titolo">Le aule non bastano più</h3>
-              <img class="tappa__foto" src="img/scuole.webp" alt="Un gruppo di ragazzi bendati in una sala del museo" width="1200" height="802" loading="lazy">
+              <div class="tappa__foto dissolvenza" data-dissolvenza><img class="attiva" src="img/scuole.webp" alt="Un gruppo di ragazzi bendati in una sala del museo" width="1200" height="802" loading="lazy"><img src="img/lab_libri.webp" alt="Materiali di un libro tattile per bambini" width="1200" height="802" loading="lazy"><img src="img/educazione_hero.webp" alt="Un laboratorio con bambini al museo" width="1200" height="802" loading="lazy"><img src="img/menu_educazione.webp" alt="Bambini che toccano una scultura durante un laboratorio" width="1200" height="587" loading="lazy"><p class="dissolvenza__credito" aria-live="off"></p></div>
               <p class="tappa__testo">Le opere crescono e arrivano visitatori che ci vedono benissimo. Il museo trasloca in un'ala della scuola media Donatello, in via Tiziano: più spazio, più gessi, più classi in visita.</p>
               <p class="tappa__dato"><strong>2ª</strong> <span>sede, sempre dentro una scuola</span></p>
             </li>
@@ -327,7 +382,7 @@
               <span class="tappa__punto" aria-hidden="true"></span>
               <p class="tappa__anno">1999</p>
               <h3 class="tappa__titolo">Una legge tutta per lui</h3>
-              <img class="tappa__foto" src="img/sostienici.webp" alt="Il volto della copia in gesso del David di Michelangelo" width="1024" height="684" loading="lazy">
+              <div class="tappa__foto dissolvenza" data-dissolvenza><img class="attiva" src="img/sostienici.webp" alt="Il volto della copia in gesso del David di Michelangelo" width="1024" height="684" loading="lazy"><img src="img/tiflodidattica.webp" alt="Un disegno a rilievo di un dipinto, preparato per essere letto con le dita" width="1024" height="588" loading="lazy"><img src="img/esplora_hero.webp" alt="Una visitatrice tocca il volto del David in gesso" width="1024" height="502" loading="lazy"><p class="dissolvenza__credito" aria-live="off"></p></div>
               <p class="tappa__testo">Il 25 novembre il Parlamento approva la legge 452 e l'Omero diventa museo statale, un caso unico in Italia. Il compito è far crescere la cultura delle persone con disabilità visiva, con le porte aperte a chiunque.</p>
               <p class="tappa__dato"><strong>452</strong> <span>il numero della legge che lo rende statale</span></p>
             </li>
@@ -335,7 +390,7 @@
               <span class="tappa__punto" aria-hidden="true"></span>
               <p class="tappa__anno">2012</p>
               <h3 class="tappa__titolo">Una casa sul mare</h3>
-              <img class="tappa__foto" src="img/mole_tramonto.webp" alt="La Mole Vanvitelliana, il pentagono sul porto di Ancona" width="1200" height="668" loading="lazy">
+              <div class="tappa__foto dissolvenza" data-dissolvenza><img class="attiva" src="img/mole_tramonto.webp" alt="La Mole Vanvitelliana al tramonto" width="1200" height="668" loading="lazy" data-credito="Foto: Vittoriacecamore, CC BY-SA 3.0, Wikimedia Commons"><img src="img/mole_giorno.webp" alt="La Mole Vanvitelliana vista dall’alto di giorno" width="1200" height="668" loading="lazy"><img src="img/mole_sera.webp" alt="Il cortile della Mole illuminato di sera" width="960" height="534" loading="lazy" data-credito="Foto: Claudio.stanco, CC BY-SA 3.0, Wikimedia Commons"><img src="img/mole_notte.webp" alt="La Mole e il porto di Ancona di notte" width="960" height="534" loading="lazy" data-credito="Foto: Vittoriacecamore, CC BY-SA 4.0, Wikimedia Commons"><p class="dissolvenza__credito" aria-live="off"></p></div>
               <p class="tappa__testo">Roberto Farroni, direttore dal 2002 al 2011, prepara il trasloco più grande: nell'estate 2012 il museo entra nella Mole Vanvitelliana, il pentagono che Luigi Vanvitelli costruì sul porto nel Settecento. Dal 2017 tutta la collezione occupa il secondo e il terzo piano.</p>
               <p class="tappa__dato"><strong>3.000</strong> <span>metri quadrati dentro la Mole</span></p>
             </li>
@@ -343,7 +398,7 @@
               <span class="tappa__punto" aria-hidden="true"></span>
               <p class="tappa__anno">2021</p>
               <h3 class="tappa__titolo">Anche il design si tocca</h3>
-              <img class="tappa__foto" src="img/toccare_design.webp" alt="Visitatori nella sala della Collezione Design" width="1200" height="482" loading="lazy">
+              <div class="tappa__foto dissolvenza" data-dissolvenza><img class="attiva" src="img/toccare_design.webp" alt="Visitatori nella sala della Collezione Design" width="1200" height="482" loading="lazy"><img src="img/opera_eclisse_grande.webp" alt="La lampada Eclisse di Vico Magistretti" width="1053" height="1181" loading="lazy"><img src="img/opera_bocca.webp" alt="Il divano Bocca di Studio 65" width="650" height="780" loading="lazy"><img src="img/opera_tizio.webp" alt="La lampada Tizio di Richard Sapper" width="650" height="781" loading="lazy"><p class="dissolvenza__credito" aria-live="off"></p></div>
               <p class="tappa__testo">Il 18 dicembre apre la Collezione Design: 32 oggetti del design italiano da prendere in mano, aprire, accendere, ascoltare. Le ha donate l'associazione degli amici del museo. Nel 2022 e nel 2023 la collezione entra nell'ADI Design Index.</p>
               <p class="tappa__dato"><strong>32</strong> <span>icone del design italiano</span></p>
             </li>

@@ -94,18 +94,29 @@ document.addEventListener('DOMContentLoaded', function () {
     if (v) radice.setAttribute('data-' + nome, v);
   });
 
+  // data-valore="" = Standard (spegne la modalità). Tutti i controlli dello stesso tipo restano allineati.
+  function aggiornaControlli() {
+    document.querySelectorAll('[data-modalita]').forEach(function (c) {
+      var nome = c.getAttribute('data-modalita');
+      var val = c.getAttribute('data-valore');
+      var attuale = radice.getAttribute('data-' + nome) || '';
+      c.setAttribute('aria-pressed', attuale === val ? 'true' : 'false');
+    });
+  }
   document.querySelectorAll('[data-modalita]').forEach(function (controllo) {
-    var nome = controllo.getAttribute('data-modalita');
-    var valore = controllo.getAttribute('data-valore');
-    controllo.setAttribute('aria-pressed', radice.getAttribute('data-' + nome) === valore ? 'true' : 'false');
     controllo.addEventListener('click', function () {
-      var attivo = radice.getAttribute('data-' + nome) === valore;
-      if (attivo) radice.removeAttribute('data-' + nome);
-      else radice.setAttribute('data-' + nome, valore);
-      scrivi(nome, attivo ? null : valore);
-      controllo.setAttribute('aria-pressed', attivo ? 'false' : 'true');
+      var nome = controllo.getAttribute('data-modalita');
+      var valore = controllo.getAttribute('data-valore');
+      var attivo = (radice.getAttribute('data-' + nome) || '') === valore;
+      // un bottone "singolo" (con valore) già attivo si spegne; "Standard" spegne sempre
+      var nuovo = (attivo || !valore) ? '' : valore;
+      if (nuovo) radice.setAttribute('data-' + nome, nuovo); else radice.removeAttribute('data-' + nome);
+      scrivi(nome, nuovo || null);
+      aggiornaControlli();
     });
   });
+  aggiornaControlli();
+
   /* ---------- 4. COMPARSA DELLE SEZIONI ALLO SCROLL ----------
      All'apertura si animano solo le sezioni sotto lo schermo: quelle già
      visibili restano ferme. Quando una sezione esce dallo schermo si
@@ -122,7 +133,7 @@ document.addEventListener('DOMContentLoaded', function () {
     sezione.classList.add('rivela');
     var n = 0;
     sezione.querySelectorAll(TESTI).forEach(function (el) {
-      if (el.closest('.entra') || el.closest('.scorrimento') || el.closest('.mega') || el.closest('[data-voce]') || el.closest('dialog') || el.closest('.modulo') || el.closest('.serpentina') || el.closest('.tappa') || el.closest('.cartello') || el.closest('[data-avvicina]')) return;
+      if (el.closest('.entra') || el.closest('.scorrimento') || el.closest('.mega') || el.closest('[data-voce]') || el.closest('dialog') || el.closest('.modulo') || el.closest('.serpentina') || el.closest('.tappa') || el.closest('.cartello') || el.closest('[data-avvicina]') || el.closest('.citazione')) return;
       el.classList.add('entra');
       if (el.closest('.text-center')) el.classList.add('entra--centro');
       el.style.setProperty('--ritardo', Math.min(n * 90, 720) + 'ms');
@@ -491,11 +502,13 @@ document.addEventListener('DOMContentLoaded', function () {
     return Math.max(0, Math.min(1, p));
   }
 
+  if (avvicina && menoMovimento) avvicina.classList.add('in-vista');
   if ((avvicina || linea) && !menoMovimento) {
     var inAttesa = false;
     function aggiorna() {
       inAttesa = false;
       if (avvicina && largo.matches) avvicina.style.setProperty('--p', avanzamento(avvicina, 0, 1).toFixed(3));
+      if (avvicina) avvicina.classList.toggle('in-vista', avvicina.getBoundingClientRect().top < window.innerHeight * 0.75);
       if (linea) linea.style.setProperty('--p', avanzamento(linea, 0.6, 0).toFixed(3));
     }
     window.addEventListener('scroll', function () {
@@ -537,5 +550,144 @@ document.addEventListener('DOMContentLoaded', function () {
       requestAnimationFrame(passo);
     }, { threshold: 0.6 }).observe(el);
   });
+
+
+  /* ---------- 10. HEADER: RICERCA NEL SITO E PANNELLO ACCESSIBILITÀ ---------- */
+  var apriRicerca = document.querySelector('[data-apri-ricerca]');
+  var ricerca = document.getElementById('ricerca');
+  var apriA11y = document.querySelector('[data-apri-accessibilita]');
+  var pannelloA11y = document.getElementById('pannello-accessibilita');
+  var headerEl = document.querySelector('.header');
+
+  function chiudiA11y(rimettiFocus) {
+    if (!pannelloA11y || pannelloA11y.hidden) return;
+    pannelloA11y.classList.remove('aperto');
+    apriA11y.setAttribute('aria-expanded', 'false');
+    setTimeout(function () { pannelloA11y.hidden = true; }, 250);
+    if (rimettiFocus) apriA11y.focus();
+  }
+  if (apriA11y && pannelloA11y) {
+    apriA11y.addEventListener('click', function () {
+      if (!pannelloA11y.hidden) { chiudiA11y(); return; }
+      chiudiRicerca();
+      pannelloA11y.hidden = false;
+      void pannelloA11y.offsetWidth;
+      pannelloA11y.classList.add('aperto');
+      apriA11y.setAttribute('aria-expanded', 'true');
+      var primo = pannelloA11y.querySelector('button[aria-pressed="true"]') || pannelloA11y.querySelector('button');
+      if (primo) primo.focus();
+    });
+    pannelloA11y.querySelector('[data-chiudi-accessibilita]').addEventListener('click', function () { chiudiA11y(true); });
+    var en = pannelloA11y.querySelector('[data-lingua="en"]');
+    if (en) en.addEventListener('click', function () { avviso('The English version is coming soon.'); });
+  }
+
+  // normalizza: minuscole, senza accenti
+  function norm(t) { return (t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  var indice = (window.INDICE_RICERCA || []).map(function (v) {
+    return { v: v, t: norm(v.t), s: norm(v.s), d: norm(v.d + ' ' + v.k) };
+  });
+  function trova(q) {
+    var parole = norm(q).split(/\s+/).filter(Boolean);
+    if (!parole.length) return [];
+    return indice.map(function (x) {
+      var p = 0;
+      for (var i = 0; i < parole.length; i++) {
+        var w = parole[i], ok = false;
+        if (x.t.indexOf(w) === 0) { p += 6; ok = true; }
+        else if (x.t.indexOf(w) > -1) { p += 4; ok = true; }
+        if (x.s.indexOf(w) > -1) { p += 2; ok = true; }
+        if (x.d.indexOf(w) > -1) { p += 1; ok = true; }
+        if (!ok) return null;              // tutte le parole devono esserci
+      }
+      return { v: x.v, p: p };
+    }).filter(Boolean).sort(function (a, b) { return b.p - a.p; }).slice(0, 6);
+  }
+  function evidenzia(testo, q) {
+    var t = testo.replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; });
+    norm(q).split(/\s+/).filter(Boolean).forEach(function (w) {
+      var i = norm(t).indexOf(w);
+      if (i > -1) t = t.slice(0, i) + '<mark>' + t.slice(i, i + w.length) + '</mark>' + t.slice(i + w.length);
+    });
+    return t;
+  }
+
+  var campo = ricerca && ricerca.querySelector('.ricerca__campo');
+  var pannelloR = ricerca && ricerca.querySelector('.ricerca__pannello');
+  var elenco = ricerca && ricerca.querySelector('.ricerca__elenco');
+  var vuotoR = ricerca && ricerca.querySelector('.ricerca__vuoto');
+  var attiva = -1, risultati = [];
+
+  function apriRic() {
+    chiudiA11y();
+    ricerca.hidden = false;
+    headerEl.classList.add('header--ricerca');
+    void ricerca.offsetWidth;
+    ricerca.classList.add('aperta');
+    apriRicerca.setAttribute('aria-expanded', 'true');
+    setTimeout(function () { campo.focus(); }, 60);
+  }
+  function chiudiRicerca(rimettiFocus) {
+    if (!ricerca || ricerca.hidden) return;
+    ricerca.classList.remove('aperta');
+    headerEl.classList.remove('header--ricerca');
+    apriRicerca.setAttribute('aria-expanded', 'false');
+    pannelloR.hidden = true; campo.setAttribute('aria-expanded', 'false');
+    setTimeout(function () { ricerca.hidden = true; }, 350);
+    if (rimettiFocus) apriRicerca.focus();
+  }
+  function mostra() {
+    var q = campo.value.trim();
+    risultati = trova(q); attiva = -1;
+    elenco.innerHTML = risultati.map(function (r, i) {
+      return '<li role="option" id="sugg-' + i + '" aria-selected="false"><a class="ricerca__voce" href="' + r.v.u + '">' +
+        '<span class="ricerca__titolo">' + evidenzia(r.v.t, q) + '</span>' +
+        (r.v.s ? '<span class="ricerca__sezione">' + r.v.s + '</span>' : '') +
+        '<span class="ricerca__desc">' + r.v.d + '</span></a></li>';
+    }).join('');
+    var c = q.length > 0;
+    pannelloR.hidden = !c;
+    vuotoR.hidden = risultati.length > 0;
+    campo.setAttribute('aria-expanded', c ? 'true' : 'false');
+  }
+  function evidenziaVoce(n) {
+    var li = elenco.querySelectorAll('li');
+    li.forEach(function (x, i) { x.setAttribute('aria-selected', i === n ? 'true' : 'false'); });
+    attiva = n;
+    if (n > -1) campo.setAttribute('aria-activedescendant', 'sugg-' + n); else campo.removeAttribute('aria-activedescendant');
+  }
+  if (apriRicerca && ricerca) {
+    apriRicerca.addEventListener('click', function () { if (ricerca.hidden) apriRic(); else chiudiRicerca(true); });
+    ricerca.querySelector('[data-chiudi-ricerca]').addEventListener('click', function () { chiudiRicerca(true); });
+    campo.addEventListener('input', mostra);
+    campo.addEventListener('keydown', function (e) {
+      var n = risultati.length;
+      if (e.key === 'ArrowDown' && n) { e.preventDefault(); evidenziaVoce((attiva + 1) % n); }
+      else if (e.key === 'ArrowUp' && n) { e.preventDefault(); evidenziaVoce((attiva - 1 + n) % n); }
+      else if (e.key === 'Enter') {
+        e.preventDefault();
+        var r = risultati[attiva > -1 ? attiva : 0];
+        if (r) window.location.href = r.v.u;
+        else if (campo.value.trim()) window.location.href = 'opere.html?q=' + encodeURIComponent(campo.value.trim());
+      }
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (ricerca && !ricerca.hidden) chiudiRicerca(true);
+    if (pannelloA11y && !pannelloA11y.hidden) chiudiA11y(true);
+  });
+  document.addEventListener('click', function (e) {
+    if (ricerca && !ricerca.hidden && !ricerca.contains(e.target) && !apriRicerca.contains(e.target)) chiudiRicerca();
+    if (pannelloA11y && !pannelloA11y.hidden && !pannelloA11y.contains(e.target) && !apriA11y.contains(e.target)) chiudiA11y();
+  });
+
+  // Pagina opere: arriva già filtrata con ?q=
+  var qOpere = new URLSearchParams(window.location.search).get('q');
+  var campoOpere = document.querySelector('#cerca');
+  if (qOpere && campoOpere) {
+    campoOpere.value = qOpere;
+    campoOpere.dispatchEvent(new Event('input'));
+  }
 
 });
