@@ -2863,3 +2863,92 @@ a.nav__voce:focus-visible {
 .tabella--semplice dd:empty { display: none; }
 .campo-ricerca input { min-width: 0; }
 .campo-ricerca__freccia { color: #d6001c; flex: none; }
+
+/* --------------------------------------------------------------------------
+   14. RIFINITURE (dicembre): niente righe nere, pagine più leggere
+   -------------------------------------------------------------------------- */
+
+/* Home: la foto si avvicina e si allontana piano (effetto Ken Burns) */
+@keyframes ken-burns {
+  0%   { transform: scale(1) translate(0, 0); }
+  100% { transform: scale(1.1) translate(-1.5%, -1%); }
+}
+
+.hero > img {
+  transform-origin: 60% 40%;
+  animation: ken-burns 12s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* Via le righe nere sopra elenchi, tabelle e card: restano solo le righe grigie tra le voci */
+.righe,
+.tabella {
+  border-top: 0;
+}
+
+.card-orizzontale:first-child::before {
+  display: none;
+}
+
+.card-orizzontale:first-child,
+.righe > .riga:first-child {
+  padding-top: 0;
+}
+
+/* Orari: valori in rosso, senza grassetto da modulo */
+.tabella--orari .tabella__valore {
+  color: #d6001c;
+  font-family: var(--font-titoli);
+  font-weight: var(--peso-titoli-medio);
+  font-size: 20px;
+}
+
+.contatti-semplici {
+  font-size: 20px;
+  line-height: 32px;
+}
+
+.contatti-semplici a {
+  color: #d6001c;
+  font-weight: var(--peso-semibold);
+}
+
+.contatti-semplici span {
+  margin-left: var(--spazio-2);
+  color: #5e5e5e;
+  font-size: var(--fs-piccolo);
+}
+
+/* Sostienici: i tre modi uno sotto l'altro, testo largo 4 colonne */
+.voci-elenco--strette .voce p {
+  max-width: 445px;
+}
+
+/* Virtual tour: pianta a tutta larghezza */
+.foto-larga {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Newsletter: modulo a tutta pagina, nome ed e-mail affiancati */
+.newsletter-modulo .modulo {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spazio-5) var(--spazio-5);
+}
+
+@media (min-width: 768px) {
+  .newsletter-modulo .modulo {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.newsletter-modulo .modulo > :not(.campo) {
+  grid-column: 1 / -1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero > img { animation: none; }
+}
+.voci-elenco--strette .voce p { font-size: 16px; line-height: 24px; color: #0b0b0b; }
