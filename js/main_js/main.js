@@ -52,24 +52,31 @@ document.addEventListener('DOMContentLoaded', function () {
   /* ---------- 2. ORARIO DI OGGI (home e Organizza la visita) ----------
      Lunedì chiuso · Mar–Sab 15:00–18:00 · Domenica 10:00–18:00 */
   var giorni = ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'];
+  function orarioDi(giorno) { return giorno === 1 ? null : (giorno === 0 ? ['10:00', '18:00'] : ['15:00', '18:00']); }
   var oggi = new Date();
   var g = oggi.getDay();
-  var orario = g === 1 ? null : (g === 0 ? ['10:00', '18:00'] : ['15:00', '18:00']);
+  var orario = orarioDi(g);
+  var ora = oggi.getHours() * 60 + oggi.getMinutes();
+  var giaChiuso = !orario || ora >= parseInt(orario[1], 10) * 60;
 
-  document.querySelectorAll('[data-oggi-giorno]').forEach(function (el) {
-    el.textContent = 'Oggi, ' + giorni[g];
-  });
-  document.querySelectorAll('[data-oggi-orario]').forEach(function (el) {
-    el.textContent = orario ? orario[0] + ' – ' + orario[1] : 'Chiuso';
-  });
-  document.querySelectorAll('[data-oggi-stato]').forEach(function (el) {
-    if (!orario) { el.textContent = 'Il museo riapre domani'; return; }
-    var ora = oggi.getHours() * 60 + oggi.getMinutes();
-    var apre = parseInt(orario[0], 10) * 60;
-    var chiude = parseInt(orario[1], 10) * 60;
-    var stato = ora < apre ? 'Apre alle ' + orario[0] : (ora < chiude ? 'Aperto ora' : 'Chiuso per oggi');
-    el.textContent = stato + ' · orari aggiornati ogni giorno';
-  });
+  // dopo la chiusura (o il lunedì) si mostra il prossimo giorno di apertura
+  var etichetta, mostrato, stato;
+  if (giaChiuso) {
+    var avanti = 1;
+    while (!orarioDi((g + avanti) % 7)) avanti++;
+    var prossimo = (g + avanti) % 7;
+    mostrato = orarioDi(prossimo);
+    etichetta = avanti === 1 ? 'Domani, ' + giorni[prossimo] : giorni[prossimo].charAt(0).toUpperCase() + giorni[prossimo].slice(1);
+    stato = (orario ? 'Oggi il museo ha già chiuso' : 'Oggi il museo è chiuso') + ' · riapre ' + (avanti === 1 ? 'domani' : giorni[prossimo]) + ' alle ' + mostrato[0];
+  } else {
+    mostrato = orario;
+    etichetta = 'Oggi, ' + giorni[g];
+    stato = ora < parseInt(orario[0], 10) * 60 ? 'Apre oggi alle ' + orario[0] : 'Aperto ora · chiude alle ' + orario[1];
+  }
+
+  document.querySelectorAll('[data-oggi-giorno]').forEach(function (el) { el.textContent = etichetta; });
+  document.querySelectorAll('[data-oggi-orario]').forEach(function (el) { el.textContent = mostrato[0] + ' – ' + mostrato[1]; });
+  document.querySelectorAll('[data-oggi-stato]').forEach(function (el) { el.textContent = stato; });
 
 
   /* ---------- 3. MODALITÀ DI ACCESSIBILITÀ ----------
