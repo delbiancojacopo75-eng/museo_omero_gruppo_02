@@ -5207,3 +5207,6 @@ button.bottone,
   animation: dissolvenza 900ms var(--easing-entrata) both,
              ingrandimento-mac-menu 9s cubic-bezier(0.33, 0, 0.4, 1) infinite alternate;
 }
+
+/* 54. Locandina del seminario per giornalisti: quando va ritagliata, resta sempre visibile il titolo (a sinistra) */
+img[src*="evento_seminario"] { object-position: 0% 50%; }
