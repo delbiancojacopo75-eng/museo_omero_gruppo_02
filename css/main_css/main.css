@@ -4248,22 +4248,26 @@ button.nav__icona {
 }
 
 /* --------------------------------------------------------------------------
-   25. TESTI: niente parole sole a fine riga, sillabazione italiana
+   25. TESTI: si va a capo solo tra una parola e l'altra, mai dentro una parola
    -------------------------------------------------------------------------- */
+html, body, p, li, dd, dt, blockquote, h1, h2, h3, h4, h5, h6, a, span, label, button, td, th {
+  hyphens: none;
+  -webkit-hyphens: none;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
 p, li, dd, blockquote {
   text-wrap: pretty;
-  hyphens: auto;
-  -webkit-hyphens: auto;
-  hyphenate-limit-chars: 7 3 3;
 }
 
 h1, h2, h3, .display, .display-2, .h1, .h2, .h3 {
   text-wrap: balance;
-  hyphens: manual;
 }
 
-.pretitolo, .bottone, .link-azione, .nav__voce, .numero-grande, .lettore__tempo {
-  hyphens: manual;
+/* solo indirizzi e-mail e link lunghi possono spezzarsi, se proprio non entrano */
+a[href^="mailto:"], a[href^="http"] {
+  overflow-wrap: anywhere;
 }
 
 /* Mission: prima il titolo, poi (bam) compare il testo sotto */
@@ -5072,4 +5076,48 @@ button.bottone,
     line-height: 21px;
     color: #cfcfcf;
   }
+}
+
+/* 46. IL MUSEO, OGGI su telefono: numeri proporzionati alla colonna, didascalie che vanno a capo bene */
+@media (max-width: 991.98px) {
+  .numeri-museo .numero-grande {
+    font-size: clamp(34px, 11vw, 56px);
+    line-height: 1.1;
+  }
+  .numeri-museo .didascalia { padding-right: 8px; }
+}
+
+/* 47. TELEFONI STRETTI (fino a 575 px) */
+@media (max-width: 575.98px) {
+  /* orari: il giorno sopra, l'orario sotto (niente colonne che si sovrappongono) */
+  .riga__orari {
+    grid-template-columns: 1fr;
+    row-gap: 2px;
+  }
+  .riga__orari dd { margin-bottom: 12px; }
+  .riga__orari dd:last-child { margin-bottom: 0; }
+}
+
+@media (max-width: 379.98px) {
+  /* header: logo e icone restano sulla stessa riga anche a 320 px */
+  .header__barra { flex-wrap: nowrap; }
+  .header__barra > .col-auto:first-child, .header__logo { flex-shrink: 1; min-width: 0; }
+  .header__logo img, .header__logo svg { max-width: 104px; height: auto; }
+  .nav__icone { gap: 0; }
+  .nav__icona { width: 34px; height: 34px; }
+  .nav__panino { width: 40px; margin-left: 0; }
+}
+
+/* 48. TELEFONI STRETTI: il titolo di pagina si rimpicciolisce un po' perché i nomi lunghi
+       (Michelangelo, Montefeltro…) stiano su una riga senza spezzarsi */
+@media (max-width: 399.98px) {
+  :root {
+    --fs-display: clamp(30px, 10vw, 40px);
+    --lh-display: 1.12em;
+  }
+}
+
+/* 49. TABLET ORIZZONTALE (992–1199 px): i link delle righe possono andare a capo tra le parole */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .riga .link-azione { white-space: normal; }
 }

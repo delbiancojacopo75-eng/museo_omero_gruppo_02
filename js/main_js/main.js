@@ -1,3 +1,6 @@
+/* testo per i confronti di ricerca e filtri: spazi e trattini "che non vanno a capo" diventano normali */
+window.semplice = function (t) { return (t || '').replace(/[\u00a0\u202f]/g, ' ').replace(/[\u2010\u2011]/g, '-').replace(/\s+/g, ' ').toLowerCase(); };
+
 /* ==========================================================================
    MUSEO TATTILE STATALE OMERO — main.js
    1. Mega menu  2. Orario di oggi  3. Modalità di accessibilità salvate
@@ -402,12 +405,12 @@ document.addEventListener('DOMContentLoaded', function () {
     var PASSO = 24, mostrate = PASSO;
     function filtra(tieni) {
       if (tieni !== true) mostrate = PASSO;
-      var testo = cerca ? cerca.value.trim().toLowerCase() : '';
+      var testo = cerca ? semplice(cerca.value.trim()) : '';
       var percorso = (document.querySelector('input[name="percorso"]:checked') || {}).value || '';
       var tipologia = (document.querySelector('input[name="tipologia"]:checked') || {}).value || '';
       var n = 0, visti = 0;
       opere.forEach(function (o) {
-        var ok = (!testo || o.textContent.toLowerCase().indexOf(testo) > -1) &&
+        var ok = (!testo || semplice(o.textContent).indexOf(testo) > -1) &&
                  (!percorso || o.getAttribute('data-percorso') === percorso) &&
                  (!tipologia || o.getAttribute('data-tipologia') === tipologia);
         if (ok) n++;
@@ -740,7 +743,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   // normalizza: minuscole, senza accenti
-  function norm(t) { return (t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  function norm(t) { return (t || '').replace(/[\u00a0\u202f]/g, ' ').replace(/[\u2010\u2011]/g, '-').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
   var indice = (window.INDICE_RICERCA || []).map(function (v) {
     return { v: v, t: norm(v.t), s: norm(v.s), d: norm(v.d + ' ' + v.k) };
   });
