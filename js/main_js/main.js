@@ -928,6 +928,25 @@ document.addEventListener('DOMContentLoaded', function () {
     }, { passive: true });
     window.addEventListener('resize', function () { giro = 0; centra(); });
     centra();
+
+    // giro automatico: ogni 5 secondi la card successiva, finché nessuno tocca
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var OGNI = 5000, RIPOSO = 8000;
+    var fermoFino = 0, visibile = false;
+    function avanti() {
+      if (!visibile || document.hidden || lista.offsetParent === null || Date.now() < fermoFino) return;
+      var card = lista.children[0];
+      var passo = card.offsetWidth + parseFloat(getComputedStyle(lista).columnGap || 16);
+      lista.scrollBy({ left: passo, behavior: 'smooth' });
+    }
+    function tocco() { fermoFino = Date.now() + RIPOSO; }
+    ['pointerdown', 'touchstart', 'wheel', 'keydown', 'focusin'].forEach(function (ev) {
+      lista.addEventListener(ev, tocco, { passive: true });
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (voci) { visibile = voci[0].isIntersecting; }, { threshold: 0.5 }).observe(lista);
+    } else { visibile = true; }
+    setInterval(avanti, OGNI);
   });
 })();
 
