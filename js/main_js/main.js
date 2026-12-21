@@ -890,3 +890,44 @@ document.addEventListener('DOMContentLoaded', function () {
     vediFlutt();
   }
 });
+
+/* ---------- NOVITÀ su telefono: scorrimento continuo ----------
+   Le card vengono copiate prima e dopo; quando si arriva in fondo
+   (o all'inizio) si torna senza scatti alla copia centrale. */
+(function () {
+  document.querySelectorAll('[data-giro]').forEach(function (lista) {
+    var originali = Array.prototype.slice.call(lista.children);
+    if (originali.length < 2) return;
+    function copia(prima) {
+      originali.forEach(function (li) {
+        var c = li.cloneNode(true);
+        c.setAttribute('aria-hidden', 'true');
+        c.querySelectorAll('a').forEach(function (a) { a.setAttribute('tabindex', '-1'); });
+        if (prima) lista.insertBefore(c, lista.firstChild); else lista.appendChild(c);
+      });
+    }
+    copia(false); copia(false);
+    var giro = 0;
+    function misura() {
+      giro = lista.children[originali.length].offsetLeft - lista.children[0].offsetLeft;
+    }
+    function centra() {
+      if (lista.offsetParent === null) return;
+      misura();
+      if (lista.scrollLeft < 1) lista.scrollLeft = giro;
+    }
+    var attesa;
+    lista.addEventListener('scroll', function () {
+      clearTimeout(attesa);
+      attesa = setTimeout(function () {
+        if (!giro) misura();
+        var x = lista.scrollLeft;
+        if (x >= giro * 2) lista.scrollLeft = x - giro;
+        else if (x < giro * 0.5) lista.scrollLeft = x + giro;
+      }, 90);
+    }, { passive: true });
+    window.addEventListener('resize', function () { giro = 0; centra(); });
+    centra();
+  });
+})();
+

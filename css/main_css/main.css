@@ -4966,6 +4966,10 @@ button.bottone,
     object-position: 18% 50%;
   }
 
+  .novita-card img[src*="seminario"] {
+    object-position: 0% 50%;
+  }
+
   .novita-card__titolo {
     font-family: var(--font-titoli);
     font-weight: var(--peso-titoli-medio);
