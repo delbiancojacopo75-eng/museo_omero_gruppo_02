@@ -953,3 +953,21 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 })();
 
+
+/* ---------- FORMAZIONE: il bottone "Richiedi un preventivo" apre il modulo ---------- */
+(function () {
+  document.querySelectorAll('[data-apri-preventivo]').forEach(function (b) {
+    var box = document.getElementById(b.getAttribute('aria-controls'));
+    if (!box) return;
+    b.addEventListener('click', function () {
+      var apri = box.hidden;
+      box.hidden = !apri;
+      b.setAttribute('aria-expanded', apri ? 'true' : 'false');
+      if (apri) {
+        box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        var primo = box.querySelector('input, select, textarea');
+        if (primo) setTimeout(function () { primo.focus({ preventScroll: true }); }, 400);
+      }
+    });
+  });
+})();

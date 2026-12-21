@@ -5210,3 +5210,14 @@ button.bottone,
 
 /* 54. Locandina del seminario per giornalisti: quando va ritagliata, resta sempre visibile il titolo (a sinistra) */
 img[src*="evento_seminario"] { object-position: 0% 50%; }
+
+/* 55. FORMAZIONE: modulo per il preventivo che si apre sotto il bottone */
+.preventivo {
+  margin-top: var(--spazio-6);
+  padding-top: var(--spazio-6);
+  border-top: 1px solid #d9d4cc;
+  scroll-margin-top: 100px;
+  animation: comparsa 600ms var(--easing-entrata) both;
+}
+.preventivo > p { margin: 8px 0 var(--spazio-6); }
+[data-apri-preventivo][aria-expanded="true"] span { display: inline-block; transform: rotate(90deg); transition: transform 300ms; }
