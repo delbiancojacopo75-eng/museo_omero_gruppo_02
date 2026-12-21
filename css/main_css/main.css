@@ -5221,3 +5221,95 @@ img[src*="evento_seminario"] { object-position: 0% 50%; }
 }
 .preventivo > p { margin: 8px 0 var(--spazio-6); }
 [data-apri-preventivo][aria-expanded="true"] span { display: inline-block; transform: rotate(90deg); transition: transform 300ms; }
+
+/* --------------------------------------------------------------------------
+   56. MOSTRE ED EVENTI: pagine dedicate, elenco cliccabile, stato dell'evento
+   -------------------------------------------------------------------------- */
+.evento__foto {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.evento__foto[src*="seminario"],
+.evento-card img[src*="seminario"] { object-position: 0% 50%; }
+.evento__foto[src*="premio_omero"] { object-position: 18% 50%; }
+
+.evento__stato,
+.evento-card__stato,
+.evento-elenco__stato {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  font-size: 14px;
+  font-weight: var(--peso-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.evento__stato:empty, .evento-card__stato:empty, .evento-elenco__stato:empty { display: none; }
+
+.evento__stato::before,
+.evento-card__stato::before,
+.evento-elenco__stato::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: #8a8a8a;
+}
+
+[data-stato="in-corso"]::before { background-color: #1f9d55; }
+[data-stato="in-programma"]::before { background-color: var(--accento); }
+
+.evento-elenco__stato { margin: 0 0 0 10px; font-size: inherit; letter-spacing: inherit; }
+
+.evento-testa .tabella { margin-top: var(--spazio-6); }
+
+.programma { margin: 0; }
+.programma dt {
+  margin-top: 18px;
+  font-family: var(--font-titoli);
+  font-weight: var(--peso-titoli-medio);
+  color: var(--accento);
+}
+.programma dd { margin: 4px 0 0; }
+
+.evento__chiuso {
+  padding: var(--spazio-7);
+  background-color: #ffffff;
+  border-radius: 28px;
+}
+.evento__chiuso p { margin-top: 10px; }
+
+/* elenco: tutta la card porta alla pagina dell'evento */
+.evento-elenco { position: relative; }
+.evento-elenco__link { color: inherit; text-decoration: none; }
+.evento-elenco__link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.evento-elenco:hover .evento-elenco__link { text-decoration: underline; text-underline-offset: 4px; }
+.evento-elenco .card-grande__foto { overflow: hidden; }
+.evento-elenco .card-grande__foto img { transition: transform 600ms var(--easing-entrata); }
+.evento-elenco:hover .card-grande__foto img { transform: scale(1.04); }
+.evento-elenco__link:focus-visible { outline: none; }
+.evento-elenco:has(.evento-elenco__link:focus-visible) { outline: 3px solid var(--accento); outline-offset: 6px; }
+
+/* "Altri eventi" */
+.evento-card { display: flex; flex-direction: column; color: inherit; text-decoration: none; }
+.evento-card img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; transition: transform 600ms var(--easing-entrata); }
+.evento-card:hover img { transform: scale(1.03); }
+.evento-card__titolo {
+  margin-top: 6px;
+  font-family: var(--font-titoli);
+  font-weight: var(--peso-titoli-medio);
+  font-size: 22px;
+  line-height: 28px;
+}
+.evento-card__data { margin-top: 4px; color: var(--accento); font-weight: var(--peso-semibold); }
+
+.campo select:invalid { color: #5c5c5c; }
+
+@media (min-width: 768px) {
+  .evento-testa .tabella__riga { grid-template-columns: 130px 1fr; }
+}

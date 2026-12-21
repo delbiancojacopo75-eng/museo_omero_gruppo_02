@@ -971,3 +971,64 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 })();
+
+/* ---------- EVENTI: stato calcolato dalla data di oggi, prenotazioni chiuse a evento passato ---------- */
+(function () {
+  function giorno(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  var oggi = new Date(); oggi.setHours(0, 0, 0, 0);
+  function stato(inizio, fine) {
+    if (inizio && oggi < giorno(inizio)) return 'in-programma';
+    if (fine && oggi > giorno(fine)) return 'passati';
+    return 'in-corso';
+  }
+  var ETICHETTA = { 'in-corso': 'In corso', 'in-programma': 'In programma', 'passati': 'Concluso' };
+  document.querySelectorAll('[data-inizio]').forEach(function (el) {
+    var st = stato(el.getAttribute('data-inizio'), el.getAttribute('data-fine'));
+    if (el.hasAttribute('data-evento')) el.setAttribute('data-stato', st);
+    else { el.textContent = ETICHETTA[st]; el.setAttribute('data-stato', st); }
+  });
+  // nell'elenco: prima in corso, poi in programma, poi conclusi
+  var elenco = document.querySelector('[data-evento]');
+  if (elenco) {
+    var box = elenco.parentElement, ordine = { 'in-corso': 0, 'in-programma': 1, 'passati': 2 };
+    Array.prototype.slice.call(box.querySelectorAll('[data-evento]'))
+      .sort(function (a, b) { return ordine[a.getAttribute('data-stato')] - ordine[b.getAttribute('data-stato')]; })
+      .forEach(function (a) { box.appendChild(a); });
+  }
+  document.querySelectorAll('[data-prenota]').forEach(function (b) {
+    var chiude = b.getAttribute('data-chiude');
+    if (chiude && oggi > giorno(chiude)) {
+      b.hidden = true;
+      var msg = b.parentElement.querySelector('[data-chiuso]');
+      if (msg) msg.hidden = false;
+      document.querySelectorAll('a[href="#prenota"]').forEach(function (a) {
+        a.firstChild.textContent = 'Prenotazioni chiuse: vedi le prossime date ';
+      });
+    }
+  });
+})();
+
+/* ---------- "← Indietro": torna alla pagina da cui arrivi davvero (se è del sito) ---------- */
+(function () {
+  var link = document.querySelector('.briciole__indietro');
+  if (!link) return;
+  var ref = document.referrer;
+  var stessoSito = false;
+  try { stessoSito = ref && new URL(ref).origin === location.origin && ref.split('#')[0] !== location.href.split('#')[0]; } catch (e) {}
+  if (location.protocol === 'file:' && ref) stessoSito = ref.split('#')[0] !== location.href.split('#')[0];
+  if (stessoSito && history.length > 1) {
+    link.addEventListener('click', function (e) { e.preventDefault(); history.back(); });
+  }
+})();
+
+/* ---------- VISITE: "Prenota questa visita" sceglie già l'attività nel modulo della pagina ---------- */
+(function () {
+  document.querySelectorAll('[data-scegli]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var v = a.getAttribute('data-scegli');
+      document.querySelectorAll('input[name="attivita"]').forEach(function (r) { r.checked = (r.value === v); });
+      var dopo = document.querySelector('#partecipanti');
+      if (dopo) setTimeout(function () { dopo.focus({ preventScroll: true }); }, 500);
+    });
+  });
+})();

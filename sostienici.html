@@ -7,9 +7,9 @@
   <meta name="description" content="Sostieni il Museo Omero con il 5×1000, una donazione o diventando volontario: i dati per donare e come aiutare il museo a crescere.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/bootstrap-grid.css">
-  <link rel="stylesheet" href="css/main_css/main.css?v=202612212223">
-  <script src="js/main_js/ricerca.js?v=202612212223" defer></script>
-  <script src="js/main_js/main.js?v=202612212223" defer></script>
+  <link rel="stylesheet" href="css/main_css/main.css?v=202612212249">
+  <script src="js/main_js/ricerca.js?v=202612212249" defer></script>
+  <script src="js/main_js/main.js?v=202612212249" defer></script>
 </head>
 <body>
   <a class="salta-contenuto" href="#contenuto">Salta al contenuto</a>
@@ -354,7 +354,15 @@
               <h2>I dati per donare</h2>
               <dl class="tabella"><div class="tabella__riga"><dt class="tabella__etichetta">5 × 1000 · codice fiscale</dt><dd class="tabella__valore m-0">93114220424</dd><dd class="m-0"></dd></div><div class="tabella__riga"><dt class="tabella__etichetta">Bonifico · intestatario</dt><dd class="tabella__valore m-0">Associazione "Per il Museo Tattile Statale Omero" ODV‑ETS</dd><dd class="m-0"></dd></div><div class="tabella__riga"><dt class="tabella__etichetta">Banca</dt><dd class="tabella__valore m-0">Intesa Sanpaolo</dd><dd class="m-0"></dd></div><div class="tabella__riga"><dt class="tabella__etichetta">IBAN</dt><dd class="tabella__valore m-0">IT67 I030 6902 7221 0000 0006 642</dd><dd class="m-0"></dd></div><div class="tabella__riga"><dt class="tabella__etichetta">Causale</dt><dd class="tabella__valore m-0">Erogazione liberale a favore delle attività dell'Associazione</dd><dd class="m-0"></dd></div></dl>
               <p class="didascalia">Per avere il beneficio fiscale la donazione va fatta con bonifico bancario o assegno.</p>
-              <p class="d-flex flex-wrap align-items-center gap-4"><a class="bottone" href="contatti.html">Contattaci <span aria-hidden="true">→</span></a> <button class="link-pulsante" type="button" data-copia="IT67I0306902722100000006642">Copia l'IBAN</button></p>
+              <p class="d-flex flex-wrap align-items-center gap-4"><button class="bottone" type="button" aria-expanded="false" aria-controls="modulo-dona" data-apri-preventivo>Dona <span aria-hidden="true">→</span></button> <button class="link-pulsante" type="button" data-copia="IT67I0306902722100000006642">Copia l'IBAN</button></p>
+              <div class="preventivo" id="modulo-dona" hidden>
+                <h3 class="h3">Fai una donazione</h3>
+                <p>Scegli quanto e come donare: ti mandiamo per e‑mail i dati per completare il bonifico dalla tua banca e, se la chiedi, la ricevuta per la detrazione.</p>
+                <form class="modulo" data-modulo data-esito="Grazie di cuore! Ti abbiamo scritto per e-mail come completare il bonifico: IBAN IT67 I030 6902 7221 0000 0006 642, intestato all’Associazione “Per il Museo Tattile Statale Omero” ODV‑ETS, causale “Erogazione liberale a favore delle attività dell’Associazione”." novalidate>
+                <fieldset class="campo"><legend>Quanto vuoi donare</legend><div class="scelte"><label class="scelta"><input type="radio" name="importo" value="10 €"><span>10 €</span></label><label class="scelta"><input type="radio" name="importo" value="25 €" checked><span>25 €</span></label><label class="scelta"><input type="radio" name="importo" value="50 €"><span>50 €</span></label><label class="scelta"><input type="radio" name="importo" value="100 €"><span>100 €</span></label><label class="scelta"><input type="radio" name="importo" value="Un altro importo"><span>Un altro importo</span></label></div></fieldset><div class="campo"><label for="altro_importo">Altro importo in euro (facoltativo)</label><input id="altro_importo" name="altro_importo" type="number"></div><fieldset class="campo"><legend>Come vuoi donare</legend><div class="scelte"><label class="scelta"><input type="radio" name="modo" value="Bonifico bancario" checked><span>Bonifico bancario</span></label><label class="scelta"><input type="radio" name="modo" value="Assegno"><span>Assegno</span></label></div></fieldset><fieldset class="campo"><legend>Destinazione</legend><div class="scelte"><label class="scelta"><input type="radio" name="destinazione" value="Dove serve di più" checked><span>Dove serve di più</span></label><label class="scelta"><input type="radio" name="destinazione" value="Nuove opere da toccare"><span>Nuove opere da toccare</span></label><label class="scelta"><input type="radio" name="destinazione" value="Laboratori e materiali accessibili"><span>Laboratori e materiali accessibili</span></label></div></fieldset><div class="campo"><label for="nome">Nome e cognome</label><input id="nome" name="nome" type="text" required autocomplete="name"></div><div class="campo"><label for="email">E‑mail</label><input id="email" name="email" type="email" required autocomplete="email"></div><fieldset class="campo"><legend>Ricevuta</legend><div class="scelte"><label class="scelta"><input type="checkbox" name="ricevuta" value="Voglio la ricevuta per la detrazione fiscale"><span>Voglio la ricevuta per la detrazione fiscale</span></label></div></fieldset><div class="campo"><label for="messaggio">Un messaggio per il museo (facoltativo)</label><textarea id="messaggio" name="messaggio"></textarea></div><label class="consenso"><input type="checkbox" name="privacy" required><span>Ho letto l'informativa privacy e acconsento al trattamento dei dati</span></label>
+                <p><button class="bottone" type="submit">Conferma la donazione <span aria-hidden="true">→</span></button></p>
+              </form>
+              </div>
             </div>
           </div>
         </div>

@@ -7,9 +7,9 @@
   <meta name="description" content="Visite tattili guidate e laboratori per tutte le età al Museo Omero di Ancona, adatti anche a persone cieche e ipovedenti.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/bootstrap-grid.css">
-  <link rel="stylesheet" href="css/main_css/main.css?v=202612212223">
-  <script src="js/main_js/ricerca.js?v=202612212223" defer></script>
-  <script src="js/main_js/main.js?v=202612212223" defer></script>
+  <link rel="stylesheet" href="css/main_css/main.css?v=202612212249">
+  <script src="js/main_js/ricerca.js?v=202612212249" defer></script>
+  <script src="js/main_js/main.js?v=202612212249" defer></script>
 </head>
 <body>
   <a class="salta-contenuto" href="#contenuto">Salta al contenuto</a>
@@ -348,24 +348,27 @@
               <div>
               <article class="row gy-3 card-orizzontale">
                 <div class="col-12 col-md-5"><div class="card-orizzontale__foto"><img src="img/visita_tattile.webp" alt="Sala del museo con copie di sculture classiche da toccare" width="1200" height="802" loading="lazy"></div></div>
-                <div class="col-12 col-md-7"><div class="card-orizzontale__testo"><p class="pretitolo">Visita guidata · 60 minuti</p><h3>Visita tattile alla collezione</h3><p>Un percorso guidato tra le sale per esplorare le opere con le mani.</p><a class="link-azione" href="contatti.html">Come prenotare →</a></div></div>
+                <div class="col-12 col-md-7"><div class="card-orizzontale__testo"><p class="pretitolo">Visita guidata · 60 minuti</p><h3>Visita tattile alla collezione</h3><p>Un percorso guidato tra le sale per esplorare le opere con le mani.</p><a class="link-azione" href="#prenota-visita" data-scegli="Visita tattile alla collezione">Prenota questa visita →</a></div></div>
               </article>
               <article class="row gy-3 card-orizzontale">
                 <div class="col-12 col-md-5"><div class="card-orizzontale__foto"><img src="img/toccare_design.webp" alt="Visitatori nella sala della Collezione Design" width="1200" height="802" loading="lazy"></div></div>
-                <div class="col-12 col-md-7"><div class="card-orizzontale__testo"><p class="pretitolo">Visita guidata</p><h3>Toccare il design</h3><p>La Collezione Design raccontata attraverso materiali, forme e funzioni.</p><a class="link-azione" href="contatti.html">Come prenotare →</a></div></div>
+                <div class="col-12 col-md-7"><div class="card-orizzontale__testo"><p class="pretitolo">Visita guidata</p><h3>Toccare il design</h3><p>La Collezione Design raccontata attraverso materiali, forme e funzioni.</p><a class="link-azione" href="#prenota-visita" data-scegli="Toccare il design">Prenota questa visita →</a></div></div>
               </article>
               <article class="row gy-3 card-orizzontale">
                 <div class="col-12 col-md-5"><div class="card-orizzontale__foto"><img src="img/lab_ceramica.webp" alt="Mani che modellano l&#x27;argilla al tornio" width="1200" height="802" loading="lazy"></div></div>
-                <div class="col-12 col-md-7"><div class="card-orizzontale__testo"><p class="pretitolo">Laboratorio</p><h3>Ceramica</h3><p>Laboratorio di modellazione: dall'esplorazione di una scultura alla creazione di una propria forma in argilla.</p><a class="link-azione" href="contatti.html">Come prenotare →</a></div></div>
+                <div class="col-12 col-md-7"><div class="card-orizzontale__testo"><p class="pretitolo">Laboratorio</p><h3>Ceramica</h3><p>Laboratorio di modellazione: dall'esplorazione di una scultura alla creazione di una propria forma in argilla.</p><a class="link-azione" href="#prenota-visita" data-scegli="Laboratorio di ceramica">Prenota questo laboratorio →</a></div></div>
               </article>
               <article class="row gy-3 card-orizzontale">
                 <div class="col-12 col-md-5"><div class="card-orizzontale__foto"><img src="img/lab_libri.webp" alt="Materiali di un libro tattile: occhi mobili, piuma arancione e bastoncino di legno" width="1200" height="802" loading="lazy"></div></div>
-                <div class="col-12 col-md-7"><div class="card-orizzontale__testo"><p class="pretitolo">Laboratorio · bambini e ragazzi</p><h3>Libri aperti</h3><p>Letture e libri tattili per bambini e ragazzi, con illustrazioni a rilievo.</p><a class="link-azione" href="contatti.html">Come prenotare →</a></div></div>
+                <div class="col-12 col-md-7"><div class="card-orizzontale__testo"><p class="pretitolo">Laboratorio · bambini e ragazzi</p><h3>Libri aperti</h3><p>Letture e libri tattili per bambini e ragazzi, con illustrazioni a rilievo.</p><a class="link-azione" href="#prenota-visita" data-scegli="Laboratorio Libri aperti">Prenota questo laboratorio →</a></div></div>
               </article>
               </div>
-              <h2>Come prenotare</h2>
-              <p>Telefono e WhatsApp <a href="tel:+393355696985">335 5696985</a> · <a href="mailto:info@museoomero.it">info@<wbr>museoomero.it</a></p>
-              <p><a class="bottone" href="contatti.html">Contattaci <span aria-hidden="true">→</span></a></p>
+              <h2 id="prenota-visita">Prenota una visita o un laboratorio</h2>
+              <p>Compila il modulo: resti su questa pagina e ti ricontattiamo per confermare data e orario. Preferisci parlare con qualcuno? Telefono e WhatsApp <a href="tel:+393355696985">335 5696985</a> · <a href="mailto:prenotazioni@museoomero.it">prenotazioni@<wbr>museoomero.it</a></p>
+              <form class="modulo" data-modulo data-esito="Grazie! Abbiamo ricevuto la richiesta: ti ricontattiamo per confermare data e orario." novalidate>
+                <fieldset class="campo"><legend>Che cosa vuoi prenotare</legend><div class="scelte"><label class="scelta"><input type="radio" name="attivita" value="Visita tattile alla collezione" checked><span>Visita tattile alla collezione</span></label><label class="scelta"><input type="radio" name="attivita" value="Toccare il design"><span>Toccare il design</span></label><label class="scelta"><input type="radio" name="attivita" value="Laboratorio di ceramica"><span>Laboratorio di ceramica</span></label><label class="scelta"><input type="radio" name="attivita" value="Laboratorio Libri aperti"><span>Laboratorio Libri aperti</span></label></div></fieldset><div class="campo"><label for="partecipanti">Numero di partecipanti</label><input id="partecipanti" name="partecipanti" type="number" required></div><div class="campo"><label for="data">Data preferita</label><input id="data" name="data" type="date" required></div><div class="campo"><label for="nome">Nome e cognome</label><input id="nome" name="nome" type="text" required autocomplete="name"></div><div class="campo"><label for="email">E‑mail</label><input id="email" name="email" type="email" required autocomplete="email"></div><div class="campo"><label for="telefono">Telefono</label><input id="telefono" name="telefono" type="tel" autocomplete="tel"></div><div class="campo"><label for="note">Esigenze di accessibilità o richieste (facoltativo)</label><textarea id="note" name="note"></textarea></div><label class="consenso"><input type="checkbox" name="privacy" required><span>Ho letto l'informativa privacy e acconsento al trattamento dei dati</span></label>
+                <p><button class="bottone" type="submit">Invia la richiesta <span aria-hidden="true">→</span></button></p>
+              </form>
             </div>
           </div>
         </div>
