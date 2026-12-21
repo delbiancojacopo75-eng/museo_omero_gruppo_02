@@ -5183,3 +5183,16 @@ button.bottone,
 @media (prefers-reduced-motion: reduce) {
   .hero::before { animation: none; }
 }
+
+/* 52. MENU A TENDINA: la foto della promo compare e poi si ingrandisce piano (stile Mac) */
+.mega:not([hidden]) .promo > img {
+  transform-origin: 55% 45%;
+  animation: dissolvenza 900ms var(--easing-entrata) both,
+             ingrandimento-mac 16s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mega:not([hidden]) .promo > img { animation: dissolvenza 900ms var(--easing-entrata) both; }
+}
