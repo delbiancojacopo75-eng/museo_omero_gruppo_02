@@ -5196,3 +5196,14 @@ button.bottone,
 @media (prefers-reduced-motion: reduce) {
   .mega:not([hidden]) .promo > img { animation: dissolvenza 900ms var(--easing-entrata) both; }
 }
+
+/* 53. MENU A TENDINA: l'ingrandimento si vede subito (il menu resta aperto pochi secondi) */
+@keyframes ingrandimento-mac-menu {
+  0%   { transform: scale(1.02) translate3d(0, 0, 0); }
+  100% { transform: scale(1.16) translate3d(-2%, -1.5%, 0); }
+}
+
+.mega:not([hidden]) .promo > img {
+  animation: dissolvenza 900ms var(--easing-entrata) both,
+             ingrandimento-mac-menu 9s cubic-bezier(0.33, 0, 0.4, 1) infinite alternate;
+}
