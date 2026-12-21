@@ -76,7 +76,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
   document.querySelectorAll('[data-oggi-giorno]').forEach(function (el) { el.textContent = etichetta; });
   document.querySelectorAll('[data-oggi-orario]').forEach(function (el) { el.textContent = mostrato[0] + ' – ' + mostrato[1]; });
-  document.querySelectorAll('[data-oggi-stato]').forEach(function (el) { el.textContent = stato; });
+  document.querySelectorAll('[data-oggi-stato]').forEach(function (el) {
+    el.textContent = stato;
+    el.setAttribute('data-aperto', (!giaChiuso && ora >= parseInt(orario[0], 10) * 60) ? 'si' : 'no');
+  });
 
 
   /* ---------- 3. MODALITÀ DI ACCESSIBILITÀ ----------
