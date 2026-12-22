@@ -1033,26 +1033,89 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 })();
 
-/* ---------- OPERE su telefono: filtri a fisarmonica ---------- */
+/* ---------- OPERE su telefono: barra Filtri / Ordina e pannello dal basso ---------- */
 (function () {
-  var bottoni = document.querySelectorAll('.filtri-gruppo__apri');
-  if (!bottoni.length) return;
-  function chiudi(f) { f.classList.remove('aperto'); f.querySelector('.filtri-gruppo__apri').setAttribute('aria-expanded', 'false'); }
-  bottoni.forEach(function (b) {
-    var gruppo = b.closest('.filtri-gruppo');
-    b.addEventListener('click', function () {
-      var apri = !gruppo.classList.contains('aperto');
-      document.querySelectorAll('.filtri-gruppo.aperto').forEach(chiudi);
-      if (apri) { gruppo.classList.add('aperto'); b.setAttribute('aria-expanded', 'true'); }
-    });
-    // scelta fatta: aggiorna il valore mostrato e richiudi, così si torna a vedere le opere
-    gruppo.querySelectorAll('input').forEach(function (i) {
-      i.addEventListener('change', function () {
-        var v = gruppo.querySelector('[data-valore-di]');
-        var t = i.parentElement.querySelector('span');
-        if (v && t) v.textContent = t.textContent;
-        if (window.matchMedia('(max-width: 991.98px)').matches) chiudi(gruppo);
-      });
-    });
+  var foglio = document.getElementById('filtri-foglio');
+  if (!foglio) return;
+  var velo = document.querySelector('.filtri-velo');
+  var titolo = foglio.querySelector('[data-titolo-foglio]');
+  var mostraN = foglio.querySelector('[data-mostra-n]');
+  var nFiltri = document.querySelector('[data-n-filtri]');
+  var attivi = document.querySelector('[data-filtri-attivi]');
+  var ordineAttuale = document.querySelector('[data-ordine-attuale]');
+  var conteggio = document.querySelector('[data-conteggio]');
+  var telefono = window.matchMedia('(max-width: 991.98px)');
+  var daCuiAperto = null;
+
+  function apri(tipo, bottone) {
+    if (!telefono.matches) return;
+    daCuiAperto = bottone;
+    foglio.setAttribute('data-mostra', tipo);
+    foglio.setAttribute('role', 'dialog');
+    foglio.setAttribute('aria-modal', 'true');
+    titolo.textContent = tipo === 'ordina' ? 'Ordina le opere' : 'Filtri';
+    foglio.classList.add('aperto');
+    velo.hidden = false;
+    document.documentElement.style.overflow = 'hidden';
+    document.querySelectorAll('[data-apri-foglio]').forEach(function (b) { b.setAttribute('aria-expanded', b === bottone ? 'true' : 'false'); });
+    setTimeout(function () { foglio.querySelector('.filtri__chiudi').focus(); }, 50);
+  }
+  function chiudi() {
+    if (!foglio.classList.contains('aperto')) return;
+    foglio.classList.remove('aperto');
+    foglio.removeAttribute('role'); foglio.removeAttribute('aria-modal');
+    velo.hidden = true;
+    document.documentElement.style.overflow = '';
+    document.querySelectorAll('[data-apri-foglio]').forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
+    if (daCuiAperto) daCuiAperto.focus();
+  }
+  document.querySelectorAll('[data-apri-foglio]').forEach(function (b) {
+    b.addEventListener('click', function () { apri(b.getAttribute('data-apri-foglio'), b); });
   });
+  document.querySelectorAll('[data-chiudi-foglio]').forEach(function (b) { b.addEventListener('click', chiudi); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') chiudi(); });
+  telefono.addEventListener('change', function (m) { if (!m.matches) chiudi(); });
+
+  function scegli(nome, valore) {
+    var r = foglio.querySelector('input[name="' + nome + '"][value="' + valore.replace(/"/g, '\\"') + '"]');
+    if (r) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); }
+  }
+  function testo(nome) {
+    var r = foglio.querySelector('input[name="' + nome + '"]:checked');
+    return r ? r.parentElement.querySelector('.scelta__testo').textContent : '';
+  }
+  function aggiorna() {
+    var n = 0, html = '';
+    ['percorso', 'tipologia'].forEach(function (nome) {
+      var r = foglio.querySelector('input[name="' + nome + '"]:checked');
+      if (r && r.value) {
+        n++;
+        html += '<button class="filtro-attivo" type="button" data-togli="' + nome + '">' + testo(nome) +
+                ' <span aria-hidden="true">×</span><span class="solo-sr">, togli il filtro</span></button>';
+      }
+    });
+    if (n > 1) html += '<button class="link-pulsante" type="button" data-togli="tutti">Togli tutti</button>';
+    attivi.innerHTML = html;
+    attivi.hidden = n === 0;
+    nFiltri.textContent = n;
+    nFiltri.hidden = n === 0;
+    ordineAttuale.textContent = testo('ordine');
+    var m = conteggio && conteggio.textContent.match(/(\d+)\s+oper/);
+    if (m) mostraN.textContent = +m[1] === 0 ? 'Nessuna opera: cambia i filtri' : 'Mostra ' + m[1] + (+m[1] === 1 ? ' opera' : ' opere');
+  }
+  attivi.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-togli]');
+    if (!b) return;
+    var cosa = b.getAttribute('data-togli');
+    if (cosa === 'tutti') { scegli('percorso', ''); scegli('tipologia', ''); }
+    else scegli(cosa, '');
+  });
+  foglio.querySelector('[data-azzera]').addEventListener('click', function () { scegli('percorso', ''); scegli('tipologia', ''); });
+  // nell'Ordina basta un tocco: si sceglie e il pannello si chiude
+  foglio.querySelectorAll('input[name="ordine"]').forEach(function (r) {
+    r.addEventListener('change', function () { setTimeout(chiudi, 180); });
+  });
+  foglio.addEventListener('change', function () { setTimeout(aggiorna, 0); });
+  if (conteggio && 'MutationObserver' in window) new MutationObserver(aggiorna).observe(conteggio, { childList: true, characterData: true, subtree: true });
+  aggiorna();
 })();

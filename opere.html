@@ -7,9 +7,9 @@
   <meta name="description" content="Cerca tra le opere del Museo Omero per percorso o tipologia: sculture, modelli architettonici e la Collezione Design da toccare.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/bootstrap-grid.css">
-  <link rel="stylesheet" href="css/main_css/main.css?v=202612221059">
-  <script src="js/main_js/ricerca.js?v=202612221059" defer></script>
-  <script src="js/main_js/main.js?v=202612221059" defer></script>
+  <link rel="stylesheet" href="css/main_css/main.css?v=202612221320">
+  <script src="js/main_js/ricerca.js?v=202612221320" defer></script>
+  <script src="js/main_js/main.js?v=202612221320" defer></script>
 </head>
 <body>
   <a class="salta-contenuto" href="#contenuto">Salta al contenuto</a>
@@ -336,21 +336,34 @@
       <div class="container">
         <div class="row gy-5">
           <div class="col-12 col-lg-3">
-            <div class="filtri">
+            <div class="filtri-cerca">
               <label class="solo-sr" for="cerca">Cerca un'opera</label>
               <div class="campo-ricerca d-flex align-items-center px-3">
                 <input id="cerca" type="search" placeholder="Cerca un'opera">
                 <span aria-hidden="true" class="campo-ricerca__freccia ms-2">→</span>
               </div>
-              <fieldset class="campo filtri-gruppo"><legend class="h3">Percorso</legend><button class="filtri-gruppo__apri" type="button" aria-expanded="false" aria-controls="fg-percorso"><span class="filtri-gruppo__nome">Percorso</span><span class="filtri-gruppo__valore" data-valore-di="percorso">Tutti</span><span class="filtri-gruppo__segno" aria-hidden="true"></span></button><div class="scelte" id="fg-percorso"><label class="scelta"><input type="radio" name="percorso" value="" checked><span>Tutti</span></label><label class="scelta"><input type="radio" name="percorso" value="Ingresso"><span>Ingresso</span></label><label class="scelta"><input type="radio" name="percorso" value="Greco-Romano"><span>Greco‑Romano</span></label><label class="scelta"><input type="radio" name="percorso" value="Mimica del volto"><span>Mimica del volto</span></label><label class="scelta"><input type="radio" name="percorso" value="Ancona"><span>Ancona</span></label><label class="scelta"><input type="radio" name="percorso" value="Medioevo e &#x27;400"><span>Medioevo e '400</span></label><label class="scelta"><input type="radio" name="percorso" value="Dipinti"><span>Dipinti</span></label><label class="scelta"><input type="radio" name="percorso" value="Rinascimento"><span>Rinascimento</span></label><label class="scelta"><input type="radio" name="percorso" value="Movimento scolpito"><span>Movimento scolpito</span></label><label class="scelta"><input type="radio" name="percorso" value="&#x27;900 e Contemporaneo"><span>'900 e Contemporaneo</span></label><label class="scelta"><input type="radio" name="percorso" value="Collezione design"><span>Collezione design</span></label><label class="scelta"><input type="radio" name="percorso" value="Deposito"><span>Deposito</span></label></div></fieldset>
-              <fieldset class="campo filtri-gruppo"><legend class="h3">Tipo</legend><button class="filtri-gruppo__apri" type="button" aria-expanded="false" aria-controls="fg-tipologia"><span class="filtri-gruppo__nome">Tipo</span><span class="filtri-gruppo__valore" data-valore-di="tipologia">Tutti</span><span class="filtri-gruppo__segno" aria-hidden="true"></span></button><div class="scelte" id="fg-tipologia"><label class="scelta"><input type="radio" name="tipologia" value="" checked><span>Tutti</span></label><label class="scelta"><input type="radio" name="tipologia" value="Copie di capolavori"><span>Copie di capolavori</span></label><label class="scelta"><input type="radio" name="tipologia" value="Opere originali"><span>Opere originali</span></label><label class="scelta"><input type="radio" name="tipologia" value="Architetture in scala"><span>Architetture in scala</span></label><label class="scelta"><input type="radio" name="tipologia" value="Design"><span>Design</span></label></div></fieldset>
-              <fieldset class="campo filtri-gruppo"><legend class="h3">Ordina</legend><button class="filtri-gruppo__apri" type="button" aria-expanded="false" aria-controls="fg-ordine"><span class="filtri-gruppo__nome">Ordina</span><span class="filtri-gruppo__valore" data-valore-di="ordine">Come nel museo</span><span class="filtri-gruppo__segno" aria-hidden="true"></span></button><div class="scelte" id="fg-ordine">
-                <label class="scelta"><input type="radio" name="ordine" value="museo" checked><span>Come nel museo</span></label>
-                <label class="scelta"><input type="radio" name="ordine" value="az"><span>Dalla A alla Z</span></label>
-                <label class="scelta"><input type="radio" name="ordine" value="recenti"><span>Dalla più recente</span></label>
-                <label class="scelta"><input type="radio" name="ordine" value="antiche"><span>Dalla più antica</span></label>
-              </div></fieldset>
             </div>
+            <div class="filtri-barra">
+              <button class="filtri-barra__bottone" type="button" data-apri-foglio="filtri" aria-controls="filtri-foglio" aria-expanded="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>Filtri</span><span class="filtri-barra__n" data-n-filtri hidden></span></button>
+              <button class="filtri-barra__bottone" type="button" data-apri-foglio="ordina" aria-controls="filtri-foglio" aria-expanded="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg><span class="solo-sr">Ordina: </span><span data-ordine-attuale>Come nel museo</span></button>
+            </div>
+            <div class="filtri-attivi" data-filtri-attivi hidden></div>
+            <div class="filtri" id="filtri-foglio" aria-labelledby="filtri-foglio-titolo">
+              <div class="filtri__testa">
+                <p class="filtri__titolo" id="filtri-foglio-titolo" data-titolo-foglio>Filtri</p>
+                <button class="filtri__chiudi" type="button" data-chiudi-foglio aria-label="Chiudi"><span aria-hidden="true">×</span></button>
+              </div>
+              <div class="filtri__corpo">
+                <fieldset class="campo filtri-gruppo filtri-gruppo--percorso"><legend class="h3">Percorso</legend><div class="scelte"><label class="scelta"><input type="radio" name="percorso" value="" checked><span><span class="scelta__testo">Tutti</span><span class="scelta__n">263</span></span></label><label class="scelta"><input type="radio" name="percorso" value="Ingresso"><span><span class="scelta__testo">Ingresso</span><span class="scelta__n">4</span></span></label><label class="scelta"><input type="radio" name="percorso" value="Greco-Romano"><span><span class="scelta__testo">Greco‑Romano</span><span class="scelta__n">30</span></span></label><label class="scelta"><input type="radio" name="percorso" value="Mimica del volto"><span><span class="scelta__testo">Mimica del volto</span><span class="scelta__n">16</span></span></label><label class="scelta"><input type="radio" name="percorso" value="Ancona"><span><span class="scelta__testo">Ancona</span><span class="scelta__n">7</span></span></label><label class="scelta"><input type="radio" name="percorso" value="Medioevo e &#x27;400"><span><span class="scelta__testo">Medioevo e '400</span><span class="scelta__n">15</span></span></label><label class="scelta"><input type="radio" name="percorso" value="Dipinti"><span><span class="scelta__testo">Dipinti</span><span class="scelta__n">5</span></span></label><label class="scelta"><input type="radio" name="percorso" value="Rinascimento"><span><span class="scelta__testo">Rinascimento</span><span class="scelta__n">13</span></span></label><label class="scelta"><input type="radio" name="percorso" value="Movimento scolpito"><span><span class="scelta__testo">Movimento scolpito</span><span class="scelta__n">14</span></span></label><label class="scelta"><input type="radio" name="percorso" value="&#x27;900 e Contemporaneo"><span><span class="scelta__testo">'900 e Contemporaneo</span><span class="scelta__n">65</span></span></label><label class="scelta"><input type="radio" name="percorso" value="Collezione design"><span><span class="scelta__testo">Collezione design</span><span class="scelta__n">32</span></span></label><label class="scelta"><input type="radio" name="percorso" value="Deposito"><span><span class="scelta__testo">Deposito</span><span class="scelta__n">62</span></span></label></div></fieldset>
+                <fieldset class="campo filtri-gruppo filtri-gruppo--tipologia"><legend class="h3">Tipo</legend><div class="scelte"><label class="scelta"><input type="radio" name="tipologia" value="" checked><span><span class="scelta__testo">Tutti</span><span class="scelta__n">263</span></span></label><label class="scelta"><input type="radio" name="tipologia" value="Copie di capolavori"><span><span class="scelta__testo">Copie di capolavori</span><span class="scelta__n">106</span></span></label><label class="scelta"><input type="radio" name="tipologia" value="Opere originali"><span><span class="scelta__testo">Opere originali</span><span class="scelta__n">105</span></span></label><label class="scelta"><input type="radio" name="tipologia" value="Architetture in scala"><span><span class="scelta__testo">Architetture in scala</span><span class="scelta__n">20</span></span></label><label class="scelta"><input type="radio" name="tipologia" value="Design"><span><span class="scelta__testo">Design</span><span class="scelta__n">32</span></span></label></div></fieldset>
+                <fieldset class="campo filtri-gruppo filtri-gruppo--ordine"><legend class="h3">Ordina</legend><div class="scelte"><label class="scelta"><input type="radio" name="ordine" value="museo" checked><span><span class="scelta__testo">Come nel museo</span></span></label><label class="scelta"><input type="radio" name="ordine" value="az"><span><span class="scelta__testo">Dalla A alla Z</span></span></label><label class="scelta"><input type="radio" name="ordine" value="recenti"><span><span class="scelta__testo">Dalla più recente</span></span></label><label class="scelta"><input type="radio" name="ordine" value="antiche"><span><span class="scelta__testo">Dalla più antica</span></span></label></div></fieldset>
+              </div>
+              <div class="filtri__piede">
+                <button class="link-pulsante" type="button" data-azzera>Azzera</button>
+                <button class="bottone" type="button" data-chiudi-foglio data-mostra-n>Mostra le opere</button>
+              </div>
+            </div>
+            <div class="filtri-velo" data-chiudi-foglio hidden></div>
           </div>
           <div class="col-12 col-lg-9">
             <p class="pretitolo pretitolo--grigio" data-conteggio aria-live="polite">Tutte le opere · 263 opere</p>
