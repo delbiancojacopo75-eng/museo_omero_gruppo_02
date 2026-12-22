@@ -1008,17 +1008,49 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 })();
 
-/* ---------- "← Indietro": torna alla pagina da cui arrivi davvero (se è del sito) ---------- */
+/* ---------- BRICIOLE: "← Indietro" (desktop) e "‹ pagina" (telefono) ----------
+   Se arrivi da un'altra pagina del sito, il link porta lì e ne mostra il nome
+   (con history.back: restano filtri e punto di scorrimento). Se arrivi da fuori,
+   da un segnalibro o tornando indietro, porta alla pagina madre. */
 (function () {
-  var link = document.querySelector('.briciole__indietro');
-  if (!link) return;
-  var ref = document.referrer;
-  var stessoSito = false;
-  try { stessoSito = ref && new URL(ref).origin === location.origin && ref.split('#')[0] !== location.href.split('#')[0]; } catch (e) {}
-  if (location.protocol === 'file:' && ref) stessoSito = ref.split('#')[0] !== location.href.split('#')[0];
-  if (stessoSito && history.length > 1) {
-    link.addEventListener('click', function (e) { e.preventDefault(); history.back(); });
+  var CHIAVE = 'mo-percorso';
+  var qui = location.pathname.split('/').pop() || 'index.html';
+  var bric = document.querySelector('.briciole');
+  var nome = bric ? bric.getAttribute('data-pagina') : 'Home';
+  if (!nome) { var h = document.querySelector('h1'); nome = h ? h.textContent.trim() : document.title; }
+  nome = nome.replace(/\s+/g, ' ');
+  if (nome.length > 34) nome = nome.slice(0, 32).replace(/\s+\S*$/, '') + '…';
+
+  var dati = null;
+  try { dati = JSON.parse(sessionStorage.getItem(CHIAVE)); } catch (e) {}
+  var nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
+  var precedente = null;
+  if (dati && dati.corrente) {
+    if (dati.corrente.url === qui) precedente = dati.precedente;            // ricarica della stessa pagina
+    else if (nav.type !== 'back_forward') precedente = dati.corrente;
   }
+  try { sessionStorage.setItem(CHIAVE, JSON.stringify({ corrente: { url: qui, nome: nome }, precedente: precedente })); } catch (e) {}
+  // all'uscita ricorda anche i filtri dell'indirizzo (?percorso=…)
+  window.addEventListener('pagehide', function () {
+    try {
+      var d = JSON.parse(sessionStorage.getItem(CHIAVE));
+      if (d && d.corrente && d.corrente.url === qui) { d.corrente.href = qui + location.search; sessionStorage.setItem(CHIAVE, JSON.stringify(d)); }
+    } catch (e) {}
+  });
+
+  if (!bric || !precedente || precedente.url === qui) return;
+  var dalReferrer = document.referrer && document.referrer.split('#')[0].split('?')[0].split('/').pop() === precedente.url;
+  function torna(e) {
+    if (dalReferrer && history.length > 1) { e.preventDefault(); history.back(); }
+  }
+  var su = bric.querySelector('[data-su]');
+  if (su) {
+    su.href = precedente.href || precedente.url;
+    su.querySelector('[data-su-testo]').textContent = precedente.nome;
+    su.addEventListener('click', torna);
+  }
+  var indietro = bric.querySelector('.briciole__indietro');
+  if (indietro) { indietro.href = precedente.href || precedente.url; indietro.addEventListener('click', torna); }
 })();
 
 /* ---------- VISITE: "Prenota questa visita" sceglie già l'attività nel modulo della pagina ---------- */
@@ -1118,4 +1150,34 @@ document.addEventListener('DOMContentLoaded', function () {
   foglio.addEventListener('change', function () { setTimeout(aggiorna, 0); });
   if (conteggio && 'MutationObserver' in window) new MutationObserver(aggiorna).observe(conteggio, { childList: true, characterData: true, subtree: true });
   aggiorna();
+})();
+
+
+/* ---------- OPERE: i filtri restano nell'indirizzo (?percorso=…&tipologia=…&ordine=…),
+   così tornando indietro da una scheda li ritrovi uguali ---------- */
+(function () {
+  if (!document.querySelector('[data-opere]')) return;
+  var NOMI = ['percorso', 'tipologia', 'ordine'];
+  var par = new URLSearchParams(location.search);
+  NOMI.forEach(function (n) {
+    var v = par.get(n);
+    if (v === null) return;
+    var r = Array.prototype.find.call(document.querySelectorAll('input[name="' + n + '"]'), function (x) { return x.value === v; });
+    if (r && !r.checked) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); }
+  });
+  function salva() {
+    var p = new URLSearchParams(location.search);
+    NOMI.forEach(function (n) {
+      var r = document.querySelector('input[name="' + n + '"]:checked');
+      var v = r ? r.value : '';
+      if (v && !(n === 'ordine' && v === 'museo')) p.set(n, v); else p.delete(n);
+    });
+    var cerca = document.getElementById('cerca');
+    if (cerca && cerca.value.trim()) p.set('q', cerca.value.trim()); else p.delete('q');
+    var q = p.toString();
+    history.replaceState(history.state, '', location.pathname + (q ? '?' + q : '') + location.hash);
+  }
+  document.querySelectorAll('input[name="percorso"], input[name="tipologia"], input[name="ordine"]').forEach(function (r) { r.addEventListener('change', salva); });
+  var c = document.getElementById('cerca');
+  if (c) c.addEventListener('input', salva);
 })();

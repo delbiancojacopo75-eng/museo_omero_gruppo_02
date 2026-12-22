@@ -5559,3 +5559,38 @@ img[src*="evento_seminario"] { object-position: 0% 50%; }
   .filtri .scelta input:checked + span { border-color: #ece8e1; }
   .filtri-attivi .link-pulsante { align-self: center; margin-left: 4px; }
 }
+
+/* --------------------------------------------------------------------------
+   58. BRICIOLE su telefono e tablet: una sola riga "‹ pagina", grande e chiara
+   -------------------------------------------------------------------------- */
+.briciole__mobile { display: none; }
+
+@media (max-width: 991.98px) {
+  .briciole { padding: 0; }
+  .briciole__percorso { display: none; }
+  .briciole__mobile { display: block; min-width: 0; }
+
+  .briciole__su {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 48px;
+    margin-left: -4px;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: var(--peso-semibold);
+    text-decoration: none;
+  }
+  .briciole__su svg { flex: 0 0 18px; color: #f0503f; }
+  .briciole__su [data-su-testo] {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    text-decoration: underline;
+    text-decoration-color: rgba(255, 255, 255, 0.35);
+    text-underline-offset: 4px;
+  }
+  .briciole__su:hover [data-su-testo],
+  .briciole__su:focus-visible [data-su-testo] { text-decoration-color: currentColor; }
+  .briciole__su:focus-visible { outline: var(--focus); outline-offset: 2px; }
+}
