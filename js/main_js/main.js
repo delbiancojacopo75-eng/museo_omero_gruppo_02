@@ -1300,7 +1300,7 @@ document.addEventListener('DOMContentLoaded', function () {
       if (t) t.focus();
       pannello.addEventListener('click', function (e) {
         var f = e.target.closest('[data-mese]');
-        if (f && !f.disabled) { vista.setMonth(vista.getMonth() + parseInt(f.getAttribute('data-mese'), 10)); var x = disegna(); if (x) x.focus(); return; }
+        if (f && !f.disabled) { e.stopPropagation(); var dir = f.getAttribute('data-mese'); vista.setMonth(vista.getMonth() + parseInt(dir, 10)); disegna(); var stessa = pannello.querySelector('[data-mese="' + dir + '"]'); (stessa && !stessa.disabled ? stessa : pannello.querySelector('[data-mese]:not(:disabled)')).focus(); return; }
         var b = e.target.closest('[data-giorno]');
         if (b && !b.disabled) scegli(b.getAttribute('data-giorno'));
       });
@@ -1335,7 +1335,8 @@ document.addEventListener('DOMContentLoaded', function () {
       chiudi(true);
     }
     campo.addEventListener('click', function () { pannello ? chiudi(false) : apri(); });
-    document.addEventListener('click', function (e) { if (pannello && !cal.contains(e.target)) chiudi(false); });
+    // chiude solo se tocchi davvero fuori (il bottone del mese viene ridisegnato: non conta come "fuori")
+    document.addEventListener('click', function (e) { if (pannello && e.target.isConnected && !cal.contains(e.target)) chiudi(false); });
     // se si invia il modulo senza data: messaggio vicino al campo, niente fumetto del browser
     nativo.addEventListener('invalid', function (e) {
       e.preventDefault();
