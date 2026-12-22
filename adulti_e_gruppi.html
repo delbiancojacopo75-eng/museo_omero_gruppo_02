@@ -7,9 +7,9 @@
   <meta name="description" content="Visite guidate tattili per gruppi organizzati, associazioni, centri anziani e aziende al Museo Omero: tariffe e modulo di richiesta.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/bootstrap-grid.css">
-  <link rel="stylesheet" href="css/main_css/main.css?v=202612221411">
-  <script src="js/main_js/ricerca.js?v=202612221411" defer></script>
-  <script src="js/main_js/main.js?v=202612221411" defer></script>
+  <link rel="stylesheet" href="css/main_css/main.css?v=202612221414">
+  <script src="js/main_js/ricerca.js?v=202612221414" defer></script>
+  <script src="js/main_js/main.js?v=202612221414" defer></script>
 </head>
 <body>
   <a class="salta-contenuto" href="#contenuto">Salta al contenuto</a>
@@ -355,7 +355,7 @@
               <h2>Richiedi una visita</h2>
               <p>Compila il modulo: ti ricontattiamo per concordare data e orario.</p>
               <form class="modulo" data-modulo data-esito="Grazie! Abbiamo ricevuto la tua richiesta: ti ricontattiamo per concordare data e orario." novalidate>
-                <div class="campo"><label for="ente">Ente o gruppo</label><input id="ente" name="ente" type="text" required autocomplete="organization"></div><div class="campo"><label for="referente">Referente</label><input id="referente" name="referente" type="text" required autocomplete="name"></div><div class="campo"><label for="email">E‑mail</label><input id="email" name="email" type="email" required autocomplete="email"></div><div class="campo"><label for="partecipanti">Numero di partecipanti</label><input id="partecipanti" name="partecipanti" type="number" required></div><div class="campo"><label for="data">Data preferita</label><input id="data" name="data" type="date" required></div><div class="campo"><label for="note">Note</label><textarea id="note" name="note"></textarea></div><label class="consenso"><input type="checkbox" name="privacy" required><span>Ho letto l'informativa privacy e acconsento al trattamento dei dati</span></label>
+                <div class="campo"><label for="ente">Ente o gruppo</label><input id="ente" name="ente" type="text" required autocomplete="organization"></div><div class="campo"><label for="referente">Referente</label><input id="referente" name="referente" type="text" required autocomplete="name"></div><div class="campo"><label for="email">E‑mail</label><input id="email" name="email" type="email" required autocomplete="email"></div><div class="campo"><label for="partecipanti">Numero di partecipanti</label><div class="contatore"><button class="contatore__bottone" type="button" data-meno aria-controls="partecipanti" aria-label="Uno in meno"><span aria-hidden="true">−</span></button><input id="partecipanti" name="partecipanti" type="number" inputmode="numeric" min="1" max="60" value="1" required><button class="contatore__bottone" type="button" data-piu aria-controls="partecipanti" aria-label="Uno in più"><span aria-hidden="true">+</span></button></div></div><div class="campo"><span class="campo__etichetta" id="data-etichetta">Data preferita</span><div class="calendario" data-calendario><button class="calendario__campo" type="button" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="data-etichetta data-testo"><span class="calendario__testo" id="data-testo" data-cal-testo>Scegli una data</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button><input class="calendario__nativo" id="data" name="data" type="date" required tabindex="-1"><p class="calendario__errore" data-cal-errore hidden>Scegli una data dal calendario.</p></div></div><div class="campo"><label for="note">Note</label><textarea id="note" name="note"></textarea></div><label class="consenso"><input type="checkbox" name="privacy" required><span>Ho letto l'informativa privacy e acconsento al trattamento dei dati</span></label>
                 <p><button class="bottone" type="submit">Invia richiesta <span aria-hidden="true">→</span></button></p>
               </form>
             </div>

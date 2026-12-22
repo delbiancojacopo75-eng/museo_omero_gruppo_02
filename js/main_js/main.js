@@ -1209,3 +1209,139 @@ document.addEventListener('DOMContentLoaded', function () {
   var c = document.getElementById('cerca');
   if (c) c.addEventListener('input', salva);
 })();
+
+/* ---------- MODULI: contatore "− 2 +" ---------- */
+(function () {
+  document.querySelectorAll('.contatore').forEach(function (c) {
+    var input = c.querySelector('input');
+    var meno = c.querySelector('[data-meno]'), piu = c.querySelector('[data-piu]');
+    var min = parseInt(input.min || '1', 10), max = parseInt(input.max || '99', 10);
+    function stato() {
+      var v = parseInt(input.value, 10) || 0;
+      meno.disabled = v <= min;
+      piu.disabled = v >= max;
+    }
+    function cambia(d) {
+      var v = (parseInt(input.value, 10) || min) + d;
+      input.value = Math.max(min, Math.min(max, v));
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      stato();
+    }
+    meno.addEventListener('click', function () { cambia(-1); });
+    piu.addEventListener('click', function () { cambia(1); });
+    input.addEventListener('input', stato);
+    input.addEventListener('blur', function () { if (input.value !== '') cambia(0); });
+    stato();
+  });
+})();
+
+/* ---------- MODULI: calendario per la data ----------
+   Si apre toccando il campo. Non si possono scegliere i giorni passati, oggi,
+   i lunedì (museo chiuso) e i giorni di chiusura (24, 25 e 31 dicembre). */
+(function () {
+  var MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
+  var GIORNI = ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'];
+  function iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function chiuso(d) {
+    var m = d.getMonth() + 1, g = d.getDate();
+    return d.getDay() === 1 || (m === 12 && (g === 24 || g === 25 || g === 31));
+  }
+  var oggi = new Date(); oggi.setHours(0, 0, 0, 0);
+  var primo = new Date(oggi); primo.setDate(primo.getDate() + 1);           // da domani
+  var ultimo = new Date(oggi); ultimo.setMonth(ultimo.getMonth() + 6);      // fino a 6 mesi
+
+  document.querySelectorAll('[data-calendario]').forEach(function (cal) {
+    var campo = cal.querySelector('.calendario__campo');
+    var testo = cal.querySelector('[data-cal-testo]');
+    var nativo = cal.querySelector('input[type="date"]');
+    var errore = cal.querySelector('[data-cal-errore]');
+    nativo.min = iso(primo); nativo.max = iso(ultimo);
+    var scelta = null, vista = new Date(primo.getFullYear(), primo.getMonth(), 1), pannello = null;
+
+    function giornoValido(d) { return d >= primo && d <= ultimo && !chiuso(d); }
+
+    function disegna(fuoco) {
+      var y = vista.getFullYear(), m = vista.getMonth();
+      var html = '<div class="calendario__testa">' +
+        '<button type="button" class="calendario__freccia" data-mese="-1" aria-label="Mese precedente"' + (new Date(y, m, 1) <= new Date(primo.getFullYear(), primo.getMonth(), 1) ? ' disabled' : '') + '>←</button>' +
+        '<p class="calendario__mese" aria-live="polite">' + MESI[m] + ' ' + y + '</p>' +
+        '<button type="button" class="calendario__freccia" data-mese="1" aria-label="Mese successivo"' + (new Date(y, m + 1, 1) > ultimo ? ' disabled' : '') + '>→</button></div>' +
+        '<div class="calendario__griglia" role="grid">';
+      ['L', 'M', 'M', 'G', 'V', 'S', 'D'].forEach(function (s, i) {
+        html += '<span class="calendario__sett" aria-hidden="true">' + s + '</span>';
+      });
+      var inizio = (new Date(y, m, 1).getDay() + 6) % 7;                    // lunedì = 0
+      for (var i = 0; i < inizio; i++) html += '<span></span>';
+      var n = new Date(y, m + 1, 0).getDate();
+      for (var g = 1; g <= n; g++) {
+        var d = new Date(y, m, g), ok = giornoValido(d), sel = scelta && iso(d) === iso(scelta);
+        html += '<button type="button" class="calendario__giorno' + (iso(d) === iso(oggi) ? ' oggi' : '') + '" data-giorno="' + iso(d) + '"' +
+          ' aria-label="' + GIORNI[d.getDay()] + ' ' + g + ' ' + MESI[m] + (ok ? '' : (chiuso(d) && d >= primo ? ', museo chiuso' : ', non disponibile')) + '"' +
+          (sel ? ' aria-pressed="true"' : ' aria-pressed="false"') + (ok ? '' : ' disabled') + ' tabindex="-1">' + g + '</button>';
+      }
+      html += '</div><p class="calendario__nota">Il lunedì e il 24, 25 e 31 dicembre il museo è chiuso.</p>';
+      pannello.innerHTML = html;
+      var target = fuoco && pannello.querySelector('[data-giorno="' + fuoco + '"]:not(:disabled)');
+      if (!target) target = pannello.querySelector('[aria-pressed="true"]') || pannello.querySelector('.calendario__giorno:not(:disabled)');
+      if (target) target.tabIndex = 0;
+      return target;
+    }
+
+    function apri() {
+      if (pannello) return;
+      pannello = document.createElement('div');
+      pannello.className = 'calendario__pannello';
+      pannello.setAttribute('role', 'dialog');
+      pannello.setAttribute('aria-label', 'Scegli la data');
+      cal.appendChild(pannello);
+      if (scelta) vista = new Date(scelta.getFullYear(), scelta.getMonth(), 1);
+      var t = disegna();
+      campo.setAttribute('aria-expanded', 'true');
+      if (t) t.focus();
+      pannello.addEventListener('click', function (e) {
+        var f = e.target.closest('[data-mese]');
+        if (f && !f.disabled) { vista.setMonth(vista.getMonth() + parseInt(f.getAttribute('data-mese'), 10)); var x = disegna(); if (x) x.focus(); return; }
+        var b = e.target.closest('[data-giorno]');
+        if (b && !b.disabled) scegli(b.getAttribute('data-giorno'));
+      });
+      pannello.addEventListener('keydown', function (e) {
+        var b = e.target.closest('[data-giorno]');
+        var passi = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key];
+        if (b && passi) {
+          e.preventDefault();
+          var p = b.getAttribute('data-giorno').split('-');
+          var d = new Date(+p[0], +p[1] - 1, +p[2] + passi);
+          for (var k = 0; k < 40 && !giornoValido(d) && d >= primo && d <= ultimo; k++) d.setDate(d.getDate() + (passi > 0 ? 1 : -1));
+          if (!giornoValido(d)) return;
+          if (d.getMonth() !== vista.getMonth()) vista = new Date(d.getFullYear(), d.getMonth(), 1);
+          var x = disegna(iso(d)); if (x) x.focus();
+        }
+        if (e.key === 'Escape') { e.preventDefault(); chiudi(true); }
+      });
+    }
+    function chiudi(fuoco) {
+      if (!pannello) return;
+      pannello.remove(); pannello = null;
+      campo.setAttribute('aria-expanded', 'false');
+      if (fuoco) campo.focus();
+    }
+    function scegli(v) {
+      var p = v.split('-');
+      scelta = new Date(+p[0], +p[1] - 1, +p[2]);
+      nativo.value = v;
+      testo.textContent = GIORNI[scelta.getDay()] + ' ' + scelta.getDate() + ' ' + MESI[scelta.getMonth()] + ' ' + scelta.getFullYear();
+      campo.classList.add('scelto');
+      cal.classList.remove('errore'); errore.hidden = true;
+      chiudi(true);
+    }
+    campo.addEventListener('click', function () { pannello ? chiudi(false) : apri(); });
+    document.addEventListener('click', function (e) { if (pannello && !cal.contains(e.target)) chiudi(false); });
+    // se si invia il modulo senza data: messaggio vicino al campo, niente fumetto del browser
+    nativo.addEventListener('invalid', function (e) {
+      e.preventDefault();
+      cal.classList.add('errore'); errore.hidden = false;
+      campo.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      setTimeout(function () { campo.focus({ preventScroll: true }); }, 300);
+    });
+  });
+})();
