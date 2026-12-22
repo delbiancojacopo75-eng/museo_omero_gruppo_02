@@ -198,11 +198,24 @@ document.addEventListener('DOMContentLoaded', function () {
       lista.appendChild(copia);
     });
 
-    var velocita = 0.6;           // pixel per fotogramma (circa 36 px al secondo)
+    // Velocità in pixel al secondo (non per fotogramma): resta uguale anche se il computer rallenta.
+    // Quando ci passi sopra rallenta e si ferma dolcemente, e riparte allo stesso modo.
+    var PX_AL_SECONDO = 36;
+    var velocita = 0;
     var posizione = 0;
     var sopra = false;            // mouse, focus o dito sul carosello
     var inVista = false;
     var fermato = menoMovimento;  // con "meno movimento" parte fermo
+    var ultimo = null;
+    // Desktop: la fila si sposta con transform (sub-pixel, fluido) invece che con scrollLeft (a scatti di 1 px)
+    var fluido = window.matchMedia('(min-width: 992px) and (hover: hover)').matches;
+    var giroCompleto = 0;
+    function misura() { giroCompleto = lista.children[originali.length].offsetLeft - lista.children[0].offsetLeft; }
+    if (fluido) {
+      lista.classList.add('scorrimento--fluido');
+      misura();
+      window.addEventListener('resize', misura);
+    }
 
     function aggiornaBottone() {
       if (!bottone) return;
@@ -211,13 +224,25 @@ document.addEventListener('DOMContentLoaded', function () {
     }
     aggiornaBottone();
 
-    function giro() {
-      if (!sopra && inVista && !fermato) {
-        var meta = lista.scrollWidth / 2;
-        if (Math.abs(lista.scrollLeft - posizione) > 2) posizione = lista.scrollLeft; // scroll a mano
-        posizione += velocita;
-        if (posizione >= meta) posizione -= meta;
-        lista.scrollLeft = posizione;
+    function giro(t) {
+      if (ultimo === null) ultimo = t;
+      var dt = Math.min(64, t - ultimo) / 1000;
+      ultimo = t;
+      var meta = (!sopra && inVista && !fermato) ? PX_AL_SECONDO : 0;
+      velocita += (meta - velocita) * Math.min(1, dt * 4);     // accelera e frena in circa mezzo secondo
+      if (velocita > 0.05 || velocita < -0.05) {
+        if (fluido) {
+          if (!giroCompleto) misura();
+          posizione += velocita * dt;
+          if (posizione >= giroCompleto) posizione -= giroCompleto;
+          lista.style.setProperty('--scorri', (-posizione).toFixed(2) + 'px');
+        } else {
+          var mezzo = lista.scrollWidth / 2;
+          if (Math.abs(lista.scrollLeft - posizione) > 2) posizione = lista.scrollLeft; // scroll a mano
+          posizione += velocita * dt;
+          if (posizione >= mezzo) posizione -= mezzo;
+          lista.scrollLeft = posizione;
+        }
       }
       window.requestAnimationFrame(giro);
     }
@@ -226,7 +251,10 @@ document.addEventListener('DOMContentLoaded', function () {
       lista.addEventListener(ev, function () { sopra = true; }, { passive: true });
     });
     ['mouseleave', 'focusout', 'touchend'].forEach(function (ev) {
-      lista.addEventListener(ev, function () { sopra = false; posizione = lista.scrollLeft; }, { passive: true });
+      lista.addEventListener(ev, function () {
+        sopra = false;
+        if (fluido) lista.scrollLeft = 0; else posizione = lista.scrollLeft;
+      }, { passive: true });
     });
 
     if (bottone) {

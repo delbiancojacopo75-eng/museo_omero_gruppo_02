@@ -5594,3 +5594,31 @@ img[src*="evento_seminario"] { object-position: 0% 50%; }
   .briciole__su:focus-visible [data-su-testo] { text-decoration-color: currentColor; }
   .briciole__su:focus-visible { outline: var(--focus); outline-offset: 2px; }
 }
+
+/* 59. ESPLORA IL MUSEO: righe tutte uguali (foto, titolo, descrizione, link) */
+.riga-esplora .blocco-foto {
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.riga-esplora .blocco-testo { justify-content: center; }
+.riga-esplora .blocco-testo p { margin-top: 12px; }
+
+@media (max-width: 991.98px) {
+  .riga-esplora.sezione { padding: 40px 0; }
+  .riga-esplora .row { --bs-gutter-y: 20px; }
+  .riga-esplora .blocco-foto { aspect-ratio: 3 / 2; }
+}
+
+/* 60. HOME, opere che scorrono (desktop): movimento fluido con transform */
+.scorrimento--fluido {
+  overflow: hidden;
+  scroll-snap-type: none;
+}
+.scorrimento--fluido > li {
+  transform: translate3d(var(--scorri, 0px), 0, 0);
+  will-change: transform;
+  backface-visibility: hidden;
+}
