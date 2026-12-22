@@ -5313,3 +5313,86 @@ img[src*="evento_seminario"] { object-position: 0% 50%; }
 @media (min-width: 768px) {
   .evento-testa .tabella__riga { grid-template-columns: 130px 1fr; }
 }
+
+/* --------------------------------------------------------------------------
+   57. OPERE su telefono: Percorso, Tipo e Ordina a fisarmonica,
+       così le opere si vedono subito e i filtri si aprono solo quando servono
+   -------------------------------------------------------------------------- */
+.filtri-gruppo__apri { display: none; }
+
+@media (max-width: 991.98px) {
+  .filtri { margin-bottom: var(--spazio-6); }
+
+  fieldset.filtri-gruppo,
+  .filtri-gruppo {
+    margin-top: 0;
+    border-bottom: 1px solid #d9d4cc;
+  }
+
+  .filtri .campo-ricerca { margin-bottom: var(--spazio-4); }
+
+  .filtri-gruppo legend {
+    position: absolute;
+    width: 1px; height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .filtri-gruppo__apri {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 56px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .filtri-gruppo__nome {
+    font-family: var(--font-titoli);
+    font-weight: var(--peso-titoli-medio);
+    font-size: 19px;
+  }
+
+  .filtri-gruppo__valore {
+    margin-left: auto;
+    color: var(--accento);
+    font-weight: var(--peso-semibold);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 55%;
+  }
+
+  .filtri-gruppo__segno {
+    position: relative;
+    flex: 0 0 16px;
+    height: 16px;
+  }
+  .filtri-gruppo__segno::before,
+  .filtri-gruppo__segno::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; top: 7px;
+    height: 2px;
+    background: currentColor;
+    transition: transform 250ms var(--easing-entrata);
+  }
+  .filtri-gruppo__segno::after { transform: rotate(90deg); }
+  .filtri-gruppo__apri[aria-expanded="true"] .filtri-gruppo__segno::after { transform: rotate(0deg); }
+
+  .filtri-gruppo .scelte {
+    display: none;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 4px 0 18px;
+  }
+  .filtri-gruppo.aperto .scelte { display: flex; }
+}

@@ -1032,3 +1032,27 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 })();
+
+/* ---------- OPERE su telefono: filtri a fisarmonica ---------- */
+(function () {
+  var bottoni = document.querySelectorAll('.filtri-gruppo__apri');
+  if (!bottoni.length) return;
+  function chiudi(f) { f.classList.remove('aperto'); f.querySelector('.filtri-gruppo__apri').setAttribute('aria-expanded', 'false'); }
+  bottoni.forEach(function (b) {
+    var gruppo = b.closest('.filtri-gruppo');
+    b.addEventListener('click', function () {
+      var apri = !gruppo.classList.contains('aperto');
+      document.querySelectorAll('.filtri-gruppo.aperto').forEach(chiudi);
+      if (apri) { gruppo.classList.add('aperto'); b.setAttribute('aria-expanded', 'true'); }
+    });
+    // scelta fatta: aggiorna il valore mostrato e richiudi, così si torna a vedere le opere
+    gruppo.querySelectorAll('input').forEach(function (i) {
+      i.addEventListener('change', function () {
+        var v = gruppo.querySelector('[data-valore-di]');
+        var t = i.parentElement.querySelector('span');
+        if (v && t) v.textContent = t.textContent;
+        if (window.matchMedia('(max-width: 991.98px)').matches) chiudi(gruppo);
+      });
+    });
+  });
+})();
