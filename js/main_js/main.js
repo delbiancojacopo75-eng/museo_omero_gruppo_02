@@ -759,21 +759,12 @@ document.addEventListener('DOMContentLoaded', function () {
   var citazione = document.querySelector('[data-citazione]');
   var largo = window.matchMedia('(min-width: 992px)');
 
-  function avanzamento(el, inizio, fine) {
-    var r = el.getBoundingClientRect();
-    var h = window.innerHeight;
-    var tot = r.height - h * (fine || 0) + h * (inizio || 0);
-    var p = (h * (inizio || 0) - r.top) / tot;
-    return Math.max(0, Math.min(1, p));
-  }
-
   if (avvicina && menoMovimento) avvicina.classList.add('in-vista');
   if (citazione && menoMovimento) citazione.style.setProperty('--p', '1');
   if ((avvicina || linea || citazione) && !menoMovimento) {
     var inAttesa = false;
     function aggiorna() {
       inAttesa = false;
-      if (avvicina) avvicina.style.setProperty('--p', avanzamento(avvicina, 0, 1).toFixed(3));
       if (avvicina) avvicina.classList.toggle('in-vista', avvicina.getBoundingClientRect().top < window.innerHeight * 0.75);
       if (linea) {
         // la punta della linea sta sempre a metà schermo: non si perde mai
@@ -797,6 +788,69 @@ document.addEventListener('DOMContentLoaded', function () {
     window.addEventListener('resize', aggiorna);
     aggiorna();
   }
+
+  /* Cartello "Vietato non toccare": si entra dentro al "non".
+     Da fermo: la scritta cresce piano e alla fine il "non" si solleva e si scuote, poi si riparte. Invita a tirare su.
+     Scorrendo: lo zoom parte dal primo pixel, segue il gesto in modo morbido e tiene il "non" al centro dello schermo. */
+  if (avvicina && !menoMovimento) (function () {
+    var titolo = avvicina.querySelector('.cartello__titolo'), non = avvicina.querySelector('.cartello__non'), fermo = titolo.parentElement;
+    var touch = window.matchMedia('(hover: none)').matches;
+    var CRESCITA = 3.4, RITORNO = 1.5, ATTESA = 1.7;     // secondi: quanto cresce, quanto torna, attesa dopo l'ingresso
+    var AMPIEZZA = touch ? 0.13 : 0.10, ZOOM = touch ? 16 : 13;
+    var p = 0, ultimo = null, attivo = false, daFermo = 0, dx = 0, dy = 0;
+
+    function morbido(x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
+    function arrivo() {
+      var r = avvicina.getBoundingClientRect(), alto = fermo.offsetHeight, testa = window.innerHeight - alto;
+      return Math.max(0, Math.min(1, (testa - r.top) / Math.max(1, r.height - alto)));
+    }
+    function misura() {
+      var t = titolo.style.transform; titolo.style.transform = 'none';
+      var a = titolo.getBoundingClientRect(), n = non.getBoundingClientRect(), f = fermo.getBoundingClientRect();
+      var x = n.left + n.width / 2, y = n.top + n.height / 2;
+      titolo.style.transformOrigin = (x - a.left).toFixed(1) + 'px ' + (y - a.top).toFixed(1) + 'px';
+      dx = f.left + f.width / 2 - x; dy = f.top + f.height / 2 - y;
+      titolo.style.transform = t;
+    }
+    function disegna() {
+      // respiro da fermo: conta solo finché non si è cominciato a scorrere
+      var quanto = 1 - morbido(p / 0.10), t = daFermo - ATTESA, su = 0, scossa = 0;
+      if (t > 0 && quanto > 0) {
+        t %= CRESCITA + RITORNO;
+        su = t < CRESCITA ? morbido(t / CRESCITA) : 1 - morbido((t - CRESCITA) / RITORNO);
+        // negli ultimi momenti della crescita il "non" prova a staccarsi
+        var k = (t - (CRESCITA - 1.1)) / 1.5;
+        if (k > 0 && k < 1) scossa = Math.sin(k * Math.PI);
+        var giro = scossa * Math.sin(k * Math.PI * 5) * 7;
+        non.style.rotate = (giro * quanto).toFixed(2) + 'deg';
+        non.style.translate = '0 ' + (-0.15 * scossa * quanto).toFixed(3) + 'em';
+      } else { non.style.rotate = ''; non.style.translate = ''; }
+      var z = Math.min(1, p / 0.92), scala = Math.exp(z * Math.log(ZOOM)) * (1 + AMPIEZZA * su * quanto);
+      var c = morbido(z * 1.6);
+      titolo.style.transform = 'translate3d(' + (dx * c).toFixed(1) + 'px,' + (dy * c - 10 * su * quanto).toFixed(1) + 'px,0) scale(' + scala.toFixed(4) + ')';
+      avvicina.style.setProperty('--p', p.toFixed(4));
+    }
+    function giro(ora) {
+      if (!attivo) { ultimo = null; return; }
+      var dt = ultimo === null ? 0 : Math.min(0.05, (ora - ultimo) / 1000);
+      ultimo = ora;
+      var meta = arrivo();
+      p += (meta - p) * (1 - Math.exp(-dt * (touch ? 18 : 8)));
+      if (Math.abs(meta - p) < 0.0004) p = meta;
+      daFermo = meta < 0.015 && avvicina.getBoundingClientRect().top < window.innerHeight * 0.5 ? daFermo + dt : (p > 0.1 ? 0 : daFermo);
+      disegna();
+      requestAnimationFrame(giro);
+    }
+    misura(); p = arrivo(); disegna();
+    window.addEventListener('resize', function () { misura(); disegna(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { misura(); disegna(); });
+    new IntersectionObserver(function (v) {
+      var ora = v[0].isIntersecting;
+      if (ora && !attivo) { attivo = true; misura(); requestAnimationFrame(giro); }
+      if (!ora && attivo) { daFermo = 0; p = arrivo(); disegna(); }
+      attivo = ora;
+    }).observe(avvicina);
+  })();
 
   if (linea && 'IntersectionObserver' in window) {
     if (!menoMovimento) linea.classList.add('js-tappe');

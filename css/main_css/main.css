@@ -3522,7 +3522,7 @@ button.nav__icona {
 .cartello-scroll {
   --p: 0;
   position: relative;
-  height: 280vh;
+  height: 220vh;
   background-color: #d6001c;
 }
 
@@ -3550,9 +3550,7 @@ button.nav__icona {
 }
 
 .cartello-scroll .cartello__titolo {
-  margin: 0;
-  transform: scale(calc(1 + var(--p) * var(--p) * 10));
-  transform-origin: 38% 52%;
+  margin: 0;   /* il movimento (respiro da fermo e zoom) lo scrive main.js */
 }
 
 .cartello-scroll .cartello__riga,
@@ -3618,10 +3616,6 @@ button.nav__icona {
 /* il rosso sfuma prima, e al suo posto compare subito il titolo della storia */
 .cartello-scroll__fermo::after {
   opacity: clamp(0, calc((var(--p) - 0.6) / 0.25), 1);
-}
-
-.cartello-scroll .cartello__titolo {
-  transform: scale(calc(1 + var(--p) * var(--p) * 12));
 }
 
 .cartello-scroll__dopo {
@@ -4262,12 +4256,6 @@ a[href^="mailto:"], a[href^="http"] {
   animation: entra-destra 900ms var(--easing-entrata) 150ms both;
 }
 
-/* nel primo tratto di scroll il cartello resta della sua misura, poi si ingrandisce */
-.cartello-scroll .cartello__titolo {
-  --z: clamp(0, calc((var(--p) - 0.22) / 0.78), 1);
-  transform: scale(calc(1 + var(--z) * var(--z) * 13));
-}
-
 /* --------------------------------------------------------------------------
    27. FOOTER: icone dei social; su telefono solo museo, orari e contatti
    -------------------------------------------------------------------------- */
@@ -4722,8 +4710,6 @@ button.bottone,
   .cartello-scroll .cartello__titolo {
     font-size: clamp(56px, 17vw, 120px);
     line-height: 0.98;
-    transform-origin: 30% 50%;
-    transform: scale(calc(1 + var(--z) * var(--z) * 16));
   }
 
   .cartello-scroll__dopo {
@@ -4744,14 +4730,13 @@ button.bottone,
 
 /* 36. IL MUSEO su telefono: cartello più corto e testo centrato */
 @media (max-width: 991.98px) and (prefers-reduced-motion: no-preference) {
-  .cartello-scroll { height: 170vh; height: 170svh; }
+  .cartello-scroll { height: 185vh; height: 185svh; }
   .cartello-scroll__fermo { justify-content: center; }
   .cartello-scroll .cartello__titolo {
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
-    transform-origin: 50% 50%;
   }
   .cartello-scroll .cartello__non { margin: 0.08em 0 0.12em; }
   .cartello-scroll__dopo { text-align: center; }
