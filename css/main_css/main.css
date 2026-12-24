@@ -5873,7 +5873,9 @@ main { overflow-x: clip; }
 .novita .blocco-testo > .riga-evento + h3 { margin-top: -10px; }
 .novita-card .riga-evento { margin-bottom: 10px; }
 
-/* elenco */
+/* elenco (Mostre ed eventi, Famiglie): stato e data sulla prima riga, il tipo sempre a capo */
+.evento-elenco .riga-evento { row-gap: 6px; }
+.evento-elenco .riga-evento__tipo { flex: 0 0 100%; }
 .card-grande.evento-elenco { display: block; }
 .evento-elenco[hidden] { display: none; }
 .evento-elenco__testo h2,
