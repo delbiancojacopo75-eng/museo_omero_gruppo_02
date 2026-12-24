@@ -5868,7 +5868,8 @@ main { overflow-x: clip; }
 .stato[data-stato="passati"] { background-color: #d6001c; color: #ffffff; }
 
 /* home, Novità */
-.novita .riga-evento { gap: 2px 14px; }
+/* il tipo (Seminario, Esperienza sensoriale…) sta sempre sotto la data, mai accanto */
+.novita .riga-evento { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; gap: 2px; }
 .novita .blocco-testo > .riga-evento + h3 { margin-top: -10px; }
 .novita-card .riga-evento { margin-bottom: 10px; }
 
