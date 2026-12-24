@@ -6228,3 +6228,13 @@ main { overflow-x: clip; }
   .hero:not(.hero--museo) .hero__testo { margin-top: 32px; margin-bottom: 40px; font-size: 28px; line-height: 38px; }
   .hero:not(.hero--museo) .bottone { min-height: 64px; padding-left: 34px; padding-right: 34px; font-size: 18px; }
 }
+
+/* con "meno movimento" il cartello è subito intero: il "non" non deve mai mancare */
+@media (prefers-reduced-motion: reduce) {
+  .cartello-scroll.in-vista .cartello__riga:first-child,
+  .cartello-scroll.in-vista .cartello__riga:last-child,
+  .cartello-scroll.in-vista .cartello__non,
+  .cartello-scroll .cartello__riga,
+  .cartello-scroll .cartello__non { opacity: 1; animation: none; }
+  .cartello-scroll .cartello__non { transform: rotate(-7deg); }
+}
