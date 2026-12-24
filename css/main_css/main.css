@@ -1988,17 +1988,6 @@ a:focus-visible {
 }
 
 /* — 12.9 Passi numerati e griglie di voci — */
-.passo__numero {
-  display: block;
-  margin-bottom: var(--spazio-3);
-  color: #d6001c;
-  font-family: var(--font-titoli);
-  font-weight: var(--peso-titoli);
-  font-size: var(--fs-h2);
-  line-height: var(--lh-h2);
-}
-
-.passo p,
 .voce p {
   margin-top: var(--spazio-2);
   font-size: var(--fs-piccolo);
@@ -6092,19 +6081,47 @@ main { overflow-x: clip; }
   line-height: var(--lh-piccolo);
 }
 
-.prezzi { display: grid; gap: 16px 40px; }
-.contenuto > h2 + .prezzi { margin-top: 26px; }
-.prezzo__cifra {
+/* prezzi e "Come si prenota": voce a sinistra, valore a destra, sulle stesse colonne dei tre riquadri */
+.righe-doppie { margin: 0; border-top: 1px solid var(--colore-linea); }
+.contenuto > h2 + .righe-doppie { margin-top: 22px; }
+.riga-doppia {
+  display: grid;
+  gap: 4px 24px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--colore-linea);
+}
+.riga-doppia dt {
+  font-family: var(--font-titoli);
+  font-weight: var(--peso-titoli-medio);
+  font-size: 22px;
+  line-height: 28px;
+}
+.riga-doppia dd { margin: 0; }
+.righe-doppie--prezzi dd {
   font-family: var(--font-titoli);
   font-weight: var(--peso-titoli);
-  font-size: clamp(44px, 5vw, 64px);
-  line-height: 1;
+  font-size: 22px;
+  line-height: 28px;
   color: var(--accento);
 }
-.prezzo p + p { margin-top: 8px; }
-@media (min-width: 768px) {
-  .prezzi { grid-template-columns: 1fr 2fr; }
+.riga-doppia small {
+  display: block;
+  font-family: var(--font-testo);
+  font-weight: var(--peso-regular);
+  font-size: var(--fs-piccolo);
+  line-height: var(--lh-piccolo);
+  color: var(--colore-grigio);
 }
+@media (min-width: 768px) {
+  .riga-doppia { grid-template-columns: calc((100% - 48px) / 3) minmax(0, 1fr); align-items: baseline; }
+}
+
+/* gratis, gratuito: sempre verde */
+.gratis { color: #187a41; }
+.card-orizzontale__tipo .gratis { margin-left: 10px; font-weight: var(--peso-semibold); }
+
+/* pagine che iniziano con un elenco (Tirocini e stage): c'è già la riga dell'elenco, niente doppia riga sotto il titolo */
+.titolo-pagina:has(+ .corpo .contenuto > .blocchi:first-child) { padding-bottom: 0; border-bottom: 0; }
 
 /* ==========================================================================
    71. PRODOTTO: prima che cos'è e quanto costa, poi si sceglie, poi si compra

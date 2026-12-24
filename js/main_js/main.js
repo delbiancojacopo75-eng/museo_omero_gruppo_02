@@ -142,7 +142,7 @@ document.addEventListener('DOMContentLoaded', function () {
   // Testi che entrano da sinistra, uno dopo l'altro
   var TESTI = 'h1, h2, h3, p, address, .sopratitolo, .link-azione, .link-bianco, .bottone, ' +
               '.statistiche li, .card-info, .modulo-newsletter, .footer__loghi, .footer__social, .footer__legale, ' +
-              '.riga, .card-orizzontale, .card-grande, .tabella, .passo, .voce, .elenco-trattini, .riquadro, .opera, .prodotto, .indice';
+              '.riga, .card-orizzontale, .card-grande, .tabella, .righe-doppie, .voce, .elenco-trattini, .riquadro, .opera, .prodotto, .indice';
 
   function preparaSezione(sezione) {
     if (sezione.classList.contains('rivela')) return;
