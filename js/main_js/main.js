@@ -149,7 +149,7 @@ document.addEventListener('DOMContentLoaded', function () {
     sezione.classList.add('rivela');
     var n = 0;
     sezione.querySelectorAll(TESTI).forEach(function (el) {
-      if (el.closest('.entra') || el.closest('.scorrimento') || el.closest('.mega') || el.closest('[data-voce]') || el.closest('dialog') || el.closest('.modulo') || el.closest('.serpentina') || el.closest('.tappa') || el.closest('.cartello') || el.closest('[data-avvicina]') || el.closest('.citazione')) return;
+      if (el.closest('.entra') || el.closest('.scorrimento') || el.closest('.mega') || el.closest('[data-voce]') || el.closest('dialog') || el.closest('.modulo') || el.closest('.serpentina') || el.closest('.tappa') || el.closest('.cartello') || el.closest('[data-avvicina]') || el.closest('.citazione') || el.closest('[data-ingresso]')) return;
       el.classList.add('entra');
       if (el.closest('.text-center')) el.classList.add('entra--centro');
       el.style.setProperty('--ritardo', Math.min(n * 90, 720) + 'ms');
@@ -1424,222 +1424,18 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 })();
 
-
 /* ---------- HOME: tre modi per conoscere un'opera ----------
-   La stessa anfora in tre disegni: toccata (i punti si alzano dove passa la mano),
-   a occhi chiusi (le palpebre scendono e il contorno si ricostruisce al buio), ascoltata (la forma diventa suono).
-   Si muovono solo quando sono sullo schermo; con "meno movimento" restano ferme sull'immagine finale. */
+   I tre riquadri entrano in tre modi diversi, uno per tema (le animazioni sono in main.css, sezione 64):
+   Toccarla sale e si appoggia, A occhi chiusi si apre come una palpebra, Ascoltarla arriva di lato e vibra.
+   Ogni riquadro parte quando si vede; se esce dallo schermo e torna, l'ingresso riparte. */
 (function () {
-  var scene = document.querySelectorAll('[data-scena]');
-  if (!scene.length) return;
-  var FERMO = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var PROFILO = [[0, .40], [.04, .40], [.07, .27], [.24, .23], [.32, .42], [.42, .86], [.50, .96], [.60, .88], [.74, .58], [.88, .28], [.93, .22], [.95, .40], [1, .42]];
-  function raggio(t) {
-    for (var i = 1; i < PROFILO.length; i++) {
-      if (t <= PROFILO[i][0]) {
-        var a = PROFILO[i - 1], b = PROFILO[i], u = (t - a[0]) / (b[0] - a[0]);
-        u = u * u * (3 - 2 * u);
-        return a[1] + (b[1] - a[1]) * u;
-      }
-    }
-    return 0;
-  }
-  function manico(u) {   // curva del manico destro, da u=0 (collo) a u=1 (spalla)
-    var k = 1 - u;
-    return [k * k * .26 + 2 * k * u * 1.05 + u * u * .60, k * k * .07 + 2 * k * u * .04 + u * u * .36];
-  }
-  function morbido(x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
-
-  scene.forEach(function (box) {
-    var tipo = box.getAttribute('data-scena'), tela = box.querySelector('canvas'), c = tela.getContext('2d');
-    var mano = box.querySelector('.scena__mano');
-    var W = 0, H = 0, h, mezzo, cx, cima, punti = [], contorno = [], tempo = 0, ultimo = null, vista = false;
-    var px = null, py = null, mx = 0, my = 0, forza = 0, sopra = false;
-
-    function misura() {
-      var r = box.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1);
-      if (!r.width) return;
-      W = r.width; H = r.height;
-      tela.width = Math.round(W * d); tela.height = Math.round(H * d);
-      c.setTransform(d, 0, 0, d, 0, 0);
-      h = H * .84; mezzo = h * .33; cx = W / 2; cima = H * .08;
-      mx = cx; my = cima;
-      if (tipo === 'tocca') {
-        var passo = Math.max(13, W / 30), nx = Math.floor(W / passo), ny = Math.floor(H / passo);
-        var ox = (W - (nx - 1) * passo) / 2, oy = (H - (ny - 1) * passo) / 2;
-        punti = [];
-        for (var j = 0; j < ny; j++) for (var i = 0; i < nx; i++) {
-          var x = ox + i * passo, y = oy + j * passo, t = (y - cima) / h, dx = Math.abs(x - cx) / mezzo;
-          var dentro = t >= 0 && t <= 1 && dx <= raggio(t);
-          for (var u = 0; !dentro && u <= 1; u += .05) {
-            var m = manico(u);
-            if (Math.hypot((dx - m[0]) * mezzo, (t - m[1]) * h) < passo * .55) dentro = true;
-          }
-          punti.push({ x: x, y: y, su: dentro, e: FERMO && dentro ? 1 : 0, passo: passo });
-        }
-      }
-      if (tipo === 'occhi') {
-        contorno = [];
-        var k, q;
-        for (k = 0; k <= 60; k++) contorno.push([cx - raggio(k / 60) * mezzo, cima + k / 60 * h]);
-        for (k = -5; k <= 5; k++) contorno.push([cx + k / 5 * .42 * mezzo, cima + h]);
-        for (k = 60; k >= 0; k--) contorno.push([cx + raggio(k / 60) * mezzo, cima + k / 60 * h]);
-        for (k = 5; k >= -5; k--) contorno.push([cx + k / 5 * .40 * mezzo, cima]);
-        for (k = 0; k <= 16; k++) { q = manico(k / 16); contorno.push([cx - q[0] * mezzo, cima + q[1] * h]); }
-        for (k = 16; k >= 0; k--) { q = manico(k / 16); contorno.push([cx + q[0] * mezzo, cima + q[1] * h]); }
-      }
-    }
-
-    function anfora(colore) {
-      var k;
-      c.fillStyle = colore; c.strokeStyle = colore;
-      c.beginPath();
-      for (k = 0; k <= 60; k++) c.lineTo(cx - raggio(k / 60) * mezzo, cima + k / 60 * h);
-      for (k = 60; k >= 0; k--) c.lineTo(cx + raggio(k / 60) * mezzo, cima + k / 60 * h);
-      c.closePath(); c.fill();
-      c.lineWidth = mezzo * .13; c.lineCap = 'round';
-      [-1, 1].forEach(function (v) {
-        c.beginPath();
-        for (k = 0; k <= 16; k++) { var q = manico(k / 16); c.lineTo(cx + v * q[0] * mezzo, cima + q[1] * h); }
-        c.stroke();
-      });
-    }
-
-    /* 1 · TOCCARLA */
-    function tocca(dt) {
-      var tx, ty;
-      if (px !== null) { tx = px; ty = py; }
-      else {
-        tx = cx + Math.cos(tempo * 1.5) * mezzo * .8;
-        ty = cima + h * (.5 - .46 * Math.cos(tempo * .55));
-      }
-      var k = Math.min(1, dt * (px !== null ? 16 : 5));
-      mx += (tx - mx) * k; my += (ty - my) * k;
-      if (mano) mano.style.transform = 'translate3d(' + mx.toFixed(1) + 'px,' + my.toFixed(1) + 'px,0)';
-      c.clearRect(0, 0, W, H);
-      var R = Math.max(54, W * .15);
-      punti.forEach(function (p) {
-        var d = Math.hypot(p.x - mx, p.y - my);
-        if (!FERMO) {
-          if (d < R) p.e = Math.min(1, p.e + (1 - d / R) * dt * 9);
-          p.e = Math.max(0, p.e - dt * (p.su ? .13 : 1.6));
-        }
-        var e = morbido(p.e), r = 1.7 + e * (p.su ? p.passo * .40 - 1.7 : 1.3);
-        c.fillStyle = p.su && e > .02 ? 'rgb(' + Math.round(150 + 64 * e) + ',' + Math.round(140 * (1 - e)) + ',' + Math.round(126 - 98 * e) + ')' : '#968c7e';
-        c.beginPath(); c.arc(p.x, p.y, r, 0, 6.2832); c.fill();
-      });
-    }
-
-    /* 2 · A OCCHI CHIUSI */
-    function occhi() {
-      var T = FERMO ? 7.6 : tempo % 10, ap;
-      if (T < 1.9) ap = 1;
-      else if (T < 2.35) ap = 1 - .75 * Math.sin((T - 1.9) / .45 * Math.PI);     // un battito
-      else if (T < 2.8) ap = 1;
-      else if (T < 3.6) ap = 1 - morbido((T - 2.8) / .8);
-      else if (T < 9.2) ap = 0;
-      else ap = morbido((T - 9.2) / .8);
-      c.clearRect(0, 0, W, H);
-      anfora('#0b0b0b');
-      c.fillStyle = '#d6001c';
-      c.fillRect(cx - raggio(.5) * mezzo, cima + h * .485, raggio(.5) * mezzo * 2, h * .035);
-      // palpebre
-      c.fillStyle = '#0b0b0b';
-      [-1, 1].forEach(function (v) {
-        c.beginPath();
-        c.moveTo(-2, v < 0 ? -2 : H + 2);
-        for (var i = 0; i <= 24; i++) {
-          var u = i / 12 - 1;
-          c.lineTo((u + 1) / 2 * W + (i ? 2 : -2), H / 2 + v * ap * H * (.62 * (1 - u * u) + .56) - v * (ap === 0 ? 1 : 0));
-        }
-        c.lineTo(W + 2, v < 0 ? -2 : H + 2);
-        c.closePath(); c.fill();
-      });
-      // al buio il dito segue il contorno
-      if (ap === 0) {
-        var n = Math.floor(morbido((T - 3.8) / 3.9) * contorno.length);
-        c.fillStyle = '#ffffff';
-        for (var i = 0; i < n; i++) { c.beginPath(); c.arc(contorno[i][0], contorno[i][1], 2.1, 0, 6.2832); c.fill(); }
-        if (n > 0 && n < contorno.length) {
-          c.fillStyle = '#f0503f';
-          c.beginPath(); c.arc(contorno[n - 1][0], contorno[n - 1][1], 9, 0, 6.2832); c.fill();
-        }
-      }
-    }
-
-    /* 3 · ASCOLTARLA */
-    function ascolta(dt) {
-      forza += ((sopra ? 1 : 0) - forza) * Math.min(1, dt * 5);
-      c.clearRect(0, 0, W, H);
-      var n = 27, passo = h / n;
-      c.lineCap = 'round'; c.lineWidth = passo * .46; c.strokeStyle = '#ffffff';
-      var t = FERMO ? 1.1 : tempo;
-      for (var i = 0; i < n; i++) {
-        var q = (i + .5) / n;
-        var onda = .5 + .5 * Math.sin(t * 5.2 - i * .62) * Math.sin(t * 1.9 + i * .23);
-        var amp = .16 + .20 * forza;
-        var l = raggio(q) * mezzo * (1 - amp + 2 * amp * onda);
-        var y = cima + (i + .5) * passo;
-        c.beginPath(); c.moveTo(cx - l, y); c.lineTo(cx + l, y); c.stroke();
-        // l'eco che esce ai lati
-        var eco = Math.max(0, Math.sin(t * 5.2 - i * .62 - 1.2)) * (.35 + .65 * forza);
-        if (eco > .12) {
-          c.globalAlpha = eco * .65;
-          var e0 = l + mezzo * .22, e1 = e0 + mezzo * .34 * eco;
-          c.beginPath(); c.moveTo(cx - e0, y); c.lineTo(cx - e1, y); c.moveTo(cx + e0, y); c.lineTo(cx + e1, y); c.stroke();
-          c.globalAlpha = 1;
-        }
-      }
-    }
-
-    function disegna(dt) { if (!W) return; (tipo === 'tocca' ? tocca : tipo === 'occhi' ? occhi : ascolta)(dt); }
-    function giro(t) {
-      if (!vista) { ultimo = null; return; }
-      var dt = ultimo === null ? 0 : Math.min(.05, (t - ultimo) / 1000);
-      ultimo = t; tempo += dt;
-      disegna(dt);
-      requestAnimationFrame(giro);
-    }
-
-    misura(); disegna(0);
-    if ('ResizeObserver' in window) new ResizeObserver(function () { misura(); disegna(0); }).observe(box);
-    if (FERMO) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  document.querySelectorAll('[data-ingresso]').forEach(function (r) {
+    r.classList.add('ingresso-attesa');
+    // si osserva la colonna, che sta ferma, e non il riquadro che si muove
     new IntersectionObserver(function (v) {
-      var ora = v[0].isIntersecting;
-      if (ora && !vista) { vista = true; requestAnimationFrame(giro); }
-      vista = ora;
-    }, { threshold: 0.05 }).observe(box);
-
-    box.addEventListener('pointermove', function (e) {
-      var r = box.getBoundingClientRect();
-      px = e.clientX - r.left; py = e.clientY - r.top;
-    });
-    box.addEventListener('pointerenter', function () { sopra = true; });
-    ['pointerleave', 'pointercancel'].forEach(function (ev) { box.addEventListener(ev, function () { px = py = null; sopra = false; }); });
+      if (v[0].intersectionRatio >= 0.3) { r.classList.remove('ingresso-attesa'); r.classList.add('ingresso-via'); }
+      else if (!v[0].isIntersecting) { r.classList.remove('ingresso-via'); r.classList.add('ingresso-attesa'); }
+    }, { threshold: [0, 0.3] }).observe(r.parentElement);
   });
-})();
-
-/* ---------- SERVIZI TIFLODIDATTICI: scrivi il tuo nome in Braille ---------- */
-(function () {
-  var campo = document.querySelector('[data-braille-campo]'), esito = document.querySelector('[data-braille-esito]');
-  if (!campo || !esito) return;
-  var P = { a: '1', b: '12', c: '14', d: '145', e: '15', f: '124', g: '1245', h: '125', i: '24', j: '245', k: '13', l: '123', m: '134', n: '1345', o: '135', p: '1234', q: '12345', r: '1235', s: '234', t: '2345', u: '136', v: '1236', w: '2456', x: '1346', y: '13456', z: '1356', 'à': '12356', 'è': '2346', 'é': '123456', 'ì': '34', 'ò': '346', 'ù': '23456' };
-  var POS = { 1: [0, 0], 2: [0, 1], 3: [0, 2], 4: [1, 0], 5: [1, 1], 6: [1, 2] };
-  function disegna() {
-    var k = 0, d = '';
-    campo.value.toLowerCase().split('').forEach(function (l) {
-      if (l === ' ') { k++; return; }
-      var q = P[l] || P[l.normalize('NFD')[0]];
-      if (!q) return;
-      for (var n = 1; n <= 6; n++) {
-        var su = q.indexOf(n) > -1;
-        d += '<circle' + (su ? '' : ' class="braille__vuoto"') + ' cx="' + (k * 24 + POS[n][0] * 10 + 4) + '" cy="' + (POS[n][1] * 10 + 4) + '" r="' + (su ? 3.6 : 1.5) + '"/>';
-      }
-      k++;
-    });
-    var w = Math.max(1, k) * 24 - 6;
-    esito.innerHTML = '<svg class="prova-braille__svg" viewBox="0 0 ' + w + ' 28" fill="currentColor" aria-hidden="true" focusable="false">' + d + '</svg>';
-  }
-  campo.addEventListener('input', disegna);
-  campo.addEventListener('focus', function () { campo.select(); });
 })();

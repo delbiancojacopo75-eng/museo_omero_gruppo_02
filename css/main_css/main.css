@@ -85,7 +85,7 @@
   --fs-piccolo: 16px;      --lh-piccolo: 22px;      /* testo piccolo, link, menu indice */
   --fs-menu-header: 18px;  --lh-menu-header: 24px;
   --fs-bottone: 16px;      --lh-bottone: 20px;
-  --fs-sopratitolo: 18px;    --lh-sopratitolo: 24px;   /* sopratitolo */
+  --fs-sopratitolo: 17px;    --lh-sopratitolo: 22px;   /* sopratitolo */
   --fs-etichetta: 16px;      --lh-etichetta: 22px;     /* etichette dei campi */
 
   /* — Spazi (multipli usati nel layout) — */
@@ -314,39 +314,21 @@ strong {
   color: var(--colore-grigio-su-scuro);
 }
 
-/* SOPRATITOLO: la riga sopra un titolo (es. "Organizza la visita" sopra "Orari").
-   Funnel Display come i titoli, minuscolo, con davanti la sua iniziale in Braille.
-   Per cambiarlo in tutto il sito si modifica questo blocco (e sopratitolo() in grafica.py). */
+/* SOPRATITOLO: la riga sopra un titolo (es. "ORGANIZZA LA VISITA" sopra "Orari").
+   Maiuscolo, rosso, allineato a sinistra, nel carattere dei titoli. Niente segni accanto.
+   Per cambiarlo in tutto il sito si modifica questo blocco. */
 .sopratitolo {
-  display: flex;
-  align-items: center;
-  gap: 12px;
   font-family: var(--font-titoli);
-  font-weight: var(--peso-titoli-medio);
+  font-weight: var(--peso-titoli);
   font-size: var(--fs-sopratitolo);
   line-height: var(--lh-sopratitolo);
-  color: #0b0b0b;
-}
-
-.sopratitolo__braille {
-  flex: none;
-  width: 16px;
-  height: 25px;
+  text-transform: uppercase;
   color: #d6001c;
   color: var(--accento);
 }
 
-.braille__vuoto,
-[class$="braille"] .braille__vuoto { opacity: 0.4; }
-
-@media (min-width: 992px) {
-  .sopratitolo { gap: 14px; font-size: calc(var(--fs-sopratitolo) + 4px); line-height: calc(var(--lh-sopratitolo) + 6px); }
-  .sopratitolo__braille { width: 20px; height: 31px; }
-  .sopratitolo--dato { font-size: var(--fs-sopratitolo); line-height: var(--lh-sopratitolo); }
-}
-
-/* senza Braille: piccoli dati (Oggi, mercoledì · Ingresso) */
-.sopratitolo--dato { color: #ffffff; }
+/* piccoli dati nella barra nera (Oggi, mercoledì · Ingresso): bianchi e minuscoli */
+.sfondo-nero .sopratitolo.sopratitolo--dato { color: #ffffff; text-transform: none; font-weight: var(--peso-titoli-medio); }
 
 /* Titoli che vanno a capo per frasi, senza parole sole in fondo */
 h1, h2, h3, .display {
@@ -418,18 +400,15 @@ a:focus-visible {
 
 /* Su fondo nero il rosso diventa coral per restare leggibile */
 .sfondo-nero .link-azione,
-.sfondo-nero .sopratitolo__braille,
-.promo .sopratitolo__braille {
+.sfondo-nero .sopratitolo,
+.promo .sopratitolo {
   color: #f0503f;
   color: var(--colore-rosso-su-scuro);
 }
 
 /* Su fondo rosso link e sopratitoli tornano bianchi */
-.sfondo-nero .sopratitolo,
-.promo .sopratitolo,
 .sfondo-rosso .link-azione,
 .sfondo-rosso .sopratitolo,
-.sfondo-rosso .sopratitolo__braille,
 .sfondo-rosso a {
   color: #ffffff;
 }
@@ -5774,9 +5753,10 @@ fieldset.filtri-gruppo { margin-top: 18px; }
 }
 .nav__voci.con-menu-aperto .nav__voce[aria-current="page"]:not([aria-expanded="true"]):hover { color: var(--colore-rosso-su-scuro); }
 
-/* voci del menu a tendina un po' più grandi, stessa disposizione */
+/* voci del menu a tendina e dell'indice a sinistra nelle pagine: stessa misura, stessa disposizione */
 @media (min-width: 992px) {
-  .mega__voce {
+  .mega__voce,
+  .indice a {
     padding: 15px 0;
     font-family: var(--font-titoli);
     font-weight: var(--peso-titoli-medio);
@@ -5860,80 +5840,67 @@ main { overflow-x: clip; }
 .card-orizzontale__testo .card-orizzontale__tipo { color: var(--accento); font-weight: var(--peso-medium); }
 
 /* ==========================================================================
-   64. HOME: tre modi per conoscere un'opera (la stessa anfora toccata, immaginata, ascoltata)
+   64. HOME: tre modi per conoscere un'opera, tre ingressi diversi (una volta sola, poi stanno fermi)
    ========================================================================== */
-.card-info--scena { padding: 0 0 var(--spazio-7); gap: 0; }
-.card-info--scena > :not(.scena) { margin-left: var(--spazio-7); margin-right: var(--spazio-7); }
-.card-info--scena h3 { margin-top: 26px; }
-.card-info--scena p { margin-top: 8px; }
-.card-info--scena .link-azione { margin-top: auto; padding-top: 18px; }
+.ingresso-attesa { opacity: 0; }
 
-.scena {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  background-color: #e8e2d8;
+/* Toccarla: sale dal basso e si appoggia, come una mano */
+.ingresso-via[data-ingresso="tocca"] { animation: ingresso-tocca 1100ms var(--easing-entrata) both; }
+@keyframes ingresso-tocca {
+  0%   { opacity: 0; transform: translateY(110px); }
+  55%  { opacity: 1; transform: translateY(0) scale(1); }
+  75%  { transform: scale(0.965); }
+  100% { opacity: 1; transform: none; }
 }
-.scena--occhi { background-color: #e8e2d8; }
-.scena--ascolta { background-color: var(--colore-rosso); }
-.scena canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
-.scena--tocca { cursor: none; touch-action: pan-y; }
-.scena__mano {
-  position: absolute;
-  top: 0;
-  left: 0;
-  display: grid;
-  place-items: center;
-  width: 64px;
-  height: 64px;
-  margin: -32px 0 0 -32px;
-  border-radius: 50%;
-  background-color: var(--colore-rosso);
-  color: #ffffff;
-  pointer-events: none;
-  will-change: transform;
+
+/* A occhi chiusi: si apre dal centro, come una palpebra */
+.ingresso-via[data-ingresso="occhi"] { animation: ingresso-occhi 1300ms var(--easing-entrata) both; }
+@keyframes ingresso-occhi {
+  0%   { opacity: 1; clip-path: ellipse(72% 0% at 50% 50%); }
+  100% { opacity: 1; clip-path: ellipse(72% 72% at 50% 50%); }
 }
-.card-info .scena__mano .icona { width: 36px; height: 36px; color: #ffffff; }
+
+/* Ascoltarla: arriva da destra e vibra come una corda, sempre meno */
+.ingresso-via[data-ingresso="ascolta"] { animation: ingresso-ascolta 1300ms ease-out both; }
+@keyframes ingresso-ascolta {
+  0%   { opacity: 0; transform: translateX(120px); }
+  40%  { opacity: 1; transform: translateX(-12px); }
+  54%  { transform: translateX(9px); }
+  67%  { transform: translateX(-6px); }
+  79%  { transform: translateX(4px); }
+  90%  { transform: translateX(-2px); }
+  100% { opacity: 1; transform: none; }
+}
+
+@media (min-width: 992px) {
+  .ingresso-via[data-ingresso="occhi"] { animation-delay: 250ms; }
+  .ingresso-via[data-ingresso="ascolta"] { animation-delay: 500ms; }
+}
 
 /* ==========================================================================
-   65. DATE ED EVENTI: il giorno in grande, il mese sotto; stato in una pillola
+   65. EVENTI: una riga sopra il titolo (stato, data in rosso, tipo), tutto allineato a sinistra
    ========================================================================== */
-.data-evento { --numero: 44px; position: relative; margin: 0; }
-.data-evento--grande { --numero: 64px; }
-.data-evento__blocchi { display: flex; align-items: flex-start; gap: 14px; }
-.data-evento__giorno { display: flex; flex-direction: column; }
-.data-evento__fila { display: flex; gap: calc(var(--numero) * 0.36); }
-.data-evento__numero {
-  font-family: var(--font-titoli);
-  font-weight: var(--peso-titoli);
-  font-size: var(--numero);
-  line-height: 0.95;
-  letter-spacing: -0.02em;
+.riga-evento {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin: 0;
+}
+.riga-evento__data {
+  font-family: var(--font-testo);
+  font-weight: var(--peso-semibold);
+  font-size: 20px;
+  line-height: 27px;
+  color: #d6001c;
   color: var(--accento);
 }
-.data-evento__mese {
-  margin-top: 6px;
-  font-family: var(--font-titoli);
-  font-weight: var(--peso-titoli-medio);
-  font-size: 18px;
-  line-height: 22px;
-  color: #0b0b0b;
-}
-.data-evento__parola {
-  font-family: var(--font-titoli);
-  font-weight: var(--peso-titoli-medio);
-  font-size: 18px;
-  line-height: calc(var(--numero) * 0.95);
-  color: #0b0b0b;
-}
-
-.novita__tipo,
-.novita-card__tipo { color: var(--colore-grigio); font-size: var(--fs-piccolo); line-height: var(--lh-piccolo); }
-.novita__tipo + h3 { margin-top: 4px; }
-@media (max-width: 991.98px) {
-  .novita-card__riga { display: flex; margin-bottom: 14px; }
-  .novita-card__tipo { margin: 0 0 2px; }
+.riga-evento__tipo {
+  font-family: var(--font-testo);
+  font-weight: var(--peso-regular);
+  font-size: var(--fs-piccolo);
+  line-height: var(--lh-piccolo);
+  color: var(--colore-grigio);
 }
 
 /* stato: verde in corso, arancione in programma, rosso concluso */
@@ -5953,24 +5920,25 @@ main { overflow-x: clip; }
 .stato[data-stato="in-programma"] { background-color: #ff9a1f; color: #0b0b0b; }
 .stato[data-stato="passati"] { background-color: #d6001c; color: #ffffff; }
 
+/* home, Novità */
+.novita .riga-evento { gap: 2px 14px; }
+.novita .blocco-testo > .riga-evento + h3 { margin-top: -10px; }
+.novita-card .riga-evento { margin-bottom: 10px; }
+
+/* elenco */
 .card-grande.evento-elenco { display: block; }
-.evento-elenco__corpo { display: grid; gap: 18px; }
-.evento-elenco__riga { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 0; }
-.evento-elenco__tipo { color: var(--colore-grigio); font-size: var(--fs-piccolo); }
+.evento-elenco[hidden] { display: none; }
+.evento-elenco__testo h2,
 .evento-elenco__testo h3 { margin-top: 12px; }
 .evento-elenco__testo .didascalia { margin-top: 6px; }
 .evento-elenco__testo > .link-azione { display: inline-block; margin-top: 10px; }
-.evento-elenco[hidden] { display: none; }
 
-.evento__quando { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; margin-top: 28px; }
-.evento__quando + .sottotitolo { margin-top: 26px !important; }
-.evento-card__riga { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 14px; }
-.evento-card .evento-card__data { margin: 0; font-weight: var(--peso-medium); color: #0b0b0b; }
+/* pagina dell'evento e "Altri eventi" */
+.evento-testa .riga-evento { margin-top: 22px; }
+.evento-testa .riga-evento + .sottotitolo { margin-top: 22px !important; }
+.evento-card .riga-evento { margin-top: 14px; }
+.evento-card .riga-evento__data { font-size: 18px; }
 .evento-card .evento-card__titolo { margin-top: 10px; }
-
-@media (min-width: 768px) {
-  .evento-elenco__corpo { grid-template-columns: 220px minmax(0, 1fr); gap: 24px; }
-}
 
 /* ==========================================================================
    66. OPERE su desktop: una barra (cerca + Filtri), opere a tutta pagina, filtri in una finestra
@@ -6100,47 +6068,9 @@ main { overflow-x: clip; }
 .persona__foto { margin: 0; }
 .persona__foto img { display: block; width: 100%; height: auto; }
 .persona__foto figcaption { margin-top: 10px; color: var(--colore-grigio-su-scuro); font-size: var(--fs-piccolo); line-height: var(--lh-piccolo); }
-.guida__altri { margin-top: 72px; }
-.persona__ritratto {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  background-color: var(--colore-rosso);
-  color: #ffffff;
-}
-.guida__altri > :last-child .persona__ritratto { background-color: #ffffff; color: #0b0b0b; }
-.persona__ritratto img { width: 100%; height: 100%; object-fit: cover; }
-.persona__braille { width: auto; height: 58%; }
-
-.squadre { --bs-gutter-x: 20px; --bs-gutter-y: 20px; }
-.lista-pulita.squadre { margin: calc(var(--bs-gutter-y) * -1) calc(var(--bs-gutter-x) * -0.5) 0; }
-.squadra {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  min-height: 400px;
-  padding: 28px;
-  overflow: hidden;
-}
-.squadra--rosso { background-color: var(--colore-rosso); color: #ffffff; }
-.squadra--nero { background-color: #0b0b0b; color: #ffffff; }
-.squadra--carta { background-color: var(--colore-carta); color: #0b0b0b; }
-.squadra__braille { align-self: flex-start; width: auto; height: 76px; transform-origin: 0 0; transition: transform 500ms var(--easing-entrata); }
-.squadra--carta .squadra__braille { color: var(--colore-rosso); }
-.squadra--nero .squadra__braille { color: var(--colore-rosso-su-scuro); }
-.squadra:hover .squadra__braille { transform: scale(1.18); }
-.squadra__nome { margin-top: 28px; font-size: clamp(28px, 2.5vw, 36px); line-height: 1.1; }
-.squadra__testo { margin-top: 8px; }
-.squadra__persone {
-  margin-top: auto;
-  padding-top: 28px;
-  font-family: var(--font-titoli);
-  font-weight: var(--peso-titoli-medio);
-  font-size: 19px;
-  line-height: 28px;
-}
+.guida__altri { margin-top: 56px; }
+.card-info--persona h3 { font-size: clamp(28px, 2.6vw, 38px); line-height: 1.12; color: #0b0b0b; }
+.persona__ritratto { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 
 .insieme__elenco li {
   padding: 16px 0;
@@ -6155,8 +6085,6 @@ main { overflow-x: clip; }
 @media (max-width: 991.98px) {
   .guida__testa { margin-bottom: 32px; }
   .guida__altri { margin-top: 40px; }
-  .squadra { min-height: 0; }
-  .squadra__braille { height: 60px; }
 }
 
 /* ==========================================================================
@@ -6189,55 +6117,6 @@ main { overflow-x: clip; }
 @media (min-width: 768px) {
   .prezzi { grid-template-columns: 1fr 2fr; }
 }
-
-/* ==========================================================================
-   70. SERVIZI TIFLODIDATTICI: quattro servizi raccontati
-   ========================================================================== */
-.contenuto > .servizi-racconto { margin-top: 48px; }
-.servizio__disegno {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-}
-.servizio__disegno > svg { width: 100%; height: 100%; padding: 18px; }
-.servizio__disegno--carta { background-color: var(--colore-carta); color: #0b0b0b; }
-.servizio__disegno--nero { background-color: #0b0b0b; color: #ffffff; }
-.servizio__disegno--rosso { background-color: var(--colore-rosso); color: #ffffff; }
-.servizio__nome { margin-top: 22px; }
-.servizio__frase {
-  margin-top: 8px;
-  font-family: var(--font-titoli);
-  font-weight: var(--peso-titoli-medio);
-  font-size: 20px;
-  line-height: 27px;
-  color: var(--accento);
-}
-.servizio > p:not(.servizio__frase) { margin-top: 10px; font-size: var(--fs-piccolo); line-height: 25px; }
-.servizio > .servizio__esempio { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--colore-linea); color: var(--colore-grigio); }
-
-@keyframes cammina { to { stroke-dashoffset: -150; } }
-.percorso-rosso { animation: cammina 14s linear infinite; }
-@keyframes affiora { from { transform: scale(0.27); opacity: 0.45; } to { transform: none; opacity: 1; } }
-.servizio__disegno .su { transform-box: fill-box; transform-origin: center; animation: affiora 1400ms var(--easing-entrata) var(--r, 0ms) both; }
-.servizio:hover .servizio__disegno .su { animation-name: affiora-due; }
-@keyframes affiora-due { from { transform: scale(0.27); opacity: 0.45; } to { transform: none; opacity: 1; } }
-
-.prova-braille { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100%; padding: 20px 24px; }
-.prova-braille__segno { display: grid; place-items: center; flex: 1; width: 100%; min-height: 0; margin: 0; }
-.prova-braille__svg { width: 100%; height: auto; max-height: 130px; max-width: 340px; }
-.prova-braille__nome { align-self: flex-start; font-weight: var(--peso-semibold); font-size: var(--fs-piccolo); }
-.prova-braille input {
-  width: 100%;
-  min-height: 48px;
-  margin-top: 6px;
-  padding: 0 20px;
-  border: 1px solid #0b0b0b;
-  border-radius: var(--raggio-pillola);
-  background: #ffffff;
-}
-.prova-braille input:focus { outline: none; border-color: var(--accento); box-shadow: 0 0 0 3px rgba(214, 0, 28, 0.2); }
-@media (prefers-reduced-motion: reduce) { .percorso-rosso, .servizio__disegno .su { animation: none; } }
 
 /* ==========================================================================
    71. PRODOTTO: prima che cos'è e quanto costa, poi si sceglie, poi si compra
@@ -6313,3 +6192,6 @@ main { overflow-x: clip; }
   .carosello__freccia:hover { background-color: var(--colore-rosso); border-color: var(--colore-rosso); }
   .carosello__freccia:focus-visible { outline: 2px solid #ffffff; outline-offset: 3px; }
 }
+
+/* i riquadri panna tengono i loro colori anche su fondo nero */
+.sfondo-nero .card-info p { color: var(--colore-grigio); }
