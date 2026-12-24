@@ -5,7 +5,7 @@ window.semplice = function (t) { return (t || '').replace(/[\u00a0\u202f]/g, ' '
    MUSEO TATTILE STATALE OMERO — main.js
    1. Mega menu  2. Orario di oggi  3. Modalità di accessibilità salvate
    4. Comparsa delle sezioni allo scroll  5. Carosello che scorre da solo
-   6. Novità che cambiano da sole  7. Foto della Mole in dissolvenza
+   6. Novità che scorrono (desktop)  7. Foto della Mole in dissolvenza
    8. Pagine interne: moduli, schede, filtri, carrello, copia, audio, linea del tempo
    ========================================================================== */
 document.addEventListener('DOMContentLoaded', function () {
@@ -328,74 +328,121 @@ document.addEventListener('DOMContentLoaded', function () {
     window.requestAnimationFrame(giro);
   });
 
-  /* ---------- 6. NOVITÀ CHE CAMBIANO DA SOLE ----------
-     Ogni 3 secondi passa all'evento successivo, da solo. Si ferma quando
-     la sezione è fuori dallo schermo. Le frecce sulla foto portano
-     all'evento precedente o successivo. */
+  /* ---------- 6. NOVITÀ SU DESKTOP: SCORRONO DA SOLE E SI SCORRONO A MANO ----------
+     Gli eventi stanno in fila, uno per schermata, e girano senza fine. Ogni 5 secondi passa il successivo.
+     A mano: trackpad o rotella orizzontale, trascinamento, frecce sulla foto, tastiera.
+     Quando il gesto finisce l'evento più vicino si ferma sempre allineato alle colonne della pagina. */
   document.querySelectorAll('[data-novita]').forEach(function (sezione) {
+    var pila = sezione.querySelector('.novita__pila');
     var voci = Array.prototype.slice.call(sezione.querySelectorAll('[data-voce]'));
-    if (voci.length < 2) return;
-    var attuale = 0;
-    var inVista = false;
-    var INTERVALLO = 3000;
-    var ultimoCambio = Date.now();
+    if (!pila || voci.length < 2) return;
+    var n = voci.length, OGNI = 5000;
+    var L = 0, posizione = 0, velocita = 0, meta = 0, attuale = -1;
+    var inVista = false, preso = false, trascina = false, libero = false, fuoco = false;
+    var ultimo = null, ultimoCambio = performance.now(), attesa, verso = 0;
+    pila.classList.add('pronta');
 
-    function imposta(n) {
-      voci.forEach(function (v, k) {
-        var attiva = k === n;
-        v.setAttribute('aria-hidden', attiva ? 'false' : 'true');
-        v.querySelectorAll('a').forEach(function (a) {
-          if (attiva) a.removeAttribute('tabindex'); else a.setAttribute('tabindex', '-1');
-        });
+    function misura() { L = voci[0].offsetWidth; }
+    function modulo(x, m) { return ((x % m) + m) % m; }
+    function disegna() {
+      if (!L) return;
+      voci.forEach(function (v, i) {
+        var x = modulo(i * L - posizione + n * L / 2, n * L) - n * L / 2;
+        v.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)';
+        v.style.visibility = Math.abs(x) < L - 1 ? 'visible' : 'hidden';
       });
+      var ora = modulo(Math.round(posizione / L), n);
+      if (ora !== attuale) {
+        attuale = ora;
+        voci.forEach(function (v, i) {
+          v.setAttribute('aria-hidden', i === ora ? 'false' : 'true');
+          v.querySelectorAll('a:not([aria-hidden="true"])').forEach(function (l) { if (i === ora) l.removeAttribute('tabindex'); else l.setAttribute('tabindex', '-1'); });
+        });
+      }
+    }
+    function vai(k) { libero = false; meta = k * L; ultimoCambio = performance.now(); }
+    function indice() { return Math.round((libero ? posizione : meta) / L); }
+    // fine del gesto: basta un sesto di pagina per passare all'evento accanto
+    function aggancia() {
+      if (!L) return;
+      var k = posizione / L, giu = Math.floor(k), resto = k - giu;
+      vai(verso > 0 ? (resto > 0.16 ? giu + 1 : giu) : verso < 0 ? (resto < 0.84 ? giu : giu + 1) : Math.round(k));
     }
 
-    function mostra(n) {
-      if (n === attuale) return;
-      var vecchia = voci[attuale];
-      vecchia.classList.remove('attiva');
-      vecchia.classList.add('uscente');
-      setTimeout(function () { vecchia.classList.remove('uscente'); }, 700);
-      attuale = n;
-      voci[n].classList.add('attiva');
-      imposta(n);
-      ultimoCambio = Date.now();
-    }
+    pila.addEventListener('wheel', function (e) {
+      var dx = e.shiftKey && !e.deltaX ? e.deltaY : e.deltaX;
+      if (Math.abs(dx) <= Math.abs(e.shiftKey ? 0 : e.deltaY)) return;     // il gesto verticale muove la pagina
+      e.preventDefault();
+      if (e.deltaMode === 1) dx *= 24;
+      libero = true; velocita = 0; verso = dx; posizione += dx; ultimoCambio = performance.now();
+      disegna();
+      clearTimeout(attesa); attesa = setTimeout(aggancia, 130);
+    }, { passive: false });
 
-    // Fa ripartire l'animazione dell'evento visibile (quando torni sulla sezione)
-    function riavvia() {
-      var v = voci[attuale];
-      v.classList.remove('attiva');
-      void v.offsetWidth;
-      v.classList.add('attiva');
-      ultimoCambio = Date.now();
-    }
-
-    var prima = sezione.querySelector('[data-precedente]');
-    var dopo = sezione.querySelector('[data-successiva]');
-    if (prima) prima.addEventListener('click', function () {
-      mostra((attuale - 1 + voci.length) % voci.length);
+    var x0 = 0, p0 = 0;
+    pila.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'touch' || e.button !== 0 || e.target.closest('button')) return;
+      preso = true; trascina = false; x0 = e.clientX; p0 = posizione;
     });
-    if (dopo) dopo.addEventListener('click', function () {
-      mostra((attuale + 1) % voci.length);
+    window.addEventListener('pointermove', function (e) {
+      if (!preso) return;
+      var d = e.clientX - x0;
+      if (!trascina && Math.abs(d) > 5) { trascina = true; libero = true; velocita = 0; pila.classList.add('trascina'); }
+      if (!trascina) return;
+      posizione = p0 - d; verso = -d; ultimoCambio = performance.now();
+      disegna();
     });
+    function lascia() {
+      if (!preso) return;
+      preso = false;
+      if (!trascina) return;
+      aggancia();
+      setTimeout(function () { trascina = false; pila.classList.remove('trascina'); }, 0);
+    }
+    window.addEventListener('pointerup', lascia);
+    window.addEventListener('pointercancel', lascia);
+    pila.addEventListener('click', function (e) { if (trascina) { e.preventDefault(); e.stopPropagation(); } }, true);
+    pila.addEventListener('dragstart', function (e) { e.preventDefault(); });
 
+    var prima = sezione.querySelector('[data-precedente]'), dopo = sezione.querySelector('[data-successiva]');
+    if (prima) prima.addEventListener('click', function () { vai(indice() - 1); });
+    if (dopo) dopo.addEventListener('click', function () { vai(indice() + 1); });
+    pila.addEventListener('focusin', function (e) { fuoco = e.target.matches(':focus-visible'); pila.scrollLeft = 0; });
+    pila.addEventListener('focusout', function () { fuoco = false; ultimoCambio = performance.now(); });
+
+    function giro(t) {
+      if (!inVista) { ultimo = null; return; }
+      var dt = ultimo === null ? 0 : Math.min(0.04, (t - ultimo) / 1000);
+      ultimo = t;
+      if (!L) misura();
+      if (L) {
+        if (!menoMovimento && !fuoco && !preso && !libero && t - ultimoCambio > OGNI) vai(indice() + 1);
+        if (!libero && (Math.abs(meta - posizione) > 0.2 || Math.abs(velocita) > 1)) {
+          if (menoMovimento) { posizione = meta; velocita = 0; }
+          else {
+            // molla senza rimbalzo: parte piano e arriva piano
+            var K = 34;
+            velocita += (K * (meta - posizione) - 2 * Math.sqrt(K) * velocita) * dt;
+            posizione += velocita * dt;
+          }
+          disegna();
+        } else if (!libero && posizione !== meta) { posizione = meta; velocita = 0; disegna(); }
+      }
+      window.requestAnimationFrame(giro);
+    }
+    window.addEventListener('resize', function () {
+      var k = L ? Math.round(meta / L) : 0;
+      misura(); meta = posizione = k * L; velocita = 0; libero = false;
+      disegna();
+    });
+    misura(); disegna();
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (e) {
-        var ora = e[0].intersectionRatio >= 0.25;
-        if (ora && !inVista && !menoMovimento) riavvia();
+        var ora = e[0].isIntersecting;
+        if (ora && !inVista) { inVista = true; ultimoCambio = performance.now(); window.requestAnimationFrame(giro); }
         inVista = ora;
-      }, { threshold: [0, 0.25] }).observe(sezione);
-    } else {
-      inVista = true;
-    }
-
-    setInterval(function () {
-      if (menoMovimento || !inVista) return;
-      if (Date.now() - ultimoCambio >= INTERVALLO) mostra((attuale + 1) % voci.length);
-    }, 250);
-
-    imposta(0);
+      }, { threshold: 0.25 }).observe(pila);
+    } else { inVista = true; window.requestAnimationFrame(giro); }
   });
 
   /* ---------- 7. FOTO IN DISSOLVENZA (Mole) ----------

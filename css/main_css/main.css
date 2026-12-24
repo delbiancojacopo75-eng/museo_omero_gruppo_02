@@ -1562,18 +1562,13 @@ a:focus-visible {
 
 
 /* --------------------------------------------------------------------------
-   11.1 NOVITÀ della home
-   Il titolo "Novità" resta fisso; sotto, gli eventi del momento cambiano da
-   soli: testo che entra da sinistra, foto che entra da destra.
+   11.1 NOVITÀ della home (desktop)
+   Il titolo "Novità" resta fisso; sotto, gli eventi stanno in fila e scorrono da soli o a mano,
+   fermandosi sempre sulle colonne: testo su 3, foto su 8.
    -------------------------------------------------------------------------- */
 @keyframes entra-destra {
   from { opacity: 0; transform: translateX(60px); }
   to   { opacity: 1; transform: none; }
-}
-
-@keyframes esce {
-  from { opacity: 1; }
-  to   { opacity: 0; }
 }
 
 .novita__titolo {
@@ -1584,35 +1579,24 @@ a:focus-visible {
   display: grid;
 }
 
-/* Tutte le novità stanno nella stessa cella: se ne vede una alla volta */
+/* Tutte le novità nella stessa cella: main.js le mette in fila e le sposta */
 .novita__voce {
   grid-area: 1 / 1;
   visibility: hidden;
-  opacity: 0;
 }
-
-.novita__voce.attiva {
-  visibility: visible;
-  opacity: 1;
+.novita__voce.attiva { visibility: visible; }
+.novita__pila.pronta {
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+  overscroll-behavior-x: contain;
 }
-
-.novita__voce.uscente {
-  visibility: visible;
-  animation: esce 700ms var(--easing-entrata) both;
-}
-
-.novita__voce.attiva .blocco-testo > * {
-  animation: entra-sinistra 1400ms var(--easing-entrata) both;
-}
-
-.novita__voce.attiva .blocco-testo > :nth-child(1) { animation-delay: 100ms; }
-.novita__voce.attiva .blocco-testo > :nth-child(2) { animation-delay: 200ms; }
-.novita__voce.attiva .blocco-testo > :nth-child(3) { animation-delay: 300ms; }
-.novita__voce.attiva .blocco-testo > :nth-child(4) { animation-delay: 400ms; }
-
-.novita__voce.attiva .novita__foto {
-  animation: entra-destra 1600ms var(--easing-entrata) 100ms both;
-}
+.novita__pila.pronta .novita__voce { will-change: transform; backface-visibility: hidden; }
+.novita__pila.trascina { cursor: grabbing; }
+.novita__pila.trascina a { pointer-events: none; }
+.novita__pila img { -webkit-user-drag: none; }
 
 .novita__foto {
   aspect-ratio: 900 / 376;
@@ -1684,13 +1668,6 @@ a:focus-visible {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .novita__voce.attiva .blocco-testo > *,
-  .novita__voce.attiva .novita__foto,
-  .novita__voce.uscente {
-    animation: none;
-  }
-}
 
 
 /* --------------------------------------------------------------------------
@@ -4708,10 +4685,6 @@ button.bottone,
     object-fit: cover;
   }
 
-  .novita__voce.attiva .novita__foto {
-    animation: comparsa 900ms var(--easing-entrata) 100ms both;
-  }
-
   /* Mole: niente cornice, foto grande da bordo a bordo (solo in home) */
   .dissolvenza:not(.tappa__foto) {
     width: 100vw;
@@ -6231,4 +6204,25 @@ main { overflow-x: clip; }
   .novita-scorri { scroll-snap-type: none; overscroll-behavior-x: contain; }
   /* locandina con scritta: il ritaglio tiene dentro tutto il titolo */
   .novita-card img[src*="missione"] { object-position: 13% 50%; }
+}
+
+/* ==========================================================================
+   74. DESKTOP: hero della home a tutto schermo; titolo su 8 colonne, testo e bottone su 5
+   ========================================================================== */
+@media (min-width: 992px) {
+  .hero:not(.hero--museo) { min-height: clamp(720px, calc(100svh - var(--header-altezza)), 1000px); }
+  .hero:not(.hero--museo) .display {
+    font-size: clamp(80px, 7.8vw, 124px);
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+  /* la sfumatura arriva fino in fondo al titolo, anche quando la foto si ingrandisce */
+  .hero:not(.hero--museo)::before {
+    background:
+      linear-gradient(90deg, rgba(11, 11, 11, 0.82) 0%, rgba(11, 11, 11, 0.66) 30%, rgba(11, 11, 11, 0.42) 50%, rgba(11, 11, 11, 0) 74%),
+      linear-gradient(180deg, rgba(11, 11, 11, 0.45) 0%, rgba(11, 11, 11, 0) 40%);
+  }
+  .hero:not(.hero--museo) .hero__testo { margin-top: 32px; margin-bottom: 40px; font-size: 28px; line-height: 38px; }
+  .hero:not(.hero--museo) .bottone { min-height: 64px; padding-left: 34px; padding-right: 34px; font-size: 18px; }
 }
