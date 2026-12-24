@@ -13,6 +13,7 @@ document.addEventListener('DOMContentLoaded', function () {
   /* ---------- 1. MEGA MENU ---------- */
   var bottoni = document.querySelectorAll('.nav__voce[aria-controls]');
   var velo = document.querySelector('.velo');
+  var barraVoci = document.querySelector('.nav__voci');   // con un menu aperto è rossa solo la voce aperta
 
   function chiudiTutto() {
     bottoni.forEach(function (b) {
@@ -20,6 +21,7 @@ document.addEventListener('DOMContentLoaded', function () {
       var pannello = document.getElementById(b.getAttribute('aria-controls'));
       if (pannello) pannello.hidden = true;
     });
+    if (barraVoci) barraVoci.classList.remove('con-menu-aperto');
     if (velo) velo.hidden = true;
   }
 
@@ -29,6 +31,7 @@ document.addEventListener('DOMContentLoaded', function () {
       chiudiTutto();
       if (!aperto) {
         bottone.setAttribute('aria-expanded', 'true');
+        if (barraVoci) barraVoci.classList.add('con-menu-aperto');
         document.getElementById(bottone.getAttribute('aria-controls')).hidden = false;
         if (velo) velo.hidden = false;
       }
@@ -137,7 +140,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var menoMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Testi che entrano da sinistra, uno dopo l'altro
-  var TESTI = 'h1, h2, h3, p, address, .pretitolo, .link-azione, .link-bianco, .bottone, ' +
+  var TESTI = 'h1, h2, h3, p, address, .sopratitolo, .link-azione, .link-bianco, .bottone, ' +
               '.statistiche li, .card-info, .modulo-newsletter, .footer__loghi, .footer__social, .footer__legale, ' +
               '.riga, .card-orizzontale, .card-grande, .tabella, .passo, .voce, .elenco-trattini, .riquadro, .opera, .prodotto, .indice';
 
@@ -181,13 +184,13 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
 
-  /* ---------- 5. CAROSELLO CHE SCORRE DA SOLO ----------
-     Le opere vengono duplicate per fare un giro continuo.
-     Si ferma quando ci passi sopra, quando lo usi da tastiera o col dito,
-     e quando è fuori dallo schermo. */
+  /* ---------- 5. OPERE CHE SCORRONO ----------
+     Le opere vengono duplicate per fare un giro continuo, nei due versi.
+     Desktop: scorrono da sole e si possono sempre spostare a destra e a sinistra, anche con il mouse
+     sopra un'opera: trackpad o rotella orizzontale, trascinamento, frecce. Dopo un gesto riposano un attimo.
+     Telefono: si scorrono con il dito. */
   document.querySelectorAll('[data-carosello]').forEach(function (carosello) {
     var lista = carosello.querySelector('.scorrimento');
-    var bottone = carosello.querySelector('.carosello__pausa');
     if (!lista) return;
 
     var originali = Array.prototype.slice.call(lista.children);
@@ -198,80 +201,130 @@ document.addEventListener('DOMContentLoaded', function () {
       lista.appendChild(copia);
     });
 
-    // Velocità in pixel al secondo (non per fotogramma): resta uguale anche se il computer rallenta.
-    // Quando ci passi sopra rallenta e si ferma dolcemente, e riparte allo stesso modo.
-    var PX_AL_SECONDO = 36;
-    var velocita = 0;
-    var posizione = 0;
-    var sopra = false;            // mouse, focus o dito sul carosello
-    var inVista = false;
-    var fermato = menoMovimento;  // con "meno movimento" parte fermo
-    var ultimo = null;
+    var PX_AL_SECONDO = 36;       // da solo
+    var PX_SOPRA = 14;            // con il mouse sopra rallenta, ma non si blocca
+    var RIPOSO = 2200;            // dopo un gesto aspetta prima di ripartire
+    var velocita = 0, posizione = 0, spinta = 0, obiettivo = null;
+    var sopra = false, fuoco = false, tocco = false, trascina = false, inVista = false;
+    var ultimoGesto = -1e9, ultimo = null, giroCompleto = 0;
     // Desktop: la fila si sposta con transform (sub-pixel, fluido) invece che con scrollLeft (a scatti di 1 px)
     var fluido = window.matchMedia('(min-width: 992px) and (hover: hover)').matches;
-    var giroCompleto = 0;
     function misura() { giroCompleto = lista.children[originali.length].offsetLeft - lista.children[0].offsetLeft; }
+    function disegna() {
+      if (!giroCompleto) misura();
+      if (!giroCompleto) return;
+      var p = ((posizione % giroCompleto) + giroCompleto) % giroCompleto;
+      lista.style.setProperty('--scorri', (-p).toFixed(2) + 'px');
+    }
+    function gesto() { ultimoGesto = performance.now(); velocita = 0; obiettivo = null; }
+
     if (fluido) {
       lista.classList.add('scorrimento--fluido');
       misura();
-      window.addEventListener('resize', misura);
-    }
+      window.addEventListener('resize', function () { misura(); disegna(); });
 
-    function aggiornaBottone() {
-      if (!bottone) return;
-      bottone.setAttribute('aria-pressed', fermato ? 'true' : 'false');
-      bottone.textContent = fermato ? 'Avvia lo scorrimento' : 'Ferma lo scorrimento';
+      // trackpad e rotella: il gesto orizzontale muove le opere, quello verticale la pagina
+      lista.addEventListener('wheel', function (e) {
+        var dx = e.shiftKey && !e.deltaX ? e.deltaY : e.deltaX;
+        if (Math.abs(dx) <= Math.abs(e.shiftKey ? 0 : e.deltaY)) return;
+        e.preventDefault();
+        if (e.deltaMode === 1) dx *= 24;
+        spinta = 0; gesto();
+        posizione += dx;
+        disegna();
+      }, { passive: false });
+
+      // trascinamento con il mouse
+      var x0 = 0, p0 = 0, xPrima = 0, tPrima = 0, preso = false;
+      lista.addEventListener('pointerdown', function (e) {
+        if (e.pointerType === 'touch' || e.button !== 0) return;
+        preso = true; trascina = false; x0 = xPrima = e.clientX; p0 = posizione; tPrima = e.timeStamp; spinta = 0; gesto();
+      });
+      window.addEventListener('pointermove', function (e) {
+        if (!preso) return;
+        var d = e.clientX - x0;
+        if (!trascina && Math.abs(d) > 5) { trascina = true; lista.classList.add('trascina'); }
+        if (!trascina) return;
+        var dt = Math.max(1, e.timeStamp - tPrima);
+        spinta = 0.7 * (-(e.clientX - xPrima) / dt * 1000) + 0.3 * spinta;
+        xPrima = e.clientX; tPrima = e.timeStamp;
+        posizione = p0 - d; gesto(); disegna();
+      });
+      window.addEventListener('pointerup', function (e) {
+        if (!preso) return;
+        preso = false;
+        if (!trascina) return;
+        if (e.timeStamp - tPrima > 80) spinta = 0;
+        gesto();
+        setTimeout(function () { trascina = false; lista.classList.remove('trascina'); }, 0);
+      });
+      window.addEventListener('pointercancel', function () { preso = trascina = false; lista.classList.remove('trascina'); });
+      // un trascinamento non apre la scheda dell'opera
+      lista.addEventListener('click', function (e) { if (trascina) { e.preventDefault(); e.stopPropagation(); } }, true);
+      lista.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+      // frecce
+      carosello.querySelectorAll('[data-sposta]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var passo = lista.children[1].offsetLeft - lista.children[0].offsetLeft;
+          var da = obiettivo === null ? posizione : obiettivo;
+          gesto(); spinta = 0;
+          obiettivo = (Math.round(da / passo) + parseInt(b.getAttribute('data-sposta'), 10)) * passo;
+        });
+      });
+
+      lista.addEventListener('mouseenter', function () { sopra = true; });
+      lista.addEventListener('mouseleave', function () { sopra = false; });
+      // da tastiera: l'opera con il focus si porta in vista
+      lista.addEventListener('focusin', function (e) {
+        fuoco = e.target.matches(':focus-visible');
+        lista.scrollLeft = 0;
+        if (fuoco) { spinta = 0; obiettivo = e.target.closest('li').offsetLeft - lista.children[0].offsetLeft; }
+      });
+      lista.addEventListener('focusout', function () { fuoco = false; lista.scrollLeft = 0; });
+    } else {
+      lista.addEventListener('touchstart', function () { tocco = true; }, { passive: true });
+      ['touchend', 'touchcancel'].forEach(function (ev) {
+        lista.addEventListener(ev, function () { tocco = false; posizione = lista.scrollLeft; ultimoGesto = performance.now(); }, { passive: true });
+      });
     }
-    aggiornaBottone();
 
     function giro(t) {
       if (ultimo === null) ultimo = t;
       var dt = Math.min(64, t - ultimo) / 1000;
       ultimo = t;
-      var meta = (!sopra && inVista && !fermato) ? PX_AL_SECONDO : 0;
+      var libero = inVista && !menoMovimento && !fuoco && !tocco && !preso && obiettivo === null && t - ultimoGesto > RIPOSO;
+      var meta = libero ? (sopra ? PX_SOPRA : PX_AL_SECONDO) : 0;
       velocita += (meta - velocita) * Math.min(1, dt * 4);     // accelera e frena in circa mezzo secondo
-      if (velocita > 0.05 || velocita < -0.05) {
-        if (fluido) {
-          if (!giroCompleto) misura();
+      if (fluido) {
+        if (obiettivo !== null) {                               // frecce e focus: arrivo morbido
+          posizione += (obiettivo - posizione) * Math.min(1, dt * (menoMovimento ? 60 : 9));
+          if (Math.abs(obiettivo - posizione) < 0.4) { posizione = obiettivo; obiettivo = null; ultimoGesto = t; }
+          disegna();
+        } else if (!preso && Math.abs(spinta) > 8) {            // inerzia dopo il trascinamento
+          posizione += spinta * dt;
+          spinta *= Math.pow(0.04, dt);
+          ultimoGesto = t;
+          disegna();
+        } else if (velocita > 0.05) {
           posizione += velocita * dt;
-          if (posizione >= giroCompleto) posizione -= giroCompleto;
-          lista.style.setProperty('--scorri', (-posizione).toFixed(2) + 'px');
-        } else {
-          var mezzo = lista.scrollWidth / 2;
-          if (Math.abs(lista.scrollLeft - posizione) > 2) posizione = lista.scrollLeft; // scroll a mano
-          posizione += velocita * dt;
-          if (posizione >= mezzo) posizione -= mezzo;
-          lista.scrollLeft = posizione;
+          disegna();
         }
+      } else if (velocita > 0.05) {
+        var mezzo = lista.scrollWidth / 2;
+        if (Math.abs(lista.scrollLeft - posizione) > 2) posizione = lista.scrollLeft; // scroll a mano
+        posizione += velocita * dt;
+        if (posizione >= mezzo) posizione -= mezzo;
+        lista.scrollLeft = posizione;
       }
       window.requestAnimationFrame(giro);
     }
 
-    ['mouseenter', 'focusin', 'touchstart'].forEach(function (ev) {
-      lista.addEventListener(ev, function () { sopra = true; }, { passive: true });
-    });
-    ['mouseleave', 'focusout', 'touchend'].forEach(function (ev) {
-      lista.addEventListener(ev, function () {
-        sopra = false;
-        if (fluido) lista.scrollLeft = 0; else posizione = lista.scrollLeft;
-      }, { passive: true });
-    });
-
-    if (bottone) {
-      bottone.addEventListener('click', function () {
-        fermato = !fermato;
-        aggiornaBottone();
-      });
-    }
-
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (voci) {
-        inVista = voci[0].isIntersecting;
-      }).observe(carosello);
+      new IntersectionObserver(function (voci) { inVista = voci[0].isIntersecting; }).observe(carosello);
     } else {
       inVista = true;
     }
-
     window.requestAnimationFrame(giro);
   });
 
@@ -448,7 +501,7 @@ document.addEventListener('DOMContentLoaded', function () {
         o.hidden = !vedi;
         if (vedi && !era) { o.classList.remove('appare'); void o.offsetWidth; o.classList.add('appare'); }
       });
-      if (conteggio) conteggio.textContent = (percorso || (tipologia ? tipologia : 'Tutte le opere')) + ' · ' + n + (n === 1 ? ' opera' : ' opere');
+      if (conteggio) conteggio.textContent = n + (n === 1 ? ' opera' : ' opere') + (percorso || tipologia || testo ? (n === 1 ? ' trovata' : ' trovate') : '');
       if (vuoto) vuoto.hidden = n > 0;
       if (altre) {
         altre.hidden = n <= visti;
@@ -1015,6 +1068,10 @@ document.addEventListener('DOMContentLoaded', function () {
     if (el.hasAttribute('data-evento')) el.setAttribute('data-stato', st);
     else { el.textContent = ETICHETTA[st]; el.setAttribute('data-stato', st); }
   });
+  // prenotazioni chiuse: il link non promette più di prenotare
+  document.querySelectorAll('[data-prenota-entro]').forEach(function (l) {
+    if (oggi > giorno(l.getAttribute('data-prenota-entro'))) l.textContent = 'Scopri di più →';
+  });
   // nell'elenco: prima in corso, poi in programma, poi conclusi
   var elenco = document.querySelector('[data-evento]');
   if (elenco) {
@@ -1093,7 +1150,7 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 })();
 
-/* ---------- OPERE su telefono: barra Filtri / Ordina e pannello dal basso ---------- */
+/* ---------- OPERE: bottone Filtri. Su telefono apre un pannello dal basso, su desktop una finestra con percorso, tipo e ordine ---------- */
 (function () {
   var foglio = document.getElementById('filtri-foglio');
   if (!foglio) return;
@@ -1108,9 +1165,8 @@ document.addEventListener('DOMContentLoaded', function () {
   var daCuiAperto = null;
 
   function apri(tipo, bottone) {
-    if (!telefono.matches) return;
     daCuiAperto = bottone;
-    foglio.setAttribute('data-mostra', tipo);
+    foglio.setAttribute('data-mostra', telefono.matches ? tipo : 'tutto');
     foglio.setAttribute('role', 'dialog');
     foglio.setAttribute('aria-modal', 'true');
     titolo.textContent = tipo === 'ordina' ? 'Ordina le opere' : 'Filtri';
@@ -1134,7 +1190,15 @@ document.addEventListener('DOMContentLoaded', function () {
   });
   document.querySelectorAll('[data-chiudi-foglio]').forEach(function (b) { b.addEventListener('click', chiudi); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') chiudi(); });
-  telefono.addEventListener('change', function (m) { if (!m.matches) chiudi(); });
+  telefono.addEventListener('change', chiudi);
+  // con il pannello aperto il tasto Tab gira solo al suo interno
+  foglio.addEventListener('keydown', function (e) {
+    if (e.key !== 'Tab' || !foglio.classList.contains('aperto')) return;
+    var el = Array.prototype.filter.call(foglio.querySelectorAll('button, input'), function (x) { return x.offsetParent !== null && (x.type !== 'radio' || x.checked); });
+    var primo = el[0], ultimo = el[el.length - 1];
+    if (e.shiftKey && document.activeElement === primo) { e.preventDefault(); ultimo.focus(); }
+    else if (!e.shiftKey && document.activeElement === ultimo) { e.preventDefault(); primo.focus(); }
+  });
 
   function scegli(nome, valore) {
     var r = foglio.querySelector('input[name="' + nome + '"][value="' + valore.replace(/"/g, '\\"') + '"]');
@@ -1154,9 +1218,15 @@ document.addEventListener('DOMContentLoaded', function () {
                 ' <span aria-hidden="true">×</span><span class="solo-sr">, togli il filtro</span></button>';
       }
     });
-    if (n > 1) html += '<button class="link-pulsante" type="button" data-togli="tutti">Togli tutti</button>';
+    var ord = foglio.querySelector('input[name="ordine"]:checked');
+    var ordinato = ord && ord.value !== 'museo';
+    if (ordinato && !telefono.matches) {
+      html += '<button class="filtro-attivo" type="button" data-togli="ordine">' + testo('ordine') +
+              ' <span aria-hidden="true">×</span><span class="solo-sr">, torna all\'ordine del museo</span></button>';
+    }
+    if (n + (ordinato && !telefono.matches ? 1 : 0) > 1) html += '<button class="link-pulsante" type="button" data-togli="tutti">Togli tutti</button>';
     attivi.innerHTML = html;
-    attivi.hidden = n === 0;
+    attivi.hidden = html === '';
     nFiltri.textContent = n;
     nFiltri.hidden = n === 0;
     ordineAttuale.textContent = testo('ordine');
@@ -1167,13 +1237,15 @@ document.addEventListener('DOMContentLoaded', function () {
     var b = e.target.closest('[data-togli]');
     if (!b) return;
     var cosa = b.getAttribute('data-togli');
-    if (cosa === 'tutti') { scegli('percorso', ''); scegli('tipologia', ''); }
+    if (cosa === 'tutti') azzera();
+    else if (cosa === 'ordine') scegli('ordine', 'museo');
     else scegli(cosa, '');
   });
-  foglio.querySelector('[data-azzera]').addEventListener('click', function () { scegli('percorso', ''); scegli('tipologia', ''); });
-  // nell'Ordina basta un tocco: si sceglie e il pannello si chiude
+  function azzera() { scegli('percorso', ''); scegli('tipologia', ''); if (!telefono.matches) scegli('ordine', 'museo'); }
+  foglio.querySelector('[data-azzera]').addEventListener('click', azzera);
+  // nell'Ordina (telefono) basta un tocco: si sceglie e il pannello si chiude
   foglio.querySelectorAll('input[name="ordine"]').forEach(function (r) {
-    r.addEventListener('change', function () { setTimeout(chiudi, 180); });
+    r.addEventListener('change', function () { if (telefono.matches) setTimeout(chiudi, 180); });
   });
   foglio.addEventListener('change', function () { setTimeout(aggiorna, 0); });
   if (conteggio && 'MutationObserver' in window) new MutationObserver(aggiorna).observe(conteggio, { childList: true, characterData: true, subtree: true });
@@ -1187,6 +1259,10 @@ document.addEventListener('DOMContentLoaded', function () {
   if (!document.querySelector('[data-opere]')) return;
   var NOMI = ['percorso', 'tipologia', 'ordine'];
   var par = new URLSearchParams(location.search);
+  // se torni da una scheda con il link "Opere" (indirizzo senza filtri) ritrovi i filtri che avevi scelto
+  try {
+    if (!location.search && /\/(opera_|scheda_opera_)[^/]*\.html/.test(document.referrer)) par = new URLSearchParams(sessionStorage.getItem('mo-filtri') || '');
+  } catch (e) { /* archivio non disponibile */ }
   NOMI.forEach(function (n) {
     var v = par.get(n);
     if (v === null) return;
@@ -1204,6 +1280,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (cerca && cerca.value.trim()) p.set('q', cerca.value.trim()); else p.delete('q');
     var q = p.toString();
     history.replaceState(history.state, '', location.pathname + (q ? '?' + q : '') + location.hash);
+    try { sessionStorage.setItem('mo-filtri', q); } catch (e) { /* archivio non disponibile */ }
   }
   document.querySelectorAll('input[name="percorso"], input[name="tipologia"], input[name="ordine"]').forEach(function (r) { r.addEventListener('change', salva); });
   var c = document.getElementById('cerca');
@@ -1345,4 +1422,224 @@ document.addEventListener('DOMContentLoaded', function () {
       setTimeout(function () { campo.focus({ preventScroll: true }); }, 300);
     });
   });
+})();
+
+
+/* ---------- HOME: tre modi per conoscere un'opera ----------
+   La stessa anfora in tre disegni: toccata (i punti si alzano dove passa la mano),
+   a occhi chiusi (le palpebre scendono e il contorno si ricostruisce al buio), ascoltata (la forma diventa suono).
+   Si muovono solo quando sono sullo schermo; con "meno movimento" restano ferme sull'immagine finale. */
+(function () {
+  var scene = document.querySelectorAll('[data-scena]');
+  if (!scene.length) return;
+  var FERMO = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var PROFILO = [[0, .40], [.04, .40], [.07, .27], [.24, .23], [.32, .42], [.42, .86], [.50, .96], [.60, .88], [.74, .58], [.88, .28], [.93, .22], [.95, .40], [1, .42]];
+  function raggio(t) {
+    for (var i = 1; i < PROFILO.length; i++) {
+      if (t <= PROFILO[i][0]) {
+        var a = PROFILO[i - 1], b = PROFILO[i], u = (t - a[0]) / (b[0] - a[0]);
+        u = u * u * (3 - 2 * u);
+        return a[1] + (b[1] - a[1]) * u;
+      }
+    }
+    return 0;
+  }
+  function manico(u) {   // curva del manico destro, da u=0 (collo) a u=1 (spalla)
+    var k = 1 - u;
+    return [k * k * .26 + 2 * k * u * 1.05 + u * u * .60, k * k * .07 + 2 * k * u * .04 + u * u * .36];
+  }
+  function morbido(x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
+
+  scene.forEach(function (box) {
+    var tipo = box.getAttribute('data-scena'), tela = box.querySelector('canvas'), c = tela.getContext('2d');
+    var mano = box.querySelector('.scena__mano');
+    var W = 0, H = 0, h, mezzo, cx, cima, punti = [], contorno = [], tempo = 0, ultimo = null, vista = false;
+    var px = null, py = null, mx = 0, my = 0, forza = 0, sopra = false;
+
+    function misura() {
+      var r = box.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1);
+      if (!r.width) return;
+      W = r.width; H = r.height;
+      tela.width = Math.round(W * d); tela.height = Math.round(H * d);
+      c.setTransform(d, 0, 0, d, 0, 0);
+      h = H * .84; mezzo = h * .33; cx = W / 2; cima = H * .08;
+      mx = cx; my = cima;
+      if (tipo === 'tocca') {
+        var passo = Math.max(13, W / 30), nx = Math.floor(W / passo), ny = Math.floor(H / passo);
+        var ox = (W - (nx - 1) * passo) / 2, oy = (H - (ny - 1) * passo) / 2;
+        punti = [];
+        for (var j = 0; j < ny; j++) for (var i = 0; i < nx; i++) {
+          var x = ox + i * passo, y = oy + j * passo, t = (y - cima) / h, dx = Math.abs(x - cx) / mezzo;
+          var dentro = t >= 0 && t <= 1 && dx <= raggio(t);
+          for (var u = 0; !dentro && u <= 1; u += .05) {
+            var m = manico(u);
+            if (Math.hypot((dx - m[0]) * mezzo, (t - m[1]) * h) < passo * .55) dentro = true;
+          }
+          punti.push({ x: x, y: y, su: dentro, e: FERMO && dentro ? 1 : 0, passo: passo });
+        }
+      }
+      if (tipo === 'occhi') {
+        contorno = [];
+        var k, q;
+        for (k = 0; k <= 60; k++) contorno.push([cx - raggio(k / 60) * mezzo, cima + k / 60 * h]);
+        for (k = -5; k <= 5; k++) contorno.push([cx + k / 5 * .42 * mezzo, cima + h]);
+        for (k = 60; k >= 0; k--) contorno.push([cx + raggio(k / 60) * mezzo, cima + k / 60 * h]);
+        for (k = 5; k >= -5; k--) contorno.push([cx + k / 5 * .40 * mezzo, cima]);
+        for (k = 0; k <= 16; k++) { q = manico(k / 16); contorno.push([cx - q[0] * mezzo, cima + q[1] * h]); }
+        for (k = 16; k >= 0; k--) { q = manico(k / 16); contorno.push([cx + q[0] * mezzo, cima + q[1] * h]); }
+      }
+    }
+
+    function anfora(colore) {
+      var k;
+      c.fillStyle = colore; c.strokeStyle = colore;
+      c.beginPath();
+      for (k = 0; k <= 60; k++) c.lineTo(cx - raggio(k / 60) * mezzo, cima + k / 60 * h);
+      for (k = 60; k >= 0; k--) c.lineTo(cx + raggio(k / 60) * mezzo, cima + k / 60 * h);
+      c.closePath(); c.fill();
+      c.lineWidth = mezzo * .13; c.lineCap = 'round';
+      [-1, 1].forEach(function (v) {
+        c.beginPath();
+        for (k = 0; k <= 16; k++) { var q = manico(k / 16); c.lineTo(cx + v * q[0] * mezzo, cima + q[1] * h); }
+        c.stroke();
+      });
+    }
+
+    /* 1 · TOCCARLA */
+    function tocca(dt) {
+      var tx, ty;
+      if (px !== null) { tx = px; ty = py; }
+      else {
+        tx = cx + Math.cos(tempo * 1.5) * mezzo * .8;
+        ty = cima + h * (.5 - .46 * Math.cos(tempo * .55));
+      }
+      var k = Math.min(1, dt * (px !== null ? 16 : 5));
+      mx += (tx - mx) * k; my += (ty - my) * k;
+      if (mano) mano.style.transform = 'translate3d(' + mx.toFixed(1) + 'px,' + my.toFixed(1) + 'px,0)';
+      c.clearRect(0, 0, W, H);
+      var R = Math.max(54, W * .15);
+      punti.forEach(function (p) {
+        var d = Math.hypot(p.x - mx, p.y - my);
+        if (!FERMO) {
+          if (d < R) p.e = Math.min(1, p.e + (1 - d / R) * dt * 9);
+          p.e = Math.max(0, p.e - dt * (p.su ? .13 : 1.6));
+        }
+        var e = morbido(p.e), r = 1.7 + e * (p.su ? p.passo * .40 - 1.7 : 1.3);
+        c.fillStyle = p.su && e > .02 ? 'rgb(' + Math.round(150 + 64 * e) + ',' + Math.round(140 * (1 - e)) + ',' + Math.round(126 - 98 * e) + ')' : '#968c7e';
+        c.beginPath(); c.arc(p.x, p.y, r, 0, 6.2832); c.fill();
+      });
+    }
+
+    /* 2 · A OCCHI CHIUSI */
+    function occhi() {
+      var T = FERMO ? 7.6 : tempo % 10, ap;
+      if (T < 1.9) ap = 1;
+      else if (T < 2.35) ap = 1 - .75 * Math.sin((T - 1.9) / .45 * Math.PI);     // un battito
+      else if (T < 2.8) ap = 1;
+      else if (T < 3.6) ap = 1 - morbido((T - 2.8) / .8);
+      else if (T < 9.2) ap = 0;
+      else ap = morbido((T - 9.2) / .8);
+      c.clearRect(0, 0, W, H);
+      anfora('#0b0b0b');
+      c.fillStyle = '#d6001c';
+      c.fillRect(cx - raggio(.5) * mezzo, cima + h * .485, raggio(.5) * mezzo * 2, h * .035);
+      // palpebre
+      c.fillStyle = '#0b0b0b';
+      [-1, 1].forEach(function (v) {
+        c.beginPath();
+        c.moveTo(-2, v < 0 ? -2 : H + 2);
+        for (var i = 0; i <= 24; i++) {
+          var u = i / 12 - 1;
+          c.lineTo((u + 1) / 2 * W + (i ? 2 : -2), H / 2 + v * ap * H * (.62 * (1 - u * u) + .56) - v * (ap === 0 ? 1 : 0));
+        }
+        c.lineTo(W + 2, v < 0 ? -2 : H + 2);
+        c.closePath(); c.fill();
+      });
+      // al buio il dito segue il contorno
+      if (ap === 0) {
+        var n = Math.floor(morbido((T - 3.8) / 3.9) * contorno.length);
+        c.fillStyle = '#ffffff';
+        for (var i = 0; i < n; i++) { c.beginPath(); c.arc(contorno[i][0], contorno[i][1], 2.1, 0, 6.2832); c.fill(); }
+        if (n > 0 && n < contorno.length) {
+          c.fillStyle = '#f0503f';
+          c.beginPath(); c.arc(contorno[n - 1][0], contorno[n - 1][1], 9, 0, 6.2832); c.fill();
+        }
+      }
+    }
+
+    /* 3 · ASCOLTARLA */
+    function ascolta(dt) {
+      forza += ((sopra ? 1 : 0) - forza) * Math.min(1, dt * 5);
+      c.clearRect(0, 0, W, H);
+      var n = 27, passo = h / n;
+      c.lineCap = 'round'; c.lineWidth = passo * .46; c.strokeStyle = '#ffffff';
+      var t = FERMO ? 1.1 : tempo;
+      for (var i = 0; i < n; i++) {
+        var q = (i + .5) / n;
+        var onda = .5 + .5 * Math.sin(t * 5.2 - i * .62) * Math.sin(t * 1.9 + i * .23);
+        var amp = .16 + .20 * forza;
+        var l = raggio(q) * mezzo * (1 - amp + 2 * amp * onda);
+        var y = cima + (i + .5) * passo;
+        c.beginPath(); c.moveTo(cx - l, y); c.lineTo(cx + l, y); c.stroke();
+        // l'eco che esce ai lati
+        var eco = Math.max(0, Math.sin(t * 5.2 - i * .62 - 1.2)) * (.35 + .65 * forza);
+        if (eco > .12) {
+          c.globalAlpha = eco * .65;
+          var e0 = l + mezzo * .22, e1 = e0 + mezzo * .34 * eco;
+          c.beginPath(); c.moveTo(cx - e0, y); c.lineTo(cx - e1, y); c.moveTo(cx + e0, y); c.lineTo(cx + e1, y); c.stroke();
+          c.globalAlpha = 1;
+        }
+      }
+    }
+
+    function disegna(dt) { if (!W) return; (tipo === 'tocca' ? tocca : tipo === 'occhi' ? occhi : ascolta)(dt); }
+    function giro(t) {
+      if (!vista) { ultimo = null; return; }
+      var dt = ultimo === null ? 0 : Math.min(.05, (t - ultimo) / 1000);
+      ultimo = t; tempo += dt;
+      disegna(dt);
+      requestAnimationFrame(giro);
+    }
+
+    misura(); disegna(0);
+    if ('ResizeObserver' in window) new ResizeObserver(function () { misura(); disegna(0); }).observe(box);
+    if (FERMO) return;
+    new IntersectionObserver(function (v) {
+      var ora = v[0].isIntersecting;
+      if (ora && !vista) { vista = true; requestAnimationFrame(giro); }
+      vista = ora;
+    }, { threshold: 0.05 }).observe(box);
+
+    box.addEventListener('pointermove', function (e) {
+      var r = box.getBoundingClientRect();
+      px = e.clientX - r.left; py = e.clientY - r.top;
+    });
+    box.addEventListener('pointerenter', function () { sopra = true; });
+    ['pointerleave', 'pointercancel'].forEach(function (ev) { box.addEventListener(ev, function () { px = py = null; sopra = false; }); });
+  });
+})();
+
+/* ---------- SERVIZI TIFLODIDATTICI: scrivi il tuo nome in Braille ---------- */
+(function () {
+  var campo = document.querySelector('[data-braille-campo]'), esito = document.querySelector('[data-braille-esito]');
+  if (!campo || !esito) return;
+  var P = { a: '1', b: '12', c: '14', d: '145', e: '15', f: '124', g: '1245', h: '125', i: '24', j: '245', k: '13', l: '123', m: '134', n: '1345', o: '135', p: '1234', q: '12345', r: '1235', s: '234', t: '2345', u: '136', v: '1236', w: '2456', x: '1346', y: '13456', z: '1356', 'à': '12356', 'è': '2346', 'é': '123456', 'ì': '34', 'ò': '346', 'ù': '23456' };
+  var POS = { 1: [0, 0], 2: [0, 1], 3: [0, 2], 4: [1, 0], 5: [1, 1], 6: [1, 2] };
+  function disegna() {
+    var k = 0, d = '';
+    campo.value.toLowerCase().split('').forEach(function (l) {
+      if (l === ' ') { k++; return; }
+      var q = P[l] || P[l.normalize('NFD')[0]];
+      if (!q) return;
+      for (var n = 1; n <= 6; n++) {
+        var su = q.indexOf(n) > -1;
+        d += '<circle' + (su ? '' : ' class="braille__vuoto"') + ' cx="' + (k * 24 + POS[n][0] * 10 + 4) + '" cy="' + (POS[n][1] * 10 + 4) + '" r="' + (su ? 3.6 : 1.5) + '"/>';
+      }
+      k++;
+    });
+    var w = Math.max(1, k) * 24 - 6;
+    esito.innerHTML = '<svg class="prova-braille__svg" viewBox="0 0 ' + w + ' 28" fill="currentColor" aria-hidden="true" focusable="false">' + d + '</svg>';
+  }
+  campo.addEventListener('input', disegna);
+  campo.addEventListener('focus', function () { campo.select(); });
 })();
