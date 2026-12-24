@@ -975,62 +975,78 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 });
 
-/* ---------- NOVITÀ su telefono: scorrimento continuo ----------
-   Le card vengono copiate prima e dopo; quando si arriva in fondo
-   (o all'inizio) si torna senza scatti alla copia centrale. */
+/* ---------- NOVITÀ su telefono: scorrono piano da sole, e con il dito quando vuoi ----------
+   Le card vengono copiate quattro volte (si parte dal gruppo centrale): il giro non finisce mai, né a destra né a sinistra.
+   Mentre tocchi (e finché lo slancio del dito non è finito) comandi tu; poi ripartono da dove le hai lasciate. */
 (function () {
   document.querySelectorAll('[data-giro]').forEach(function (lista) {
     var originali = Array.prototype.slice.call(lista.children);
     if (originali.length < 2) return;
-    function copia(prima) {
-      originali.forEach(function (li) {
-        var c = li.cloneNode(true);
-        c.setAttribute('aria-hidden', 'true');
-        c.querySelectorAll('a').forEach(function (a) { a.setAttribute('tabindex', '-1'); });
-        if (prima) lista.insertBefore(c, lista.firstChild); else lista.appendChild(c);
-      });
-    }
-    copia(false); copia(false);
-    var giro = 0;
-    function misura() {
-      giro = lista.children[originali.length].offsetLeft - lista.children[0].offsetLeft;
-    }
+    for (var k = 0; k < 4; k++) originali.forEach(function (li) {
+      var c = li.cloneNode(true);
+      c.setAttribute('aria-hidden', 'true');
+      c.querySelectorAll('a').forEach(function (a) { a.setAttribute('tabindex', '-1'); });
+      lista.appendChild(c);
+    });
+
+    var PX_AL_SECONDO = 30, RIPOSO = 1600;
+    var fermo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var giro = 0, posizione = 0, velocita = 0, ultimo = null, ultimoGesto = -1e9;
+    var dito = false, fuoco = false, visibile = false, attesa;
+
+    function misura() { giro = lista.children[originali.length].offsetLeft - lista.children[0].offsetLeft; }
+    function vai(x) { lista.scrollLeft = x; posizione = x; }
     function centra() {
-      if (lista.offsetParent === null) return;
+      if (lista.offsetParent === null) return;     // su desktop la lista non si vede
       misura();
-      if (lista.scrollLeft < 1) lista.scrollLeft = giro;
+      if (lista.scrollLeft < 1) vai(giro * 2);
     }
-    var attesa;
+    // giro infinito anche a mano: a ogni tocco e a movimento finito si torna, senza che si veda, verso la copia centrale,
+    // così c'è sempre spazio per scorrere da tutte e due le parti
+    function rientra() {
+      if (!giro) return;
+      var x = lista.scrollLeft;
+      while (x >= giro * 2.6) x -= giro;
+      while (x < giro * 1.6) x += giro;
+      if (Math.abs(x - lista.scrollLeft) > 2) vai(x);
+    }
+
     lista.addEventListener('scroll', function () {
+      if (Math.abs(lista.scrollLeft - posizione) > 2) { ultimoGesto = performance.now(); velocita = 0; }   // lo sta muovendo la persona
       clearTimeout(attesa);
-      attesa = setTimeout(function () {
-        if (!giro) misura();
-        var x = lista.scrollLeft;
-        if (x >= giro * 2) lista.scrollLeft = x - giro;
-        else if (x < giro * 0.5) lista.scrollLeft = x + giro;
-      }, 90);
+      attesa = setTimeout(function () { if (!dito) rientra(); }, 120);
     }, { passive: true });
+    lista.addEventListener('touchstart', function () { rientra(); dito = true; velocita = 0; }, { passive: true });
+    ['touchend', 'touchcancel'].forEach(function (ev) {
+      lista.addEventListener(ev, function () { dito = false; ultimoGesto = performance.now(); }, { passive: true });
+    });
+    lista.addEventListener('focusin', function (e) { fuoco = e.target.matches(':focus-visible'); });
+    lista.addEventListener('focusout', function () { fuoco = false; });
     window.addEventListener('resize', function () { giro = 0; centra(); });
     centra();
+    if (fermo) return;
 
-    // giro automatico: ogni 5 secondi la card successiva, finché nessuno tocca
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var OGNI = 5000, RIPOSO = 8000;
-    var fermoFino = 0, visibile = false;
-    function avanti() {
-      if (!visibile || document.hidden || lista.offsetParent === null || Date.now() < fermoFino) return;
-      var card = lista.children[0];
-      var passo = card.offsetWidth + parseFloat(getComputedStyle(lista).columnGap || 16);
-      lista.scrollBy({ left: passo, behavior: 'smooth' });
+    function passo(t) {
+      if (!visibile) { ultimo = null; return; }
+      var dt = ultimo === null ? 0 : Math.min(64, t - ultimo) / 1000;
+      ultimo = t;
+      if (!dito && !fuoco && t - ultimoGesto > RIPOSO && lista.offsetParent !== null) {
+        if (!giro) misura();
+        if (Math.abs(lista.scrollLeft - posizione) > 2) posizione = lista.scrollLeft;
+        velocita += (PX_AL_SECONDO - velocita) * Math.min(1, dt * 2);     // riparte piano
+        posizione += velocita * dt;
+        if (posizione >= giro * 3) posizione -= giro;
+        lista.scrollLeft = posizione;
+      }
+      requestAnimationFrame(passo);
     }
-    function tocco() { fermoFino = Date.now() + RIPOSO; }
-    ['pointerdown', 'touchstart', 'wheel', 'keydown', 'focusin'].forEach(function (ev) {
-      lista.addEventListener(ev, tocco, { passive: true });
-    });
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (voci) { visibile = voci[0].isIntersecting; }, { threshold: 0.5 }).observe(lista);
-    } else { visibile = true; }
-    setInterval(avanti, OGNI);
+      new IntersectionObserver(function (v) {
+        var ora = v[0].isIntersecting;
+        if (ora && !visibile) { visibile = true; requestAnimationFrame(passo); }
+        visibile = ora;
+      }, { threshold: 0.2 }).observe(lista);
+    } else { visibile = true; requestAnimationFrame(passo); }
   });
 })();
 

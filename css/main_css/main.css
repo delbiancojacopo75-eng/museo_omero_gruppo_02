@@ -6207,3 +6207,28 @@ main { overflow-x: clip; }
   .carosello__freccia:hover { background-color: var(--colore-rosso); border-color: var(--colore-rosso); }
   .carosello__freccia:focus-visible { outline: 2px solid #ffffff; outline-offset: 3px; }
 }
+
+/* ==========================================================================
+   73. TELEFONO: hero della home più grande; novità che scorrono da sole e con il dito (niente scatti)
+   ========================================================================== */
+@media (max-width: 991.98px) {
+  .hero:not(.hero--museo) { min-height: max(760px, calc(100svh - var(--header-altezza))); }
+  .hero:not(.hero--museo) .container { padding-top: 56px; }
+  .hero:not(.hero--museo) .display {
+    font-size: clamp(56px, 18.5vw, 104px);
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+  }
+  .hero:not(.hero--museo) .hero__testo {
+    max-width: 560px;
+    margin-top: 28px;
+    margin-bottom: 36px;
+    font-size: 23px;
+    line-height: 31px;
+  }
+  .hero:not(.hero--museo) .bottone { min-height: 64px; padding-left: clamp(24px, 8vw, 32px); padding-right: clamp(24px, 8vw, 32px); font-size: clamp(16px, 4.6vw, 18px); white-space: nowrap; }
+
+  .novita-scorri { scroll-snap-type: none; overscroll-behavior-x: contain; }
+  /* locandina con scritta: il ritaglio tiene dentro tutto il titolo */
+  .novita-card img[src*="missione"] { object-position: 13% 50%; }
+}
