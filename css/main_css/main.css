@@ -6201,7 +6201,7 @@ main { overflow-x: clip; }
     font-size: 23px;
     line-height: 31px;
   }
-  .hero:not(.hero--museo) .bottone { min-height: 64px; padding-left: clamp(24px, 8vw, 32px); padding-right: clamp(24px, 8vw, 32px); font-size: clamp(16px, 4.6vw, 18px); white-space: nowrap; }
+  .hero:not(.hero--museo) .bottone { min-height: 50px; padding-left: 24px; padding-right: 24px; font-size: 15px; white-space: nowrap; }
 
   .novita-scorri { scroll-snap-type: none; overscroll-behavior-x: contain; }
   /* locandina con scritta: il ritaglio tiene dentro tutto il titolo */
@@ -6226,7 +6226,7 @@ main { overflow-x: clip; }
       linear-gradient(180deg, rgba(11, 11, 11, 0.45) 0%, rgba(11, 11, 11, 0) 40%);
   }
   .hero:not(.hero--museo) .hero__testo { margin-top: 32px; margin-bottom: 40px; font-size: 28px; line-height: 38px; }
-  .hero:not(.hero--museo) .bottone { min-height: 64px; padding-left: 34px; padding-right: 34px; font-size: 18px; }
+  .hero:not(.hero--museo) .bottone { min-height: 52px; padding-left: 26px; padding-right: 26px; font-size: 16px; }
 }
 
 /* con "meno movimento" il cartello è subito intero: il "non" non deve mai mancare */
