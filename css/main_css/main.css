@@ -6048,43 +6048,58 @@ main { overflow-x: clip; }
    68. CHI SIAMO
    ========================================================================== */
 .guida__testa { margin-bottom: 56px; }
-.persona__nome {
-  margin-top: 24px;
-  font-size: clamp(30px, 3vw, 42px);
-  line-height: 1.1;
+/* tre righe uguali: il nome in grande, il ruolo accanto */
+.guida__elenco { border-top: 1px solid #3a3833; }
+.guida__persona {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 40px;
+  padding: 30px 0 34px;
+  border-bottom: 1px solid #3a3833;
 }
-.persona__nome--grande { margin-top: 0; font-size: clamp(48px, 6.4vw, 92px); line-height: 0.98; letter-spacing: -0.02em; }
-.persona__ruolo {
-  margin-top: 10px;
+.guida__nome {
+  flex: 1 1 auto;
+  font-size: clamp(36px, 6.1vw, 88px);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+.guida__ruolo {
   font-family: var(--font-titoli);
   font-weight: var(--peso-titoli-medio);
   font-size: 20px;
   line-height: 27px;
   color: var(--colore-rosso-su-scuro);
 }
-.persona__testo { margin-top: 18px; max-width: 460px; }
-@media (min-width: 992px) { .persona--prima > :last-child { padding-left: 48px; } }
-.persona--prima .link-azione { display: inline-block; margin-top: 20px; }
-.persona__foto { margin: 0; }
-.persona__foto img { display: block; width: 100%; height: auto; }
-.persona__foto figcaption { margin-top: 10px; color: var(--colore-grigio-su-scuro); font-size: var(--fs-piccolo); line-height: var(--lh-piccolo); }
-.guida__altri { margin-top: 56px; }
-.card-info--persona h3 { font-size: clamp(28px, 2.6vw, 38px); line-height: 1.12; color: #0b0b0b; }
-.persona__ritratto { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.guida__foto { align-self: center; width: 120px; aspect-ratio: 35 / 45; object-fit: cover; }
 
-.insieme__elenco li {
+/* istituzioni: ogni riga porta al sito ufficiale */
+.insieme__elenco li { border-bottom: 1px solid #cfc8bc; }
+.insieme__elenco li:first-child { border-top: 1px solid #cfc8bc; }
+.insieme__elenco a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
   padding: 16px 0;
-  border-bottom: 1px solid #cfc8bc;
+  color: #0b0b0b;
   font-family: var(--font-titoli);
   font-weight: var(--peso-titoli-medio);
   font-size: clamp(22px, 2.2vw, 30px);
   line-height: 1.2;
+  text-decoration: none;
 }
-.insieme__elenco li:first-child { border-top: 1px solid #cfc8bc; }
+.insieme__freccia { flex: none; color: var(--accento); transition: transform 300ms var(--easing-entrata); }
+.insieme__elenco a:hover { color: var(--accento); }
+.insieme__elenco a:hover .insieme__freccia { transform: translate(4px, -4px); }
 
+@media (min-width: 992px) {
+  .guida__persona { align-items: center; }
+  .guida__ruolo { flex: 0 0 300px; }
+}
 @media (max-width: 991.98px) {
   .guida__testa { margin-bottom: 32px; }
-  .guida__altri { margin-top: 40px; }
+  .guida__persona { flex-direction: column; padding: 22px 0 24px; }
 }
 
 /* ==========================================================================
@@ -6192,6 +6207,3 @@ main { overflow-x: clip; }
   .carosello__freccia:hover { background-color: var(--colore-rosso); border-color: var(--colore-rosso); }
   .carosello__freccia:focus-visible { outline: 2px solid #ffffff; outline-offset: 3px; }
 }
-
-/* i riquadri panna tengono i loro colori anche su fondo nero */
-.sfondo-nero .card-info p { color: var(--colore-grigio); }
