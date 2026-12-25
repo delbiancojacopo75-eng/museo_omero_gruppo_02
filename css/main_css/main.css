@@ -6407,31 +6407,44 @@ main { overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) { .tour__copertina img { animation: none; } }
 
 /* ==========================================================================
-   80. NEWSLETTER: la frase in grande, sotto le foto che scorrono
+   80. NEWSLETTER: una fascia divisa a metà (la frase su rosso, l'iscrizione su panna), sotto le foto che scorrono
    ========================================================================== */
+.lettera { background: var(--colore-carta); }
+.lettera__frase { padding-top: 56px; padding-bottom: 60px; background: var(--colore-rosso); color: #ffffff; }
+@media (max-width: 991.98px) { .lettera__frase { box-shadow: 0 0 0 100vmax var(--colore-rosso); clip-path: inset(0 -100vmax); } }     /* il rosso arriva ai bordi dello schermo */
 .lettera__titolo {
-  font-size: clamp(44px, 6.2vw, 96px);
-  line-height: 1;
+  font-size: clamp(44px, 5vw, 80px);
+  line-height: 1.02;
   letter-spacing: -0.02em;
 }
-.lettera__testo { margin-top: 32px; font-size: 22px; line-height: 33px; }
+.lettera__testo { margin-top: 24px; font-size: 18px; line-height: 27px; }
+.lettera__modulo { padding-top: 52px; padding-bottom: 60px; }
+.lettera__modulo .modulo,
+.lettera__modulo .modulo__esito { margin-top: 28px; }
+.lettera__modulo .modulo__esito { background: #ffffff; }
+@media (min-width: 992px) {
+  .lettera { background: linear-gradient(90deg, var(--colore-rosso) 50%, var(--colore-carta) 50%); }
+  .lettera .row { min-height: 640px; align-items: center; }
+  .lettera__frase { padding-top: 88px; padding-bottom: 88px; padding-right: 48px; background: none; }
+  .lettera__testo { max-width: 520px; margin-top: 32px; font-size: 21px; line-height: 32px; }
+  .lettera__modulo { padding-top: 80px; padding-bottom: 80px; }
+}
+
+.lettera-foto { padding: 80px 0; }
 .lettera__foto {
   position: relative;
   display: flex;
   gap: 16px;
-  margin-top: 64px;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
 }
 .lettera__foto::-webkit-scrollbar { display: none; }
 .lettera__foto li { flex: none; }
-.lettera__foto img { display: block; width: auto; height: clamp(260px, 30vw, 460px); max-width: none; }
-.lettera.sezione { padding-bottom: 96px; }
+.lettera__foto img { display: block; width: auto; height: clamp(260px, 32vw, 500px); max-width: none; }
 @media (max-width: 991.98px) {
-  .lettera__foto { gap: 10px; margin-top: 44px; }
-  .lettera.sezione { padding-bottom: 56px; }
-  .lettera__testo { font-size: 18px; line-height: 27px; }
+  .lettera-foto { padding: 48px 0; }
+  .lettera__foto { gap: 10px; }
 }
 
 /* ==========================================================================
