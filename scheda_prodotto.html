@@ -7,9 +7,9 @@
   <meta name="description" content="L&#x27;ombra vede, catalogo in vendita nel negozio del Museo Omero di Ancona. Una scatola con i profili a rilievo e, dentro, 54 schede da consultare e…">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/bootstrap-grid.css">
-  <link rel="stylesheet" href="css/main_css/main.css?v=202612241810">
-  <script src="js/main_js/ricerca.js?v=202612241810" defer></script>
-  <script src="js/main_js/main.js?v=202612241810" defer></script>
+  <link rel="stylesheet" href="css/main_css/main.css?v=202612252227">
+  <script src="js/main_js/ricerca.js?v=202612252227" defer></script>
+  <script src="js/main_js/main.js?v=202612252227" defer></script>
 </head>
 <body>
   <a class="salta-contenuto" href="#contenuto">Salta al contenuto</a>
@@ -65,14 +65,15 @@
 </svg>
                 <span class="nav__etichetta">Cerca</span>
               </button>
-              <a class="nav__icona" href="negozio.html">
+              <a class="nav__icona" href="negozio.html" data-icona-negozio>
                 <svg class="icona" aria-hidden="true" focusable="false" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g>
 <path d="M4 7H18L16.8 19H5.2L4 7Z" stroke-width="1.6" stroke-linejoin="round" stroke="currentColor"/>
 <path d="M8 7V5.5C8 3.8 9.3 2.5 11 2.5C12.7 2.5 14 3.8 14 5.5V7" stroke-width="1.6" stroke="currentColor"/>
 </g>
 </svg>
-                <span class="nav__etichetta">Negozio</span>
+                <span class="nav__numero" data-numero-carrello hidden></span>
+                <span class="nav__etichetta" data-etichetta-negozio>Negozio</span>
               </a>
               <button class="nav__panino" type="button" aria-expanded="false" aria-controls="menu-mobile" data-apri-panino>
                 <span class="nav__panino-righe" aria-hidden="true"><span></span><span></span><span></span></span>
@@ -347,9 +348,9 @@
                 <label class="prodotto-scelta__nome" for="quantita">Quante copie</label>
                 <div class="prodotto-acquista">
                   <div class="contatore"><button class="contatore__bottone" type="button" data-meno aria-controls="quantita" aria-label="Una copia in meno"><span aria-hidden="true">−</span></button><input id="quantita" name="quantita" type="number" inputmode="numeric" min="1" max="20" value="1"><button class="contatore__bottone" type="button" data-piu aria-controls="quantita" aria-label="Una copia in più"><span aria-hidden="true">+</span></button></div>
-                  <button class="bottone" type="button" data-aggiungi>Aggiungi al carrello <span aria-hidden="true">→</span></button>
+                  <button class="bottone" type="button" data-aggiungi data-id="ombra_vede" data-titolo="L&#x27;ombra vede" data-prezzo="20.0" data-url="scheda_prodotto.html">Aggiungi al carrello <span aria-hidden="true">→</span></button>
                 </div>
-                <p class="prodotto-consegna">Ritiro gratuito al museo, oppure spedizione in 3–5 giorni.</p>
+                <p class="prodotto-consegna">Ritiro al museo o spedizione a casa in <span class="text-nowrap">3–5 giorni</span>: è gratis.</p>
               </div>
               <section class="dati-opera prodotto-dati"><h2 class="dati-opera__titolo">Scheda tecnica</h2><dl class="dati-opera__griglia"><div class="dato-opera"><dt>Contenuto</dt><dd>54 schede in formato A4</dd></div><div class="dato-opera"><dt>A cura di</dt><dd>Maurizio Bolognini</dd></div><div class="dato-opera"><dt>Mostra</dt><dd>Mole Vanvitelliana, 2024–2025</dd></div></dl></section>
             </div>
@@ -362,7 +363,7 @@
       <div class="container">
         <h2 class="h1 mb-5">Ti potrebbe interessare</h2>
         <div class="row gy-5">
-          <div class="col-12 col-sm-6 col-lg-4">
+          <div class="col-12 col-sm-6 col-lg-4 prodotto-cella">
             <a class="prodotto" href="prodotto_estetica_tattilita.html">
               <span class="prodotto__copertina"><img src="img/libro_estetica_tattilita.webp" alt="Copertina di Per un&#x27;estetica della tattilità" loading="lazy"></span>
               <span class="prodotto__tipo">Libro</span>
@@ -370,8 +371,9 @@
               <span class="prodotto__autore">Aldo Grassini</span>
               <span class="prodotto__prezzo d-block">€ 12,00</span>
             </a>
+            <button class="prodotto-piu" type="button" data-aggiungi data-id="estetica_tattilita" data-titolo="Per un&#x27;estetica della tattilità" data-prezzo="12.0" data-url="prodotto_estetica_tattilita.html" aria-label="Aggiungi Per un&#x27;estetica della tattilità al carrello"><span aria-hidden="true">+</span></button>
           </div>
-          <div class="col-12 col-sm-6 col-lg-4">
+          <div class="col-12 col-sm-6 col-lg-4 prodotto-cella">
             <a class="prodotto" href="prodotto_arte_contemporanea.html">
               <span class="prodotto__copertina"><img src="img/libro_arte_contemporanea.webp" alt="Copertina di L&#x27;arte contemporanea e la scoperta dei valori della tattilità" loading="lazy"></span>
               <span class="prodotto__tipo">Libro</span>
@@ -379,8 +381,9 @@
               <span class="prodotto__autore">Aldo Grassini, Andrea Socrati, Annalisa Trasatti</span>
               <span class="prodotto__prezzo d-block">€ 13,00</span>
             </a>
+            <button class="prodotto-piu" type="button" data-aggiungi data-id="arte_contemporanea" data-titolo="L&#x27;arte contemporanea e la scoperta dei valori della tattilità" data-prezzo="13.0" data-url="prodotto_arte_contemporanea.html" aria-label="Aggiungi L&#x27;arte contemporanea e la scoperta dei valori della tattilità al carrello"><span aria-hidden="true">+</span></button>
           </div>
-          <div class="col-12 col-sm-6 col-lg-4">
+          <div class="col-12 col-sm-6 col-lg-4 prodotto-cella">
             <a class="prodotto" href="prodotto_toccare_bellezza.html">
               <span class="prodotto__copertina"><img src="img/libro_toccare_bellezza.webp" alt="Copertina di Toccare la bellezza" loading="lazy"></span>
               <span class="prodotto__tipo">Catalogo</span>
@@ -388,6 +391,7 @@
               <span class="prodotto__autore">Maria Montessori, Bruno Munari</span>
               <span class="prodotto__prezzo d-block">€ 26,00</span>
             </a>
+            <button class="prodotto-piu" type="button" data-aggiungi data-id="toccare_bellezza" data-titolo="Toccare la bellezza" data-prezzo="26.0" data-url="prodotto_toccare_bellezza.html" aria-label="Aggiungi Toccare la bellezza al carrello"><span aria-hidden="true">+</span></button>
           </div>
         </div>
       </div>
@@ -501,15 +505,13 @@
         <div class="col-12 col-md-6 col-lg-3 solo-desktop">
           <div class="footer__colonna">
             <a class="footer__titolo" href="newsletter.html">Newsletter →</a>
-            <p>Mostre, laboratori e novità<br>dal museo, una volta al mese.</p>
-            <a class="testo-forte" href="newsletter.html">Iscriviti →</a>
+            <p><a href="newsletter.html">Iscriviti</a> per rimanere aggiornato<br>su mostre, laboratori e novità.</p>
           </div>
         </div>
         <div class="col-12 col-md-6 col-lg-3 solo-desktop">
           <div class="footer__colonna">
             <a class="footer__titolo" href="sostienici.html">Sostienici →</a>
             <p>Il museo cresce<br>anche grazie a te.</p>
-            <a class="testo-forte" href="sostienici.html">Dona il 5×1000 →</a>
           </div>
         </div>
       </div>

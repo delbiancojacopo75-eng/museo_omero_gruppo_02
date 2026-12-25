@@ -5850,7 +5850,7 @@ main { overflow-x: clip; }
   color: var(--colore-grigio);
 }
 
-/* stato: verde in corso, arancione in programma, rosso concluso */
+/* stato, a destra della data: verde in corso, arancione in programma, rosso concluso */
 .stato {
   display: inline-flex;
   align-items: center;
@@ -5873,7 +5873,7 @@ main { overflow-x: clip; }
 .novita .blocco-testo > .riga-evento + h3 { margin-top: -10px; }
 .novita-card .riga-evento { margin-bottom: 10px; }
 
-/* elenco (Mostre ed eventi, Famiglie): stato e data sulla prima riga, il tipo sempre a capo */
+/* elenco (Mostre ed eventi, Famiglie): data e stato sulla prima riga, il tipo sempre a capo */
 .evento-elenco .riga-evento { row-gap: 6px; }
 .evento-elenco .riga-evento__tipo { flex: 0 0 100%; }
 .card-grande.evento-elenco { display: block; }
@@ -5997,16 +5997,17 @@ main { overflow-x: clip; }
 /* ==========================================================================
    68. CHI SIAMO
    ========================================================================== */
-.guida__testa { margin-bottom: 56px; }
+.guida__testa { margin-bottom: 48px; }
+.guida__testa p { margin-top: 16px; }
 /* tre righe uguali: il nome in grande, il ruolo accanto */
-.guida__elenco { border-top: 1px solid #3a3833; }
+.guida__elenco { border-top: 1px solid var(--colore-linea); }
 .guida__persona {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 8px 40px;
   padding: 30px 0 34px;
-  border-bottom: 1px solid #3a3833;
+  border-bottom: 1px solid var(--colore-linea);
 }
 .guida__nome {
   flex: 1 1 auto;
@@ -6019,28 +6020,28 @@ main { overflow-x: clip; }
   font-weight: var(--peso-titoli-medio);
   font-size: 20px;
   line-height: 27px;
-  color: var(--colore-rosso-su-scuro);
+  color: var(--accento);
 }
 .guida__foto { align-self: center; width: 120px; aspect-ratio: 35 / 45; object-fit: cover; }
 
 /* istituzioni: ogni riga porta al sito ufficiale */
-.insieme__elenco li { border-bottom: 1px solid #cfc8bc; }
-.insieme__elenco li:first-child { border-top: 1px solid #cfc8bc; }
+.insieme__elenco li { border-bottom: 1px solid #3a3833; }
+.insieme__elenco li:first-child { border-top: 1px solid #3a3833; }
 .insieme__elenco a {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 20px;
   padding: 16px 0;
-  color: #0b0b0b;
+  color: #ffffff;
   font-family: var(--font-titoli);
   font-weight: var(--peso-titoli-medio);
   font-size: clamp(22px, 2.2vw, 30px);
   line-height: 1.2;
   text-decoration: none;
 }
-.insieme__freccia { flex: none; color: var(--accento); transition: transform 300ms var(--easing-entrata); }
-.insieme__elenco a:hover { color: var(--accento); }
+.insieme__freccia { flex: none; color: var(--colore-rosso-su-scuro); transition: transform 300ms var(--easing-entrata); }
+.insieme__elenco a:hover { color: var(--colore-rosso-su-scuro); }
 .insieme__elenco a:hover .insieme__freccia { transform: translate(4px, -4px); }
 
 @media (min-width: 992px) {
@@ -6090,7 +6091,7 @@ main { overflow-x: clip; }
   font-weight: var(--peso-titoli);
   font-size: 22px;
   line-height: 28px;
-  color: var(--accento);
+  color: #187a41;
 }
 .riga-doppia small {
   display: block;
@@ -6104,7 +6105,7 @@ main { overflow-x: clip; }
   .riga-doppia { grid-template-columns: calc((100% - 48px) / 3) minmax(0, 1fr); align-items: baseline; }
 }
 
-/* gratis, gratuito: sempre verde */
+/* prezzi, gratis, gratuito: sempre verde */
 .gratis { color: #187a41; }
 .card-orizzontale__tipo .gratis { margin-left: 10px; font-weight: var(--peso-semibold); }
 
@@ -6240,4 +6241,352 @@ main { overflow-x: clip; }
   .cartello-scroll .cartello__riga,
   .cartello-scroll .cartello__non { opacity: 1; animation: none; }
   .cartello-scroll .cartello__non { transform: rotate(-7deg); }
+}
+
+/* ==========================================================================
+   75. HOME: "Novità" e "Opere" con lo stesso titolo; Novità sale un po'. IL MUSEO: la foto del Braille si ingrandisce piano
+   ========================================================================== */
+.titolo-home {
+  font-family: var(--font-titoli);
+  font-weight: var(--peso-titoli);
+  font-size: 38px;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+@media (min-width: 992px) {
+  .titolo-home { font-size: clamp(46px, 3.9vw, 64px); }
+  .novita.sezione { padding-top: 76px; }
+  .novita .novita__titolo { margin-bottom: 40px; }
+  .sfondo-nero .titolo-home { margin-top: -0.14em; }     /* la lettera parte dal bordo alto delle foto */
+}
+
+.foto-piena--viva img {
+  transform-origin: 45% 60%;
+  animation: ingrandimento-mac 16s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+@media (prefers-reduced-motion: reduce) { .foto-piena--viva img { animation: none; } }
+
+/* ==========================================================================
+   76. FILTRI DELLE OPERE: tre gruppi, tre aspetti. Percorso = elenco, Tipo = pillole, Ordina = riquadro panna con la spunta
+   ========================================================================== */
+.filtri .filtri-gruppo--tipologia .scelte { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 10px; }
+.filtri .filtri-gruppo--tipologia .scelta > span {
+  min-height: 46px;
+  padding: 8px 18px;
+  border: 1px solid #b9b3a8;
+  border-radius: var(--raggio-pillola);
+  transition: background-color var(--durata) var(--easing), border-color var(--durata) var(--easing), color var(--durata) var(--easing);
+}
+.filtri .filtri-gruppo--tipologia .scelta > span::after { content: none; }
+.filtri .filtri-gruppo--tipologia .scelta__n { margin-left: 2px; opacity: 1; color: #5e5e5e; }
+.filtri .filtri-gruppo--tipologia .scelta:hover > span { border-color: #0b0b0b; }
+.filtri .filtri-gruppo--tipologia .scelta input:checked + span { background: #0b0b0b; border-color: #0b0b0b; color: #ffffff; }
+.filtri .filtri-gruppo--tipologia .scelta input:checked + span .scelta__n { color: #d9d4cc; }
+
+.filtri .filtri-gruppo--ordine .scelta > span::after {
+  width: 20px;
+  height: 11px;
+  flex-basis: 20px;
+  border: 0;
+  border-radius: 0;
+  border-left: 3px solid transparent;
+  border-bottom: 3px solid transparent;
+  transform: rotate(-45deg) translate(2px, -3px);
+}
+.filtri .filtri-gruppo--ordine .scelta input:checked + span::after { border: 0; border-left: 3px solid var(--accento); border-bottom: 3px solid var(--accento); }
+
+@media (min-width: 992px) {
+  .filtri__corpo {
+    grid-template-columns: minmax(0, 2.3fr) minmax(0, 1.05fr) minmax(0, 1.05fr);
+    gap: 0 40px;
+    padding: 0 0 0 36px;
+  }
+  .filtri fieldset.filtri-gruppo { padding: 26px 0 30px; }
+  .filtri .filtri-gruppo legend { float: left; width: 100%; }     /* il titolo sta dentro il gruppo, anche sul fondo panna */
+  .filtri .filtri-gruppo .scelte { clear: both; }
+  .filtri .filtri-gruppo--tipologia .scelte { flex-direction: column; align-items: flex-start; padding-top: 12px; }
+  .filtri .filtri-gruppo--ordine { padding-left: 30px !important; padding-right: 36px !important; background: var(--colore-carta); }
+  .filtri .filtri-gruppo--ordine .scelta > span { border-bottom-color: #ddd6ca; }
+  .filtri .filtri-gruppo--tipologia .scelta:hover .scelta__testo { color: inherit; }
+}
+
+/* ==========================================================================
+   77. CHI SIAMO: tutto su bianco, poi "Insieme a noi" su nero
+   ========================================================================== */
+.squadra.sezione { padding-top: 0; }
+.guida.sezione { padding-top: 32px; }
+
+/* ==========================================================================
+   78. EVENTI: la data e, alla sua destra, lo stato. Su telefono stanno sulla stessa riga
+   ========================================================================== */
+@media (max-width: 575.98px) {
+  .riga-evento:has(> .stato) { column-gap: 8px; }
+  .riga-evento:has(> .stato) .riga-evento__data { font-size: clamp(13.5px, 4.1vw, 20px); line-height: 1.35; }
+  .riga-evento > .stato { min-height: 27px; padding: 3px 10px; font-size: clamp(12px, 3.35vw, 14px); line-height: 18px; }
+}
+
+/* ==========================================================================
+   79. VIRTUAL TOUR: per prima cosa la sala, grande; al clic ci si entra
+   ========================================================================== */
+.tour-sezione { padding-top: 40px; }
+.tour {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  max-height: calc(100vh - 160px);
+  width: 100%;
+  overflow: hidden;
+  background: #0b0b0b;
+}
+.tour__copertina {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #ffffff;
+  cursor: pointer;
+  overflow: hidden;
+}
+.tour__copertina img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: 45% 55%;
+  animation: ingrandimento-mac 16s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+  will-change: transform;
+}
+.tour__copertina::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(11, 11, 11, 0.72) 0%, rgba(11, 11, 11, 0.18) 45%, rgba(11, 11, 11, 0) 70%);
+}
+.tour__invito {
+  position: absolute;
+  z-index: 1;
+  left: 32px;
+  bottom: 30px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.tour__play {
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: var(--colore-rosso);
+  transition: transform 400ms var(--easing-entrata);
+}
+.tour__play svg { width: 34px; height: 34px; margin-left: 4px; }
+.tour__testo {
+  font-family: var(--font-titoli);
+  font-weight: var(--peso-titoli);
+  font-size: clamp(28px, 3.4vw, 52px);
+  line-height: 1.05;
+}
+.tour__copertina:hover .tour__play { transform: scale(1.1); }
+.tour__copertina:focus-visible { outline: 4px solid #ffffff; outline-offset: -10px; }
+.tour iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.tour.aperto .tour__copertina { display: none; }
+@media (max-width: 767.98px) {
+  .tour-sezione { padding-top: 24px; }
+  .tour-sezione .container { padding-left: 0; padding-right: 0; }
+  .tour { aspect-ratio: 4 / 5; max-height: 72vh; }
+  .tour__invito { left: 20px; bottom: 22px; gap: 14px; }
+  .tour__play { width: 64px; height: 64px; }
+  .tour__play svg { width: 26px; height: 26px; }
+}
+@media (prefers-reduced-motion: reduce) { .tour__copertina img { animation: none; } }
+
+/* ==========================================================================
+   80. NEWSLETTER: la frase in grande, sotto le foto che scorrono
+   ========================================================================== */
+.lettera__titolo {
+  font-size: clamp(44px, 6.2vw, 96px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.lettera__testo { margin-top: 32px; font-size: 22px; line-height: 33px; }
+.lettera__foto {
+  position: relative;
+  display: flex;
+  gap: 16px;
+  margin-top: 64px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.lettera__foto::-webkit-scrollbar { display: none; }
+.lettera__foto li { flex: none; }
+.lettera__foto img { display: block; width: auto; height: clamp(260px, 30vw, 460px); max-width: none; }
+.lettera.sezione { padding-bottom: 96px; }
+@media (max-width: 991.98px) {
+  .lettera__foto { gap: 10px; margin-top: 44px; }
+  .lettera.sezione { padding-bottom: 56px; }
+  .lettera__testo { font-size: 18px; line-height: 27px; }
+}
+
+/* ==========================================================================
+   81. NEGOZIO E CARRELLO
+   ========================================================================== */
+/* numero sull'icona */
+.nav__numero {
+  position: absolute;
+  top: -3px;
+  right: -5px;
+  display: grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 10px;
+  background: #d6001c;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: var(--peso-semibold);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.nav__numero[hidden] { display: none; }
+.nav__numero.salta { animation: numero-salta 500ms var(--easing-entrata); }
+@keyframes numero-salta { 0% { transform: scale(0.4); } 55% { transform: scale(1.35); } 100% { transform: scale(1); } }
+
+/* il + accanto al prezzo */
+.prodotto-cella { position: relative; }
+.prodotto-cella .prodotto { display: flex; flex-direction: column; height: 100%; min-height: 48px; padding-right: 60px; }
+.prodotto-cella .prodotto__prezzo { margin-top: auto; padding-top: 8px; }
+.prodotto-cella .prodotto__copertina { margin-right: -60px; }
+.prodotto-piu {
+  position: absolute;
+  right: calc(var(--bs-gutter-x) * 0.5);
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid #0b0b0b;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #0b0b0b;
+  font-size: 26px;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--durata) var(--easing), border-color var(--durata) var(--easing), color var(--durata) var(--easing);
+}
+.prodotto-piu:hover { background: var(--colore-rosso); border-color: var(--colore-rosso); color: #ffffff; }
+.prodotto-piu.fatto, .prodotto-piu.fatto:hover { background: #187a41; border-color: #187a41; color: #ffffff; font-size: 20px; }
+.prodotto-piu:focus-visible { outline: var(--focus); outline-offset: 3px; }
+.bottone.fatto, .bottone.fatto:hover { background-color: #187a41; border-color: #187a41; color: #ffffff; }
+
+/* barra in fondo allo schermo */
+.barra-carrello {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 90;
+  background: #0b0b0b;
+  color: #ffffff;
+  border-top: 1px solid #3a3833;
+  transform: translateY(100%);
+  visibility: hidden;
+  transition: transform 450ms var(--easing-entrata), visibility 0s linear 450ms;
+}
+.barra-carrello.su { transform: none; visibility: visible; transition: transform 450ms var(--easing-entrata); }
+.barra-carrello__dentro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 14px;
+  padding-bottom: calc(14px + env(safe-area-inset-bottom));
+}
+.barra-carrello__testo { min-width: 0; margin: 0; }
+.barra-carrello__titolo {
+  display: block;
+  overflow: hidden;
+  font-family: var(--font-titoli);
+  font-weight: var(--peso-titoli-medio);
+  font-size: 20px;
+  line-height: 26px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.barra-carrello__conto { display: block; color: #d9d4cc; font-size: 15px; line-height: 21px; font-variant-numeric: tabular-nums; }
+.barra-carrello .bottone { flex: none; }
+.barra-carrello .bottone:hover { background-color: #ffffff; color: #0b0b0b; }
+.barra-carrello.nuovo .barra-carrello__testo { animation: comparsa 450ms var(--easing-entrata) both; }
+.con-barra-carrello { padding-bottom: 84px; background: #0b0b0b; }
+.con-barra-carrello main { background: #ffffff; }
+@media (max-width: 575.98px) {
+  .barra-carrello__titolo { font-size: 17px; line-height: 23px; }
+  .barra-carrello__quale { display: none; }
+  .barra-carrello__conto { font-size: 14px; line-height: 19px; }
+  .barra-carrello .bottone { min-height: 48px; padding-left: 18px; padding-right: 18px; font-size: 14px; white-space: nowrap; }
+}
+
+/* pagina del carrello */
+.carrello { border-top: 1px solid var(--colore-linea); }
+.carrello__libro {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr) auto 104px;
+  align-items: center;
+  gap: 12px 24px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--colore-linea);
+}
+.carrello__libro.via { opacity: 0; transform: translateX(24px); transition: opacity 240ms ease-out, transform 240ms ease-out; }
+.carrello__foto { display: block; aspect-ratio: 1 / 1.18; padding: 10px; background: var(--colore-carta); }
+.carrello__foto img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.carrello__titolo { font-size: 22px; line-height: 28px; }
+.carrello__titolo a { color: inherit; text-decoration: none; }
+.carrello__titolo a:hover { color: var(--accento); }
+.carrello__formato { margin: 4px 0 0; color: var(--colore-grigio); font-size: var(--fs-piccolo); line-height: var(--lh-piccolo); }
+.carrello__formato:empty { display: none; }
+.carrello__contatore { align-self: center; }
+.carrello__quante { min-width: 40px; text-align: center; font-size: 18px; font-weight: var(--peso-semibold); font-variant-numeric: tabular-nums; }
+.carrello__fine { text-align: right; }
+.carrello__importo { margin: 0; font-family: var(--font-titoli); font-weight: var(--peso-titoli-medio); font-size: 22px; line-height: 28px; white-space: nowrap; }
+.carrello-sconto { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin-top: 36px; }
+.carrello-sconto .campo { flex: 1 1 240px; max-width: 380px; }
+.carrello-sconto__esito { flex: 1 1 100%; margin: 0; }
+.carrello-sconto__esito:empty { display: none; }
+.bottone--contorno { background: none; border-color: #0b0b0b; color: #0b0b0b; }
+.bottone--contorno:hover { background: #0b0b0b; color: #ffffff; }
+.carrello-vuoto { max-width: 640px; padding: 24px 0 40px; }
+.carrello-vuoto p { margin-top: 16px; }
+.carrello-vuoto .bottone { margin-top: 12px; }
+.riepilogo .gratis { font-weight: var(--peso-semibold); }
+.riepilogo__voci { margin-top: 20px; }
+.riepilogo__voci li {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 12px 0;
+  border-bottom: 1px solid #ddd6ca;
+}
+.riepilogo__prezzo { flex: none; font-variant-numeric: tabular-nums; }
+@media (min-width: 992px) { [data-carrello-pieno] .riepilogo { position: sticky; top: calc(var(--header-altezza) + 24px); } }
+@media (max-width: 767.98px) {
+  .carrello__libro { grid-template-columns: 92px minmax(0, 1fr) auto; gap: 14px 16px; align-items: start; }
+  .carrello__foto { grid-row: 1 / 3; }
+  .carrello__testo { grid-column: 2 / 4; }
+  .carrello__titolo { font-size: 20px; line-height: 25px; }
+  .carrello__contatore { height: 50px; align-self: center; justify-self: start; }
+  .carrello__contatore .contatore__bottone { width: 40px; height: 40px; }
+  .carrello__quante { min-width: 30px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav__numero.salta, .barra-carrello.nuovo .barra-carrello__testo { animation: none; }
+  .barra-carrello, .barra-carrello.su, .carrello__libro.via { transition: none; }
 }

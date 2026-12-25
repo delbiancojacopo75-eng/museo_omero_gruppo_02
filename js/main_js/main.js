@@ -56,35 +56,43 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
   /* ---------- 2. ORARIO DI OGGI (home e Organizza la visita) ----------
-     Lunedì chiuso · Mar–Sab 15:00–18:00 · Domenica 10:00–18:00 */
+     Lunedì chiuso · Mar–Sab 15–18 · Domenica e festivi 10–18 · venerdì dal 1° aprile al 31 ottobre dalle 14
+     24, 25 e 31 dicembre chiuso · 1° gennaio 15–18 */
   var giorni = ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'];
-  function orarioDi(giorno) { return giorno === 1 ? null : (giorno === 0 ? ['10:00', '18:00'] : ['15:00', '18:00']); }
+  var FESTIVI = ['1-6', '4-25', '5-1', '6-2', '8-15', '11-1', '12-8', '12-26'];
+  function orarioDi(d) {
+    var mese = d.getMonth() + 1, data = mese + '-' + d.getDate(), g = d.getDay();
+    if (data === '12-24' || data === '12-25' || data === '12-31') return null;
+    if (data === '1-1') return [15, 18];
+    if (g === 1) return null;
+    if (g === 0 || FESTIVI.indexOf(data) > -1) return [10, 18];
+    if (g === 5 && mese >= 4 && mese <= 10) return [14, 18];
+    return [15, 18];
+  }
   var oggi = new Date();
-  var g = oggi.getDay();
-  var orario = orarioDi(g);
-  var ora = oggi.getHours() * 60 + oggi.getMinutes();
-  var giaChiuso = !orario || ora >= parseInt(orario[1], 10) * 60;
+  var orario = orarioDi(oggi);
+  var ora = oggi.getHours() + oggi.getMinutes() / 60;
+  var giaChiuso = !orario || ora >= orario[1];
 
-  // dopo la chiusura (o il lunedì) si mostra il prossimo giorno di apertura
+  // dopo la chiusura (o nei giorni di chiusura) si mostra il prossimo giorno di apertura
   var etichetta, mostrato, stato;
   if (giaChiuso) {
-    var avanti = 1;
-    while (!orarioDi((g + avanti) % 7)) avanti++;
-    var prossimo = (g + avanti) % 7;
-    mostrato = orarioDi(prossimo);
-    etichetta = avanti === 1 ? 'Domani, ' + giorni[prossimo] : giorni[prossimo].charAt(0).toUpperCase() + giorni[prossimo].slice(1);
-    stato = (orario ? 'Oggi il museo ha già chiuso' : 'Oggi il museo è chiuso') + ' · riapre ' + (avanti === 1 ? 'domani' : giorni[prossimo]) + ' alle ' + mostrato[0];
+    var avanti = 0, prossimo;
+    do { avanti++; prossimo = new Date(oggi.getFullYear(), oggi.getMonth(), oggi.getDate() + avanti); mostrato = orarioDi(prossimo); } while (!mostrato);
+    var nome = giorni[prossimo.getDay()];
+    etichetta = avanti === 1 ? 'Domani, ' + nome : nome.charAt(0).toUpperCase() + nome.slice(1);
+    stato = 'Chiuso, riapre ' + (avanti === 1 ? 'domani' : nome) + ' alle ' + mostrato[0];
   } else {
     mostrato = orario;
-    etichetta = 'Oggi, ' + giorni[g];
-    stato = ora < parseInt(orario[0], 10) * 60 ? 'Apre oggi alle ' + orario[0] : 'Aperto ora · chiude alle ' + orario[1];
+    etichetta = 'Oggi, ' + giorni[oggi.getDay()];
+    stato = ora < orario[0] ? 'Chiuso, apre oggi alle ' + orario[0] : 'Aperto ora, chiude alle ' + orario[1];
   }
 
   document.querySelectorAll('[data-oggi-giorno]').forEach(function (el) { el.textContent = etichetta; });
-  document.querySelectorAll('[data-oggi-orario]').forEach(function (el) { el.textContent = mostrato[0] + ' – ' + mostrato[1]; });
+  document.querySelectorAll('[data-oggi-orario]').forEach(function (el) { el.textContent = mostrato[0] + ':00 – ' + mostrato[1] + ':00'; });
   document.querySelectorAll('[data-oggi-stato]').forEach(function (el) {
     el.textContent = stato;
-    el.setAttribute('data-aperto', (!giaChiuso && ora >= parseInt(orario[0], 10) * 60) ? 'si' : 'no');
+    el.setAttribute('data-aperto', (!giaChiuso && ora >= orario[0]) ? 'si' : 'no');
   });
 
 
@@ -587,39 +595,7 @@ document.addEventListener('DOMContentLoaded', function () {
     filtra();
   }
 
-  // 8.4 Quantità e carrello: i totali si aggiornano da soli
-  function euro(n) { return '€ ' + n.toFixed(2).replace('.', ','); }
-  function aggiornaTotali() {
-    var tot = 0;
-    document.querySelectorAll('[data-voce-carrello]').forEach(function (v) {
-      var q = parseInt(v.querySelector('output').value, 10);
-      var prezzo = parseFloat(v.getAttribute('data-prezzo'));
-      v.querySelector('[data-importo]').textContent = euro(q * prezzo);
-      tot += q * prezzo;
-    });
-    document.querySelectorAll('[data-subtotale], [data-totale]').forEach(function (el) { el.textContent = euro(tot); });
-  }
-  document.querySelectorAll('.quantita').forEach(function (q) {
-    var out = q.querySelector('output');
-    q.querySelectorAll('button').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var v = parseInt(out.value, 10) + (b.getAttribute('data-passo') === '+' ? 1 : -1);
-        out.value = Math.max(1, Math.min(10, v));
-        aggiornaTotali();
-      });
-    });
-  });
-  document.querySelectorAll('[data-rimuovi]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var voce = b.closest('[data-voce-carrello]');
-      voce.classList.add('via');
-      setTimeout(function () { voce.remove(); aggiornaTotali(); avviso('Prodotto rimosso dal carrello'); }, 400);
-    });
-  });
-  document.querySelectorAll('[data-aggiungi]').forEach(function (b) {
-    b.addEventListener('click', function () { avviso('Aggiunto al carrello'); });
-  });
-  if (document.querySelector('[data-voce-carrello]')) aggiornaTotali();
+  // 8.4 Carrello: sta nella sezione "NEGOZIO E CARRELLO" in fondo
 
   // 8.5 Copia negli appunti (IBAN)
   document.querySelectorAll('[data-copia]').forEach(function (b) {
@@ -1123,6 +1099,9 @@ document.addEventListener('DOMContentLoaded', function () {
     });
     lista.addEventListener('focusin', function (e) { fuoco = e.target.matches(':focus-visible'); });
     lista.addEventListener('focusout', function () { fuoco = false; });
+    var sopra = false;
+    lista.addEventListener('mouseenter', function () { sopra = true; velocita = 0; });
+    lista.addEventListener('mouseleave', function () { sopra = false; });
     window.addEventListener('resize', function () { giro = 0; centra(); });
     centra();
     if (fermo) return;
@@ -1131,7 +1110,7 @@ document.addEventListener('DOMContentLoaded', function () {
       if (!visibile) { ultimo = null; return; }
       var dt = ultimo === null ? 0 : Math.min(64, t - ultimo) / 1000;
       ultimo = t;
-      if (!dito && !fuoco && t - ultimoGesto > RIPOSO && lista.offsetParent !== null) {
+      if (!dito && !fuoco && !sopra && t - ultimoGesto > RIPOSO && lista.offsetParent !== null) {
         if (!giro) misura();
         if (Math.abs(lista.scrollLeft - posizione) > 2) posizione = lista.scrollLeft;
         velocita += (PX_AL_SECONDO - velocita) * Math.min(1, dt * 2);     // riparte piano
@@ -1554,5 +1533,232 @@ document.addEventListener('DOMContentLoaded', function () {
       if (v[0].intersectionRatio >= 0.3) { r.classList.remove('ingresso-attesa'); r.classList.add('ingresso-via'); }
       else if (!v[0].isIntersecting) { r.classList.remove('ingresso-via'); r.classList.add('ingresso-attesa'); }
     }, { threshold: [0, 0.3] }).observe(r.parentElement);
+  });
+})();
+
+
+/* ---------- NEGOZIO E CARRELLO ----------
+   I libri aggiunti restano nel browser (localStorage), così il carrello è lo stesso su tutte le pagine:
+   - numero sull'icona del negozio: con qualcosa dentro, l'icona porta dritto al carrello
+   - barra in fondo allo schermo nelle pagine del negozio, con "Vai al carrello"
+   - carrello, pagamento e conferma con i libri e i totali veri */
+(function () {
+  var CHIAVE = 'mo-carrello', ORDINE = 'mo-ordine', MASSIMO = 20;
+  var memoria = [];                                   // se il browser non lascia salvare, vale per questa pagina
+  function leggi() {
+    try { var v = JSON.parse(localStorage.getItem(CHIAVE) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return memoria; }
+  }
+  function scrivi(v) { memoria = v; try { localStorage.setItem(CHIAVE, JSON.stringify(v)); } catch (e) {} aggiorna(); }
+  function quanti(v) { return v.reduce(function (n, x) { return n + x.q; }, 0); }
+  function totale(v) { return v.reduce(function (n, x) { return n + x.q * x.prezzo; }, 0); }
+  function euro(n) { return '€ ' + n.toFixed(2).replace('.', ','); }
+  function articoli(n) { return n + (n === 1 ? ' articolo' : ' articoli'); }
+  function el(tag, classe, testo) { var e = document.createElement(tag); if (classe) e.className = classe; if (testo !== undefined) e.textContent = testo; return e; }
+  function tutti(sel, fn) { document.querySelectorAll(sel).forEach(fn); }
+
+  /* --- icona nell'header --- */
+  function icona(v) {
+    var n = quanti(v);
+    tutti('[data-icona-negozio]', function (a) {
+      var num = a.querySelector('[data-numero-carrello]'), et = a.querySelector('[data-etichetta-negozio]');
+      var prima = num.textContent;
+      num.hidden = n === 0;
+      num.textContent = n ? String(n) : '';
+      a.setAttribute('href', n ? 'carrello.html' : 'negozio.html');
+      et.textContent = n ? 'Carrello' : 'Negozio';
+      if (n) a.setAttribute('aria-label', 'Carrello, ' + articoli(n)); else a.removeAttribute('aria-label');
+      if (n && pronta && prima !== num.textContent) { num.classList.remove('salta'); void num.offsetWidth; num.classList.add('salta'); }
+    });
+  }
+
+  /* --- barra in fondo: solo nel negozio e nelle schede dei libri --- */
+  var barra = null, nelNegozio = !!document.querySelector('[data-aggiungi]'), pronta = false, attesa;
+  function faiBarra() {
+    barra = el('div', 'barra-carrello');
+    barra.setAttribute('role', 'region');
+    barra.setAttribute('aria-label', 'Il tuo carrello');
+    var c = el('div', 'container barra-carrello__dentro');
+    var t = el('p', 'barra-carrello__testo');
+    t.setAttribute('role', 'status');
+    t.appendChild(el('strong', 'barra-carrello__titolo'));
+    t.appendChild(el('span', 'barra-carrello__conto'));
+    var a = el('a', 'bottone', 'Vai al carrello ');
+    a.href = 'carrello.html';
+    var f = el('span', '', '→'); f.setAttribute('aria-hidden', 'true'); a.appendChild(f);
+    c.appendChild(t); c.appendChild(a); barra.appendChild(c);
+    document.body.appendChild(barra);
+  }
+  function mostraBarra(v, aggiunto) {
+    if (!nelNegozio) return;
+    var n = quanti(v);
+    if (!n) { if (barra) barra.classList.remove('su'); document.body.classList.remove('con-barra-carrello'); return; }
+    if (!barra) { faiBarra(); void barra.offsetWidth; }
+    clearTimeout(attesa);
+    var titolo = barra.querySelector('.barra-carrello__titolo');
+    titolo.textContent = aggiunto ? 'Aggiunto' : 'Nel carrello';
+    if (aggiunto) titolo.appendChild(el('span', 'barra-carrello__quale', ': ' + aggiunto));
+    barra.querySelector('.barra-carrello__conto').textContent = articoli(n) + ', ' + euro(totale(v));
+    barra.classList.add('su');
+    document.body.classList.add('con-barra-carrello');
+    if (aggiunto) {
+      barra.classList.remove('nuovo'); void barra.offsetWidth; barra.classList.add('nuovo');
+      attesa = setTimeout(function () { titolo.textContent = 'Nel carrello'; }, 5000);
+    }
+  }
+
+  /* --- aggiungi --- */
+  tutti('[data-aggiungi]', function (b) {
+    var testo = b.innerHTML, torna;
+    b.addEventListener('click', function () {
+      var scheda = b.classList.contains('bottone');
+      var campo = scheda ? document.getElementById('quantita') : null;
+      var formato = scheda ? document.querySelector('input[name="formato"]:checked') : null;
+      var q = campo ? Math.max(1, Math.min(MASSIMO, parseInt(campo.value, 10) || 1)) : 1;
+      var nuovo = { id: b.getAttribute('data-id'), titolo: b.getAttribute('data-titolo'), prezzo: parseFloat(b.getAttribute('data-prezzo')),
+                    url: b.getAttribute('data-url'), formato: formato ? formato.value : '', q: q };
+      var v = leggi(), uguale = v.filter(function (x) { return x.id === nuovo.id && x.formato === nuovo.formato; })[0];
+      if (uguale) uguale.q = Math.min(MASSIMO, uguale.q + q); else v.push(nuovo);
+      scrivi(v);
+      mostraBarra(v, nuovo.titolo);
+      clearTimeout(torna);
+      b.classList.add('fatto');
+      b.innerHTML = scheda ? 'Aggiunto <span aria-hidden="true">✓</span>' : '<span aria-hidden="true">✓</span>';
+      torna = setTimeout(function () { b.classList.remove('fatto'); b.innerHTML = testo; }, 2200);
+    });
+  });
+
+  /* --- pagina del carrello --- */
+  var lista = document.querySelector('[data-carrello]');
+  function voce(x, i) {
+    var li = el('li', 'carrello__libro');
+    var foto = el('a', 'carrello__foto'); foto.href = x.url; foto.tabIndex = -1; foto.setAttribute('aria-hidden', 'true');
+    var img = el('img'); img.src = 'img/libro_' + x.id + '.webp'; img.alt = ''; foto.appendChild(img);
+    var testo = el('div', 'carrello__testo');
+    var h = el('h2', 'carrello__titolo'), link = el('a', '', x.titolo); link.href = x.url; h.appendChild(link); testo.appendChild(h);
+    if (x.formato) testo.appendChild(el('p', 'carrello__formato', x.formato));
+    testo.appendChild(el('p', 'carrello__formato', x.q > 1 ? euro(x.prezzo) + ' a copia' : ''));
+    var conta = el('div', 'contatore carrello__contatore');
+    [-1, 1].forEach(function (passo) {
+      var b = el('button', 'contatore__bottone', passo < 0 ? '−' : '+');
+      b.type = 'button';
+      b.setAttribute('aria-label', (passo < 0 ? 'Una copia in meno di ' : 'Una copia in più di ') + x.titolo);
+      b.setAttribute('data-passo', passo);
+      b.disabled = passo < 0 ? x.q <= 1 : x.q >= MASSIMO;
+      b.addEventListener('click', function () {
+        var v = leggi(); if (!v[i]) return;
+        v[i].q = Math.max(1, Math.min(MASSIMO, v[i].q + passo));
+        scrivi(v);
+        detto(x.titolo + ': ' + v[i].q + (v[i].q === 1 ? ' copia' : ' copie') + '. Totale ' + euro(totale(v)));
+        var di_nuovo = lista.children[i] && lista.children[i].querySelector('[data-passo="' + passo + '"]');
+        if (di_nuovo && di_nuovo.disabled) di_nuovo = lista.children[i].querySelector('[data-passo="' + (-passo) + '"]');
+        if (di_nuovo) di_nuovo.focus({ preventScroll: true });
+      });
+      conta.appendChild(b);
+      if (passo < 0) conta.appendChild(el('span', 'carrello__quante', String(x.q)));
+    });
+    var fine = el('div', 'carrello__fine');
+    fine.appendChild(el('p', 'carrello__importo', euro(x.q * x.prezzo)));
+    var via = el('button', 'link-pulsante', 'Rimuovi'); via.type = 'button';
+    via.setAttribute('aria-label', 'Rimuovi ' + x.titolo);
+    via.addEventListener('click', function () {
+      li.classList.add('via');
+      setTimeout(function () {
+        var v = leggi(); v.splice(i, 1); scrivi(v);
+        detto(x.titolo + ' rimosso dal carrello.');
+        var altro = lista.querySelector('.link-pulsante') || document.querySelector('[data-carrello-vuoto] a');
+        if (altro) altro.focus({ preventScroll: true });
+      }, 260);
+    });
+    fine.appendChild(via);
+    [foto, testo, conta, fine].forEach(function (n) { li.appendChild(n); });
+    return li;
+  }
+  function detto(t) { var d = document.querySelector('[data-carrello-detto]'); if (d) d.textContent = t; }
+  function righeRiepilogo(ul, v) {
+    ul.textContent = '';
+    v.forEach(function (x) {
+      var li = el('li');
+      li.appendChild(el('span', '', (x.q > 1 ? x.q + ' × ' : '') + x.titolo));
+      li.appendChild(el('span', 'riepilogo__prezzo', euro(x.q * x.prezzo)));
+      ul.appendChild(li);
+    });
+  }
+
+  function aggiorna() {
+    var v = leggi();
+    icona(v);
+    if (lista) { lista.textContent = ''; v.forEach(function (x, i) { lista.appendChild(voce(x, i)); }); }
+    tutti('[data-carrello-pieno]', function (e) { e.hidden = !v.length; });
+    tutti('[data-carrello-vuoto]', function (e) { e.hidden = !!v.length; });
+    tutti('.riepilogo [data-voci-riepilogo]', function (ul) { righeRiepilogo(ul, v); });
+    tutti('[data-conta-articoli]', function (e) { e.textContent = articoli(quanti(v)); });
+    tutti('[data-subtotale], [data-totale]', function (e) { e.textContent = euro(totale(v)); });
+  }
+  aggiorna();
+  mostraBarra(leggi());
+  pronta = true;
+  // lo stesso carrello aperto in un'altra scheda, o una pagina ripresa con "Indietro"
+  window.addEventListener('storage', function (e) { if (e.key === CHIAVE) { aggiorna(); mostraBarra(leggi()); } });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) { aggiorna(); mostraBarra(leggi()); } });
+
+  var sconto = document.querySelector('[data-sconto]');
+  if (sconto) sconto.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var c = sconto.querySelector('input').value.trim();
+    sconto.querySelector('[data-sconto-esito]').textContent = c ? 'Il codice “' + c + '” non è valido o è scaduto.' : 'Scrivi il codice e premi Applica.';
+  });
+
+  /* --- pagamento: l'indirizzo serve solo per la spedizione --- */
+  var ordine = document.querySelector('[data-ordine]');
+  if (ordine) {
+    var ind = ordine.querySelector('[data-indirizzo]');
+    var scelta = function () {
+      var casa = /casa/.test((ordine.querySelector('input[name="consegna"]:checked') || {}).value || '');
+      ind.hidden = !casa;
+      ind.querySelectorAll('input').forEach(function (i) { i.disabled = !casa; });
+    };
+    ordine.querySelectorAll('input[name="consegna"]').forEach(function (r) { r.addEventListener('change', scelta); });
+    scelta();
+    ordine.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!ordine.checkValidity()) { ordine.reportValidity(); return; }
+      var v = leggi();
+      try {
+        sessionStorage.setItem(ORDINE, JSON.stringify({ voci: v, consegna: ordine.querySelector('input[name="consegna"]:checked').value,
+                                                         pagamento: ordine.querySelector('input[name="pagamento"]:checked').value }));
+        localStorage.removeItem(CHIAVE);
+      } catch (err) {}
+      location.href = 'conferma_ordine.html';
+    });
+  }
+
+  /* --- conferma --- */
+  var fatto = document.querySelector('[data-ordine-fatto]');
+  if (fatto) {
+    var o = null;
+    try { o = JSON.parse(sessionStorage.getItem(ORDINE) || 'null'); } catch (e) {}
+    if (o && o.voci && o.voci.length) {
+      righeRiepilogo(fatto.querySelector('[data-voci-riepilogo]'), o.voci);
+      fatto.querySelector('[data-ordine-consegna]').textContent = o.consegna;
+      fatto.querySelector('[data-ordine-pagamento]').textContent = o.pagamento;
+      fatto.querySelector('[data-ordine-totale]').textContent = euro(totale(o.voci));
+      fatto.hidden = false;
+    }
+  }
+})();
+
+/* ---------- VIRTUAL TOUR: prima la foto della sala; al clic il tour vero si apre lì, nella pagina ---------- */
+(function () {
+  var tour = document.querySelector('[data-tour]');
+  if (!tour) return;
+  tour.querySelector('[data-avvia-tour]').addEventListener('click', function () {
+    var f = document.createElement('iframe');
+    f.src = tour.getAttribute('data-tour');
+    f.title = 'Virtual tour della Collezione Design';
+    f.allow = 'fullscreen; xr-spatial-tracking; gyroscope; accelerometer; autoplay';
+    f.setAttribute('allowfullscreen', '');
+    tour.classList.add('aperto');
+    tour.appendChild(f);
+    f.focus({ preventScroll: true });
   });
 })();

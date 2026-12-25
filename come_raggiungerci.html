@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Come raggiungerci | Museo Tattile Statale Omero</title>
-  <meta name="description" content="Come arrivare al Museo Omero alla Mole Vanvitelliana di Ancona: indirizzo, mappa e indicazioni in auto, nave, treno e autobus.">
+  <meta name="description" content="Come arrivare al Museo Omero alla Mole Vanvitelliana di Ancona: indirizzo, mappa e indicazioni in auto, treno, autobus e nave.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/bootstrap-grid.css">
-  <link rel="stylesheet" href="css/main_css/main.css?v=202612241810">
-  <script src="js/main_js/ricerca.js?v=202612241810" defer></script>
-  <script src="js/main_js/main.js?v=202612241810" defer></script>
+  <link rel="stylesheet" href="css/main_css/main.css?v=202612252227">
+  <script src="js/main_js/ricerca.js?v=202612252227" defer></script>
+  <script src="js/main_js/main.js?v=202612252227" defer></script>
 </head>
 <body>
   <a class="salta-contenuto" href="#contenuto">Salta al contenuto</a>
@@ -65,14 +65,15 @@
 </svg>
                 <span class="nav__etichetta">Cerca</span>
               </button>
-              <a class="nav__icona" href="negozio.html">
+              <a class="nav__icona" href="negozio.html" data-icona-negozio>
                 <svg class="icona" aria-hidden="true" focusable="false" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g>
 <path d="M4 7H18L16.8 19H5.2L4 7Z" stroke-width="1.6" stroke-linejoin="round" stroke="currentColor"/>
 <path d="M8 7V5.5C8 3.8 9.3 2.5 11 2.5C12.7 2.5 14 3.8 14 5.5V7" stroke-width="1.6" stroke="currentColor"/>
 </g>
 </svg>
-                <span class="nav__etichetta">Negozio</span>
+                <span class="nav__numero" data-numero-carrello hidden></span>
+                <span class="nav__etichetta" data-etichetta-negozio>Negozio</span>
               </a>
               <button class="nav__panino" type="button" aria-expanded="false" aria-controls="menu-mobile" data-apri-panino>
                 <span class="nav__panino-righe" aria-hidden="true"><span></span><span></span><span></span></span>
@@ -352,7 +353,7 @@
                 <iframe src="https://www.google.com/maps?q=Museo+Tattile+Statale+Omero,+Banchina+Giovanni+da+Chio+28,+60121+Ancona&amp;z=16&amp;output=embed" title="Mappa Google: Museo Tattile Statale Omero alla Mole Vanvitelliana, Ancona" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
               </div>
               <p><a class="link-azione" href="https://www.google.com/maps/search/?api=1&amp;query=Museo+Tattile+Statale+Omero+Ancona">Apri in Google Maps e calcola il percorso →</a></p>
-              <ul class="lista-pulita blocchi"><li class="blocco"><h3 class="blocco__titolo">Auto e pullman</h3><p>Dall'uscita autostradale Ancona Nord seguire le indicazioni per il porto; parcheggi liberi vicino alla Mole, con posti riservati alle persone con disabilità.</p></li><li class="blocco"><h3 class="blocco__titolo">Nave</h3><p>Dal porto di Ancona la Mole Vanvitelliana si raggiunge a piedi in pochi minuti.</p></li><li class="blocco"><h3 class="blocco__titolo">Treno</h3><p>Dalla stazione di Ancona prendi l’autobus 1/3 o 1/4 di Conerobus in direzione centro (piazza Cavour), oppure vieni a piedi lungo il porto: circa 15 minuti.</p></li><li class="blocco"><h3 class="blocco__titolo">Autobus</h3><p>Linee urbane Conerobus 1/3 e 1/4 (Stazione FS – piazza Cavour): scendi in via Marconi, alla fermata degli Archi, e attraversa Porta Pia: la Mole è a 3 minuti a piedi.</p></li></ul>
+              <ul class="lista-pulita blocchi"><li class="blocco"><h3 class="blocco__titolo">Auto e pullman</h3><p>Dall'uscita autostradale Ancona Nord seguire le indicazioni per il porto; parcheggi liberi vicino alla Mole, con posti riservati alle persone con disabilità.</p></li><li class="blocco"><h3 class="blocco__titolo">Treno</h3><p>Dalla stazione di Ancona prendi l’autobus 1/3 o 1/4 di Conerobus in direzione centro (piazza Cavour), oppure vieni a piedi lungo il porto: circa 15 minuti.</p></li><li class="blocco"><h3 class="blocco__titolo">Autobus</h3><p>Linee urbane Conerobus 1/3 e 1/4 (Stazione FS – piazza Cavour): scendi in via Marconi, alla fermata degli Archi, e attraversa Porta Pia: la Mole è a 3 minuti a piedi.</p></li><li class="blocco"><h3 class="blocco__titolo">Nave</h3><p>Dal porto di Ancona la Mole Vanvitelliana si raggiunge a piedi in pochi minuti.</p></li></ul>
             </div>
           </div>
         </div>
@@ -480,15 +481,13 @@
         <div class="col-12 col-md-6 col-lg-3 solo-desktop">
           <div class="footer__colonna">
             <a class="footer__titolo" href="newsletter.html">Newsletter →</a>
-            <p>Mostre, laboratori e novità<br>dal museo, una volta al mese.</p>
-            <a class="testo-forte" href="newsletter.html">Iscriviti →</a>
+            <p><a href="newsletter.html">Iscriviti</a> per rimanere aggiornato<br>su mostre, laboratori e novità.</p>
           </div>
         </div>
         <div class="col-12 col-md-6 col-lg-3 solo-desktop">
           <div class="footer__colonna">
             <a class="footer__titolo" href="sostienici.html">Sostienici →</a>
             <p>Il museo cresce<br>anche grazie a te.</p>
-            <a class="testo-forte" href="sostienici.html">Dona il 5×1000 →</a>
           </div>
         </div>
       </div>

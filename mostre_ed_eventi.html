@@ -7,9 +7,9 @@
   <meta name="description" content="Mostre, spettacoli, laboratori e incontri al Museo Omero di Ancona: gli eventi in corso, in programma e passati.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/bootstrap-grid.css">
-  <link rel="stylesheet" href="css/main_css/main.css?v=202612241810">
-  <script src="js/main_js/ricerca.js?v=202612241810" defer></script>
-  <script src="js/main_js/main.js?v=202612241810" defer></script>
+  <link rel="stylesheet" href="css/main_css/main.css?v=202612252227">
+  <script src="js/main_js/ricerca.js?v=202612252227" defer></script>
+  <script src="js/main_js/main.js?v=202612252227" defer></script>
 </head>
 <body>
   <a class="salta-contenuto" href="#contenuto">Salta al contenuto</a>
@@ -65,14 +65,15 @@
 </svg>
                 <span class="nav__etichetta">Cerca</span>
               </button>
-              <a class="nav__icona" href="negozio.html">
+              <a class="nav__icona" href="negozio.html" data-icona-negozio>
                 <svg class="icona" aria-hidden="true" focusable="false" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g>
 <path d="M4 7H18L16.8 19H5.2L4 7Z" stroke-width="1.6" stroke-linejoin="round" stroke="currentColor"/>
 <path d="M8 7V5.5C8 3.8 9.3 2.5 11 2.5C12.7 2.5 14 3.8 14 5.5V7" stroke-width="1.6" stroke="currentColor"/>
 </g>
 </svg>
-                <span class="nav__etichetta">Negozio</span>
+                <span class="nav__numero" data-numero-carrello hidden></span>
+                <span class="nav__etichetta" data-etichetta-negozio>Negozio</span>
               </a>
               <button class="nav__panino" type="button" aria-expanded="false" aria-controls="menu-mobile" data-apri-panino>
                 <span class="nav__panino-righe" aria-hidden="true"><span></span><span></span><span></span></span>
@@ -356,7 +357,7 @@
               <article class="card-grande filtrabile evento-elenco" data-evento data-inizio="2026-12-26" data-fine="2027-01-06" data-stato="in-corso">
                 <div class="card-grande__foto"><img src="img/opere_evidenza.webp" alt="La Venere, il Discobolo e la Lupa in gesso nella sala delle sculture classiche" width="1200" height="802" loading="lazy"></div>
                   <div class="evento-elenco__testo">
-                    <p class="riga-evento"><span class="stato" data-inizio="2026-12-26" data-fine="2027-01-06"></span><span class="riga-evento__data">Dal 26 dicembre al 6 gennaio</span><span class="riga-evento__tipo">Aperture speciali</span></p>
+                    <p class="riga-evento"><span class="riga-evento__data">Dal 26 dicembre al 6 gennaio</span><span class="stato" data-inizio="2026-12-26" data-fine="2027-01-06"></span><span class="riga-evento__tipo">Aperture speciali</span></p>
                     <h2 class="h3"><a class="evento-elenco__link" href="evento_feste_al_museo.html">Le feste al Museo Omero</a></h2>
                     <p class="didascalia">Orari speciali per le vacanze e domenica 3 gennaio anche la Collezione Design è gratis.</p>
                     <span class="link-azione" aria-hidden="true">Scopri di più →</span>
@@ -365,7 +366,7 @@
               <article class="card-grande filtrabile evento-elenco" data-evento data-inizio="2026-10-21" data-fine="" data-stato="in-corso">
                 <div class="card-grande__foto"><img src="img/opere/questo-e-un-orto.webp" alt="Questo è un orto! di Lucia Cappellazzi: vasi in ceramica tutti diversi disposti su basi di legno" width="768" height="512" loading="lazy"></div>
                   <div class="evento-elenco__testo">
-                    <p class="riga-evento"><span class="stato" data-inizio="2026-10-21" data-fine=""></span><span class="riga-evento__data">Dal 12 dicembre</span><span class="riga-evento__tipo">Nuova opera</span></p>
+                    <p class="riga-evento"><span class="riga-evento__data">Dal 12 dicembre</span><span class="stato" data-inizio="2026-10-21" data-fine=""></span><span class="riga-evento__tipo">Nuova opera</span></p>
                     <h2 class="h3"><a class="evento-elenco__link" href="evento_premio_omero.html">Premio Omero 2026: Questo è un orto!</a></h2>
                     <p class="didascalia">L’opera vincitrice entra nella collezione: 120 vasi in ceramica da esplorare con le mani.</p>
                     <span class="link-azione" aria-hidden="true">Scopri di più →</span>
@@ -374,7 +375,7 @@
               <article class="card-grande filtrabile evento-elenco" data-evento data-inizio="2026-12-06" data-fine="2026-12-20" data-stato="in-corso">
                 <div class="card-grande__foto"><img src="img/evento_missione_museo.webp" alt="Il biglietto “Missione Museo – Le parole perdute” con bussola, occhiali e cartoncini in Braille" width="1153" height="482" loading="lazy"></div>
                   <div class="evento-elenco__testo">
-                    <p class="riga-evento"><span class="stato" data-inizio="2026-12-06" data-fine="2026-12-20"></span><span class="riga-evento__data">6, 13 e 20 dicembre</span><span class="riga-evento__tipo">Laboratorio per famiglie</span></p>
+                    <p class="riga-evento"><span class="riga-evento__data">6, 13 e 20 dicembre</span><span class="stato" data-inizio="2026-12-06" data-fine="2026-12-20"></span><span class="riga-evento__tipo">Laboratorio per famiglie</span></p>
                     <h2 class="h3"><a class="evento-elenco__link" href="evento_missione_museo.html">Missione al Museo. Le parole perdute</a></h2>
                     <p class="didascalia">Una caccia alle parole nascoste tra le sculture, da decifrare in Braille. Dai 5 anni.</p>
                     <span class="link-azione" aria-hidden="true" data-prenota-entro="2026-12-20">Prenota e scopri di più →</span>
@@ -383,7 +384,7 @@
               <article class="card-grande filtrabile evento-elenco" data-evento data-inizio="2026-11-27" data-fine="2026-12-08" data-stato="in-corso">
                 <div class="card-grande__foto"><img src="img/evento_classicancona.webp" alt="Una fila di violini appesi nella bottega di un liutaio" width="1153" height="482" loading="lazy"></div>
                   <div class="evento-elenco__testo">
-                    <p class="riga-evento"><span class="stato" data-inizio="2026-11-27" data-fine="2026-12-08"></span><span class="riga-evento__data">Dal 27 novembre all’8 dicembre</span><span class="riga-evento__tipo">Festival di musica e liuteria</span></p>
+                    <p class="riga-evento"><span class="riga-evento__data">Dal 27 novembre all’8 dicembre</span><span class="stato" data-inizio="2026-11-27" data-fine="2026-12-08"></span><span class="riga-evento__tipo">Festival di musica e liuteria</span></p>
                     <h2 class="h3"><a class="evento-elenco__link" href="evento_classicancona.html">ClassicAncona Festival 2026</a></h2>
                     <p class="didascalia">Una mostra di violini da toccare, l’incontro con il liutaio e un concerto. Ingresso libero.</p>
                     <span class="link-azione" aria-hidden="true">Scopri di più →</span>
@@ -392,7 +393,7 @@
               <article class="card-grande filtrabile evento-elenco" data-evento data-inizio="2026-12-02" data-fine="2026-12-02" data-stato="in-corso">
                 <div class="card-grande__foto"><img src="img/evento_seminario.webp" alt="Locandina del seminario “Il quotidiano dei ciechi” del Progetto Luce" width="1153" height="482" loading="lazy"></div>
                   <div class="evento-elenco__testo">
-                    <p class="riga-evento"><span class="stato" data-inizio="2026-12-02" data-fine="2026-12-02"></span><span class="riga-evento__data">2 dicembre</span><span class="riga-evento__tipo">Seminario</span></p>
+                    <p class="riga-evento"><span class="riga-evento__data">2 dicembre</span><span class="stato" data-inizio="2026-12-02" data-fine="2026-12-02"></span><span class="riga-evento__tipo">Seminario</span></p>
                     <h2 class="h3"><a class="evento-elenco__link" href="evento_seminario_giornalisti.html">Il quotidiano dei ciechi</a></h2>
                     <p class="didascalia">Seminario gratuito per giornalisti su come raccontare la disabilità visiva, senza stereotipi.</p>
                     <span class="link-azione" aria-hidden="true" data-prenota-entro="2026-11-21">Prenota e scopri di più →</span>
@@ -401,7 +402,7 @@
               <article class="card-grande filtrabile evento-elenco" data-evento data-inizio="2026-11-22" data-fine="2026-11-22" data-stato="in-corso">
                 <div class="card-grande__foto"><img src="img/evento_hector.webp" alt="Partecipanti all’esperienza annusano il caffè macinato nella Collezione Design" width="1153" height="482" loading="lazy"></div>
                   <div class="evento-elenco__testo">
-                    <p class="riga-evento"><span class="stato" data-inizio="2026-11-22" data-fine="2026-11-22"></span><span class="riga-evento__data">22 novembre</span><span class="riga-evento__tipo">Esperienza sensoriale</span></p>
+                    <p class="riga-evento"><span class="riga-evento__data">22 novembre</span><span class="stato" data-inizio="2026-11-22" data-fine="2026-11-22"></span><span class="riga-evento__tipo">Esperienza sensoriale</span></p>
                     <h2 class="h3"><a class="evento-elenco__link" href="evento_hector.html">Héctor – Manuale di caffè</a></h2>
                     <p class="didascalia">Dal chicco alla moka: un viaggio nel caffè fatto di profumi, suoni e gesti. Per adulti.</p>
                     <span class="link-azione" aria-hidden="true" data-prenota-entro="2026-11-22">Prenota e scopri di più →</span>
@@ -536,15 +537,13 @@
         <div class="col-12 col-md-6 col-lg-3 solo-desktop">
           <div class="footer__colonna">
             <a class="footer__titolo" href="newsletter.html">Newsletter →</a>
-            <p>Mostre, laboratori e novità<br>dal museo, una volta al mese.</p>
-            <a class="testo-forte" href="newsletter.html">Iscriviti →</a>
+            <p><a href="newsletter.html">Iscriviti</a> per rimanere aggiornato<br>su mostre, laboratori e novità.</p>
           </div>
         </div>
         <div class="col-12 col-md-6 col-lg-3 solo-desktop">
           <div class="footer__colonna">
             <a class="footer__titolo" href="sostienici.html">Sostienici →</a>
             <p>Il museo cresce<br>anche grazie a te.</p>
-            <a class="testo-forte" href="sostienici.html">Dona il 5×1000 →</a>
           </div>
         </div>
       </div>

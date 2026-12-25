@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Virtual tour | Museo Tattile Statale Omero</title>
-  <meta name="description" content="Visita da casa la Collezione Design del Museo Omero con il virtual tour interattivo realizzato con la tecnologia Matterport.">
+  <meta name="description" content="Entra da casa nella Collezione Design del Museo Omero: un tour interattivo tra trentadue oggetti, con video sottotitolati e biografie sonore.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/bootstrap-grid.css">
-  <link rel="stylesheet" href="css/main_css/main.css?v=202612241810">
-  <script src="js/main_js/ricerca.js?v=202612241810" defer></script>
-  <script src="js/main_js/main.js?v=202612241810" defer></script>
+  <link rel="stylesheet" href="css/main_css/main.css?v=202612252227">
+  <script src="js/main_js/ricerca.js?v=202612252227" defer></script>
+  <script src="js/main_js/main.js?v=202612252227" defer></script>
 </head>
 <body>
   <a class="salta-contenuto" href="#contenuto">Salta al contenuto</a>
@@ -65,14 +65,15 @@
 </svg>
                 <span class="nav__etichetta">Cerca</span>
               </button>
-              <a class="nav__icona" href="negozio.html">
+              <a class="nav__icona" href="negozio.html" data-icona-negozio>
                 <svg class="icona" aria-hidden="true" focusable="false" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g>
 <path d="M4 7H18L16.8 19H5.2L4 7Z" stroke-width="1.6" stroke-linejoin="round" stroke="currentColor"/>
 <path d="M8 7V5.5C8 3.8 9.3 2.5 11 2.5C12.7 2.5 14 3.8 14 5.5V7" stroke-width="1.6" stroke="currentColor"/>
 </g>
 </svg>
-                <span class="nav__etichetta">Negozio</span>
+                <span class="nav__numero" data-numero-carrello hidden></span>
+                <span class="nav__etichetta" data-etichetta-negozio>Negozio</span>
               </a>
               <button class="nav__panino" type="button" aria-expanded="false" aria-controls="menu-mobile" data-apri-panino>
                 <span class="nav__panino-righe" aria-hidden="true"><span></span><span></span><span></span></span>
@@ -335,6 +336,17 @@
       </div>
     </section>
 
+    <section class="tour-sezione">
+      <div class="container">
+        <div class="tour" data-tour="https://my.matterport.com/show?m=MnFsqgtZZVT&amp;play=1">
+          <button class="tour__copertina" type="button" data-avvia-tour>
+            <img src="img/virtual_tour_ingresso.webp" alt="" width="1200" height="675">
+            <span class="tour__invito"><span class="tour__play" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor"><path d="M8 5.200v13.600a1 1 0 0 0 1.500.86l11-6.800a1 1 0 0 0 0-1.720l-11-6.800A1 1 0 0 0 8 5.200z"/></svg></span><span class="tour__testo">Entra nella sala</span></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
     <section class="corpo">
       <div class="container">
         <div class="row gy-5">
@@ -347,17 +359,37 @@
             <div class="contenuto">
 
               <h2>La Collezione Design, da casa</h2>
-              <p>Il virtual tour della Collezione Design è stato realizzato con la tecnologia Matterport: un viaggio virtuale nella nostra "casa" del design, interattivo e ricco di contenuti.</p>
-              <p><a class="bottone" href="https://my.matterport.com/">Avvia il virtual tour <span aria-hidden="true">→</span></a></p>
+              <p>Trentadue oggetti del design italiano, da guardare girando per la sala come se fossi lì. Il tour è del 2022 ed è realizzato con la tecnologia Matterport.</p>
+              <div class="row g-3 g-lg-4 card-livelli">
+                <div class="col-12 col-md-4">
+                  <article class="card-info card-info--livello">
+                    <svg class="icona" width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="20" cy="30" rx="14" ry="6"/><path d="M20 4v19M13 16l7 7 7-7"/></svg>
+                    <h3>Cammina</h3>
+                    <p>Tocca i cerchi sul pavimento per spostarti e trascina l’immagine per guardarti intorno.</p>
+                  </article>
+                </div>
+                <div class="col-12 col-md-4">
+                  <article class="card-info card-info--livello">
+                    <svg class="icona" width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="14"/><circle cx="20" cy="20" r="5"/></svg>
+                    <h3>Apri gli oggetti</h3>
+                    <p>I punti colorati raccontano i pezzi della collezione, la storia del design e la città.</p>
+                  </article>
+                </div>
+                <div class="col-12 col-md-4">
+                  <article class="card-info card-info--livello">
+                    <svg class="icona" width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 24v-4a14 14 0 0 1 28 0v4"/><rect x="4" y="23" width="8" height="12" rx="3"/><rect x="28" y="23" width="8" height="12" rx="3"/></svg>
+                    <h3>Guarda e ascolta</h3>
+                    <p>Dentro trovi brevi video con i sottotitoli e biografie da ascoltare.</p>
+                  </article>
+                </div>
+              </div>
+              <h2>La sala vista dall’alto</h2>
+              <img class="contenuto__foto" src="img/virtual_tour_pianta.webp" alt="Pianta della sala della Collezione Design: i punti colorati segnano gli oggetti da aprire nel tour" width="880" height="427" loading="lazy">
+              <p class="didascalia">Il tour si usa con gli occhi e non è ancora accessibile a chi non vede. Al museo, invece, ogni oggetto si tocca.</p>
+              <p class="d-flex flex-wrap align-items-center gap-4"><a class="link-azione" href="https://www.musei3d.com/museo_omero/" target="_blank" rel="noopener">Apri il tour a tutto schermo ↗<span class="solo-sr"> (si apre in una nuova scheda)</span></a> <a class="link-azione" href="opere.html?percorso=Collezione+design">Vedi le schede degli oggetti →</a></p>
             </div>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section class="sezione pt-0">
-      <div class="container">
-        <a href="https://my.matterport.com/" aria-label="Avvia il virtual tour della Collezione Design"><img class="foto-larga" src="img/virtual_tour.webp" alt="Pianta interattiva del virtual tour con le sale della Collezione Design" width="1200" height="482" loading="lazy"></a>
       </div>
     </section>
 
@@ -482,15 +514,13 @@
         <div class="col-12 col-md-6 col-lg-3 solo-desktop">
           <div class="footer__colonna">
             <a class="footer__titolo" href="newsletter.html">Newsletter →</a>
-            <p>Mostre, laboratori e novità<br>dal museo, una volta al mese.</p>
-            <a class="testo-forte" href="newsletter.html">Iscriviti →</a>
+            <p><a href="newsletter.html">Iscriviti</a> per rimanere aggiornato<br>su mostre, laboratori e novità.</p>
           </div>
         </div>
         <div class="col-12 col-md-6 col-lg-3 solo-desktop">
           <div class="footer__colonna">
             <a class="footer__titolo" href="sostienici.html">Sostienici →</a>
             <p>Il museo cresce<br>anche grazie a te.</p>
-            <a class="testo-forte" href="sostienici.html">Dona il 5×1000 →</a>
           </div>
         </div>
       </div>

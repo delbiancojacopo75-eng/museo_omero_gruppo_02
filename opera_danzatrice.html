@@ -7,9 +7,9 @@
   <meta name="description" content="Danzatrice: copia di scultura del Museo Tattile Statale Omero di Ancona, percorso Movimento scolpito. Dati e audiodescrizione.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/bootstrap-grid.css">
-  <link rel="stylesheet" href="css/main_css/main.css?v=202612241810">
-  <script src="js/main_js/ricerca.js?v=202612241810" defer></script>
-  <script src="js/main_js/main.js?v=202612241810" defer></script>
+  <link rel="stylesheet" href="css/main_css/main.css?v=202612252227">
+  <script src="js/main_js/ricerca.js?v=202612252227" defer></script>
+  <script src="js/main_js/main.js?v=202612252227" defer></script>
 </head>
 <body>
   <a class="salta-contenuto" href="#contenuto">Salta al contenuto</a>
@@ -65,14 +65,15 @@
 </svg>
                 <span class="nav__etichetta">Cerca</span>
               </button>
-              <a class="nav__icona" href="negozio.html">
+              <a class="nav__icona" href="negozio.html" data-icona-negozio>
                 <svg class="icona" aria-hidden="true" focusable="false" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g>
 <path d="M4 7H18L16.8 19H5.2L4 7Z" stroke-width="1.6" stroke-linejoin="round" stroke="currentColor"/>
 <path d="M8 7V5.5C8 3.8 9.3 2.5 11 2.5C12.7 2.5 14 3.8 14 5.5V7" stroke-width="1.6" stroke="currentColor"/>
 </g>
 </svg>
-                <span class="nav__etichetta">Negozio</span>
+                <span class="nav__numero" data-numero-carrello hidden></span>
+                <span class="nav__etichetta" data-etichetta-negozio>Negozio</span>
               </a>
               <button class="nav__panino" type="button" aria-expanded="false" aria-controls="menu-mobile" data-apri-panino>
                 <span class="nav__panino-righe" aria-hidden="true"><span></span><span></span><span></span></span>
@@ -505,15 +506,13 @@
         <div class="col-12 col-md-6 col-lg-3 solo-desktop">
           <div class="footer__colonna">
             <a class="footer__titolo" href="newsletter.html">Newsletter →</a>
-            <p>Mostre, laboratori e novità<br>dal museo, una volta al mese.</p>
-            <a class="testo-forte" href="newsletter.html">Iscriviti →</a>
+            <p><a href="newsletter.html">Iscriviti</a> per rimanere aggiornato<br>su mostre, laboratori e novità.</p>
           </div>
         </div>
         <div class="col-12 col-md-6 col-lg-3 solo-desktop">
           <div class="footer__colonna">
             <a class="footer__titolo" href="sostienici.html">Sostienici →</a>
             <p>Il museo cresce<br>anche grazie a te.</p>
-            <a class="testo-forte" href="sostienici.html">Dona il 5×1000 →</a>
           </div>
         </div>
       </div>

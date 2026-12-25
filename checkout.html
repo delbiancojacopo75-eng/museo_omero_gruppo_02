@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Checkout | Negozio del Museo Tattile Statale Omero</title>
-  <meta name="description" content="Completa l&#x27;ordine nel negozio del Museo Omero: dati, consegna con ritiro gratuito al museo o spedizione, e metodo di pagamento.">
+  <title>Pagamento | Negozio del Museo Tattile Statale Omero</title>
+  <meta name="description" content="Completa l&#x27;ordine nel negozio del Museo Omero: i tuoi dati, il ritiro al museo o la spedizione gratuita a casa, il metodo di pagamento.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/bootstrap-grid.css">
-  <link rel="stylesheet" href="css/main_css/main.css?v=202612241810">
-  <script src="js/main_js/ricerca.js?v=202612241810" defer></script>
-  <script src="js/main_js/main.js?v=202612241810" defer></script>
+  <link rel="stylesheet" href="css/main_css/main.css?v=202612252227">
+  <script src="js/main_js/ricerca.js?v=202612252227" defer></script>
+  <script src="js/main_js/main.js?v=202612252227" defer></script>
 </head>
 <body>
   <a class="salta-contenuto" href="#contenuto">Salta al contenuto</a>
@@ -65,14 +65,15 @@
 </svg>
                 <span class="nav__etichetta">Cerca</span>
               </button>
-              <a class="nav__icona" href="negozio.html">
+              <a class="nav__icona" href="negozio.html" data-icona-negozio>
                 <svg class="icona" aria-hidden="true" focusable="false" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g>
 <path d="M4 7H18L16.8 19H5.2L4 7Z" stroke-width="1.6" stroke-linejoin="round" stroke="currentColor"/>
 <path d="M8 7V5.5C8 3.8 9.3 2.5 11 2.5C12.7 2.5 14 3.8 14 5.5V7" stroke-width="1.6" stroke="currentColor"/>
 </g>
 </svg>
-                <span class="nav__etichetta">Negozio</span>
+                <span class="nav__numero" data-numero-carrello hidden></span>
+                <span class="nav__etichetta" data-etichetta-negozio>Negozio</span>
               </a>
               <button class="nav__panino" type="button" aria-expanded="false" aria-controls="menu-mobile" data-apri-panino>
                 <span class="nav__panino-righe" aria-hidden="true"><span></span><span></span><span></span></span>
@@ -304,13 +305,13 @@
 
   <main id="contenuto">
 
-    <section class="sfondo-nero briciole" aria-label="Percorso di navigazione" data-pagina="Checkout">
+    <section class="sfondo-nero briciole" aria-label="Percorso di navigazione" data-pagina="Pagamento">
       <div class="container">
         <div class="row align-items-center">
           <div class="col briciole__percorso">
             <nav aria-label="Ti trovi in">
               <ol class="lista-pulita">
-                <li><a href="index.html">Home</a></li><li><a href="negozio.html">Negozio</a></li><li><a href="carrello.html">Carrello</a></li><li><span aria-current="page">Checkout</span></li>
+                <li><a href="index.html">Home</a></li><li><a href="negozio.html">Negozio</a></li><li><a href="carrello.html">Carrello</a></li><li><span aria-current="page">Pagamento</span></li>
               </ol>
             </nav>
           </div>
@@ -329,7 +330,7 @@
         <div class="row">
           <div class="col-12 col-lg-9">
             <p class="sopratitolo">Negozio del museo</p>
-            <h1 class="display">Checkout</h1>
+            <h1 class="display">Pagamento</h1>
           </div>
         </div>
       </div>
@@ -337,15 +338,20 @@
 
     <section class="corpo">
       <div class="container">
-        <div class="row gy-5">
+        <div class="carrello-vuoto" data-carrello-vuoto hidden>
+          <h2 class="h1">Il carrello è vuoto</h2>
+          <p>Nel negozio trovi i cataloghi delle mostre e i libri sull'arte da toccare.</p>
+          <p><a class="bottone" href="negozio.html">Vai al negozio <span aria-hidden="true">→</span></a></p>
+        </div>
+        <div class="row gy-5" data-carrello-pieno hidden>
           <div class="col-12 col-lg-7">
-            <form class="modulo" data-modulo data-esito="Ordine inviato! Ti stiamo portando alla conferma." novalidate onsubmit="setTimeout(function(){location.href='conferma_ordine.html'},1200)">
+            <form class="modulo" data-ordine novalidate>
               <h2>I tuoi dati</h2>
               <p class="didascalia">Non serve registrarsi: la conferma e gli aggiornamenti dell'ordine arrivano all'e‑mail che inserisci qui.</p>
               <div class="campo"><label for="email">E‑mail</label><input id="email" name="email" type="email" required autocomplete="email"></div><div class="campo"><label for="nome">Nome e cognome</label><input id="nome" name="nome" type="text" required autocomplete="name"></div><div class="campo"><label for="telefono">Telefono</label><input id="telefono" name="telefono" type="tel" required autocomplete="tel"></div>
               <h2 class="mt-4">Consegna</h2>
-              <fieldset class="campo"><legend>Come vuoi ricevere l'ordine?</legend><div class="scelte"><label class="scelta"><input type="radio" name="consegna" value="Ritiro gratuito al museo" checked><span>Ritiro gratuito al museo</span></label><label class="scelta"><input type="radio" name="consegna" value="Spedizione a domicilio"><span>Spedizione a domicilio</span></label></div></fieldset>
-              <div class="campo"><label for="indirizzo">Indirizzo</label><input id="indirizzo" name="indirizzo" type="text" autocomplete="street-address"></div><div class="campo"><label for="citta">Città e CAP</label><input id="citta" name="citta" type="text"></div>
+              <fieldset class="campo"><legend>Come vuoi ricevere l'ordine?</legend><div class="scelte"><label class="scelta"><input type="radio" name="consegna" value="Ritiro al museo" checked><span>Ritiro al museo</span></label><label class="scelta"><input type="radio" name="consegna" value="Spedizione a casa"><span>Spedizione a casa</span></label></div></fieldset>
+              <div class="modulo" data-indirizzo hidden><div class="campo"><label for="indirizzo">Via e numero</label><input id="indirizzo" name="indirizzo" type="text" required autocomplete="street-address"></div><div class="campo"><label for="citta">CAP e città</label><input id="citta" name="citta" type="text" required></div></div>
               <h2 class="mt-4">Pagamento</h2>
               <fieldset class="campo"><legend>Metodo di pagamento</legend><div class="scelte"><label class="scelta"><input type="radio" name="pagamento" value="Carta di credito" checked><span>Carta di credito</span></label><label class="scelta"><input type="radio" name="pagamento" value="PayPal"><span>PayPal</span></label><label class="scelta"><input type="radio" name="pagamento" value="Bonifico bancario"><span>Bonifico bancario</span></label></div></fieldset>
               <p class="didascalia">Il pagamento avviene sulla pagina protetta del circuito scelto: questo sito non raccoglie i dati della carta.</p>
@@ -356,12 +362,11 @@
           <div class="col-12 col-lg-4 offset-lg-1">
             <aside class="riepilogo" aria-label="Riepilogo dell'ordine">
               <h2>Riepilogo</h2>
-              <div class="riepilogo__riga mt-4"><span>Subtotale</span><span data-subtotale>€ 32,00</span></div>
-              <div class="riepilogo__riga"><span>Spedizione (ritiro al museo)</span><span>€ 0,00</span></div>
-              <div class="riepilogo__riga riepilogo__totale"><span>Totale</span><span data-totale>€ 32,00</span></div>
-              
-              <p class="mt-4"><a class="bottone" href="carrello.html">Torna al carrello <span aria-hidden="true">→</span></a></p>
-              <p class="didascalia mt-3">Ritiro gratuito al museo · spedizione in 3–5 giorni</p>
+              <ul class="lista-pulita riepilogo__voci" data-voci-riepilogo></ul>
+              <div class="riepilogo__riga mt-4"><span data-conta-articoli>Articoli</span><span data-subtotale></span></div>
+              <div class="riepilogo__riga"><span>Ritiro o spedizione</span><span class="gratis">Gratis</span></div>
+              <div class="riepilogo__riga riepilogo__totale"><span>Totale</span><span data-totale></span></div>
+              <p class="mt-4"><a class="link-azione" href="carrello.html">← Modifica il carrello</a></p>
             </aside>
           </div>
         </div>
@@ -476,15 +481,13 @@
         <div class="col-12 col-md-6 col-lg-3 solo-desktop">
           <div class="footer__colonna">
             <a class="footer__titolo" href="newsletter.html">Newsletter →</a>
-            <p>Mostre, laboratori e novità<br>dal museo, una volta al mese.</p>
-            <a class="testo-forte" href="newsletter.html">Iscriviti →</a>
+            <p><a href="newsletter.html">Iscriviti</a> per rimanere aggiornato<br>su mostre, laboratori e novità.</p>
           </div>
         </div>
         <div class="col-12 col-md-6 col-lg-3 solo-desktop">
           <div class="footer__colonna">
             <a class="footer__titolo" href="sostienici.html">Sostienici →</a>
             <p>Il museo cresce<br>anche grazie a te.</p>
-            <a class="testo-forte" href="sostienici.html">Dona il 5×1000 →</a>
           </div>
         </div>
       </div>

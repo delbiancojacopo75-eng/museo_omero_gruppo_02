@@ -7,9 +7,9 @@
   <meta name="description" content="Iscriviti alla newsletter del Museo Omero: mostre, laboratori e novità dal museo, un&#x27;e-mail al mese accessibile anche ai lettori di schermo.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/bootstrap-grid.css">
-  <link rel="stylesheet" href="css/main_css/main.css?v=202612241810">
-  <script src="js/main_js/ricerca.js?v=202612241810" defer></script>
-  <script src="js/main_js/main.js?v=202612241810" defer></script>
+  <link rel="stylesheet" href="css/main_css/main.css?v=202612252227">
+  <script src="js/main_js/ricerca.js?v=202612252227" defer></script>
+  <script src="js/main_js/main.js?v=202612252227" defer></script>
 </head>
 <body>
   <a class="salta-contenuto" href="#contenuto">Salta al contenuto</a>
@@ -65,14 +65,15 @@
 </svg>
                 <span class="nav__etichetta">Cerca</span>
               </button>
-              <a class="nav__icona" href="negozio.html">
+              <a class="nav__icona" href="negozio.html" data-icona-negozio>
                 <svg class="icona" aria-hidden="true" focusable="false" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g>
 <path d="M4 7H18L16.8 19H5.2L4 7Z" stroke-width="1.6" stroke-linejoin="round" stroke="currentColor"/>
 <path d="M8 7V5.5C8 3.8 9.3 2.5 11 2.5C12.7 2.5 14 3.8 14 5.5V7" stroke-width="1.6" stroke="currentColor"/>
 </g>
 </svg>
-                <span class="nav__etichetta">Negozio</span>
+                <span class="nav__numero" data-numero-carrello hidden></span>
+                <span class="nav__etichetta" data-etichetta-negozio>Negozio</span>
               </a>
               <button class="nav__panino" type="button" aria-expanded="false" aria-controls="menu-mobile" data-apri-panino>
                 <span class="nav__panino-righe" aria-hidden="true"><span></span><span></span><span></span></span>
@@ -335,15 +336,19 @@
       </div>
     </section>
 
-    <section class="sezione">
+    <section class="sezione lettera">
       <div class="container">
         <div class="row">
-          <div class="col-12 col-lg-8">
-            <h2 class="h1">Una lettera al mese,<br>da leggere con calma.</h2>
-            <p class="sottotitolo mt-4">Le mostre appena inaugurate e gli eventi in arrivo, i laboratori per scuole e famiglie prima che si riempiano, le opere nuove da toccare e le novità del negozio. Niente spam, niente fretta: un'e‑mail al mese, scritta per essere letta bene anche con i lettori di schermo.</p>
+          <div class="col-12">
+            <h2 class="lettera__titolo">Una lettera al mese,<br>da leggere <span class="testo-rosso">con calma</span>.</h2>
+          </div>
+          <div class="col-12 col-lg-7">
+            <p class="lettera__testo">Le mostre appena aperte, i laboratori prima che si riempiano, le opere nuove da toccare e i libri appena arrivati in negozio. Si legge bene anche con i lettori di schermo.</p>
           </div>
         </div>
       </div>
+      <ul class="lista-pulita lettera__foto" data-giro aria-label="Foto dal museo"><li><img src="img/lab_ceramica.webp" alt="Mani che modellano una ciotola di argilla al tornio" width="500" height="750" loading="lazy"></li><li><img src="img/storia_foto.webp" alt="Due persone esplorano con le mani una copia del Discobolo" width="1024" height="683" loading="lazy"></li><li><img src="img/opere/questo-e-un-orto.webp" alt="Questo è un orto!, i vasi in ceramica di Lucia Cappellazzi" width="768" height="512" loading="lazy"></li><li><img src="img/famiglie.webp" alt="Un bambino in braccio a un adulto tocca una grande scultura in marmo" width="1200" height="802" loading="lazy"></li><li><img src="img/visite_guidate_mani.webp" alt="Tre persone in controluce toccano una scultura davanti a una finestra" width="775" height="684" loading="lazy"></li><li><img src="img/opera_timor.webp" alt="Il calendario Timor di Enzo Mari" width="650" height="780" loading="lazy"></li><li><img src="img/opere_evidenza.webp" alt="Sculture classiche in gesso nella sala del museo" width="1200" height="802" loading="lazy"></li><li><img src="img/accessibilita.webp" alt="Una mano legge al tatto dei caratteri in rilievo" width="1024" height="683" loading="lazy"></li>
+      </ul>
     </section>
 
     <section class="sezione sfondo-carta newsletter-modulo">
@@ -469,15 +474,13 @@
         <div class="col-12 col-md-6 col-lg-3 solo-desktop">
           <div class="footer__colonna">
             <a class="footer__titolo" href="newsletter.html">Newsletter →</a>
-            <p>Mostre, laboratori e novità<br>dal museo, una volta al mese.</p>
-            <a class="testo-forte" href="newsletter.html">Iscriviti →</a>
+            <p><a href="newsletter.html">Iscriviti</a> per rimanere aggiornato<br>su mostre, laboratori e novità.</p>
           </div>
         </div>
         <div class="col-12 col-md-6 col-lg-3 solo-desktop">
           <div class="footer__colonna">
             <a class="footer__titolo" href="sostienici.html">Sostienici →</a>
             <p>Il museo cresce<br>anche grazie a te.</p>
-            <a class="testo-forte" href="sostienici.html">Dona il 5×1000 →</a>
           </div>
         </div>
       </div>
